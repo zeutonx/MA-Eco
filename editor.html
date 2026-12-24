@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question bank editor</title>
+<style>
+  :root { color-scheme:light; --accent:#086661; --ink:#152d2c; --muted:#435b59; --line:#cadbd8; --bg:#f1f7f6; font:16px/1.5 system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); }
+  main { max-width:70rem; margin:auto; padding:2rem clamp(1rem,4vw,3rem); }
+  h1,h2,h3 { line-height:1.15; margin:0; }
+  h1 { font-size:clamp(2rem,5vw,3rem); }
+  h2 { font-size:1.4rem; }
+  h3 { font-size:1rem; }
+  p { margin:.5rem 0 0; }
+  .muted, small { color:var(--muted); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:1rem; padding:clamp(1rem,3vw,1.5rem); margin-top:1rem; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  label { display:grid; gap:.3rem; font-weight:650; }
+  input,select,textarea,button { font:inherit; }
+  input,select,textarea { width:100%; min-height:2.65rem; background:white; color:var(--ink); border:1px solid #789895; border-radius:.45rem; padding:.45rem .65rem; }
+  textarea { resize:vertical; }
+  button { border:1px solid var(--accent); border-radius:.55rem; padding:.45rem .8rem; min-height:2.65rem; color:var(--accent); background:white; cursor:pointer; font-weight:700; }
+  button.primary { background:var(--accent); color:white; }
+  button:disabled { opacity:.55; cursor:default; }
+  :focus-visible { outline:3px solid #bf5e0d; outline-offset:3px; }
+  .actions { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; }
+  .options { margin:1rem 0; }
+  .option { display:grid; gap:.5rem; border:1px solid var(--line); border-radius:.65rem; padding:.8rem; }
+  .result { color:var(--accent); min-height:1.5rem; }
+  .error { color:#94290d; font-weight:650; }
+  .skip { position:absolute; left:-100vw; }
+  .skip:focus { position:static; }
+  .question-list { margin-top:1rem; }
+  [hidden] { display:none !important; }
+  @media(max-width:42rem) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="skip" href="#question-form">Skip to the question form</a>
+  <header>
+    <a href="index.html#practice">← Back to practice</a>
+    <h1>Question bank editor</h1>
+    <p class="muted">Find a question, edit its answer and feedback, then download the updated chapter.</p>
+    <p id="loading" role="status">Loading chapter files…</p>
+  </header>
+  <noscript><p>Enable JavaScript to open the question bank editor.</p></noscript>
+  <section id="controls" class="panel" aria-labelledby="find-title" hidden>
+    <h2 id="find-title">Find a question</h2>
+    <div class="grid" style="margin-top:1rem">
+      <label>Chapter<select id="chapter"></select></label>
+      <label>Level filter<select id="filter"></select></label>
+      <label>Search question, options or feedback<input type="search" id="search" placeholder="Enter a word or phrase"></label>
+      <label>Question number<input type="number" id="jump" min="1" step="1" placeholder="For example, 125"></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="jump-button">Go to question</button>
+      <button type="button" id="add" class="primary">Add question</button>
+    </div>
+    <label class="question-list">Matching questions<select id="matches" size="6" aria-describedby="count"></select></label>
+    <p id="count" class="muted" role="status"></p>
+  </section>
+  <form id="question-form" class="panel" aria-labelledby="edit-title" hidden>
+    <h2 id="edit-title" tabindex="-1">Edit question</h2>
+    <p id="placement" class="muted"></p>
+    <label id="add-level-label" style="margin-top:1rem" hidden>Level for new question<select id="add-level"></select></label>
+    <label style="margin-top:1rem">Question<textarea id="field0" rows="3" required></textarea></label>
+    <div class="grid options" id="option-fields"></div>
+    <label>Study tip<textarea id="field9" rows="2" required></textarea></label>
+    <div class="actions">
+      <button type="submit" class="primary">Save in editor</button>
+      <button type="button" id="reset">Discard form changes</button>
+    </div>
+  </form>
+  <p id="message" class="result" role="status"></p>
+  <section id="exports" class="panel" aria-labelledby="export-title" hidden>
+    <h2 id="export-title">Download and replace a chapter</h2>
+    <div class="actions">
+      <button id="export" class="primary" type="button">Download updated chapter</button>
+      <button id="backup" type="button">Download original backup</button>
+    </div>
+    <p id="download-status"></p>
+    <ol>
+      <li>Download the original backup and keep it somewhere safe.</li>
+      <li>Save your question changes in the editor, then download the updated chapter file.</li>
+      <li>Open the <a href="https://github.com/zeutonx/MA-Eco">GitHub repository</a> and navigate to the folder containing the matching chapter file. Choose <strong>Add file → Upload files</strong> and upload the updated file with its exact original filename, such as <code>chapter3.js</code>.</li>
+      <li>Review the replacement, commit the update or open a pull request, then check the chapter on the study site after deployment.</li>
+    </ol>
+    <p class="muted">The editor keeps changes in this tab until you download them. The published site changes after you replace the file and deploy.</p>
+  </section>
+</main>
+<script>
+'use strict';
+const bank = [];
+const levels = ['Simple','Moderate','Hard','Very hard','Analytical'];
+const chapterFiles = Array.from({length:8}, (_, i) => 'chapter' + (i + 1) + '.js');
+const get = id => document.getElementById(id);
+const chapterPicker = get('chapter');
+const filter = get('filter');
+const search = get('search');
+const matches = get('matches');
+const form = get('question-form');
+const newLevel = get('add-level');
+const placement = get('placement');
+const message = get('message');
+const downloadStatus = get('download-status');
+let originals;
+let chapterIndex = 0;
+let questionIndex = null;
+let editing = false;
+let draft = false;
+const pendingDownloads = new Set();
+
+function option(label, value) {
+  const node = document.createElement('option');
+  node.value = value;
+  node.textContent = label;
+  return node;
+}
+function report(text, error = false) {
+  message.textContent = text;
+  message.classList.toggle('error', error);
+}
+function createFields() {
+  ['Correct answer','Wrong option 1','Wrong option 2','Wrong option 3'].forEach((title, i) => {
+    const container = document.createElement('section');
+    container.className = 'option';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    container.append(heading);
+    [[i + 1, 'Answer text'], [i + 5, 'Feedback for this answer']].forEach(([index, text]) => {
+      const label = document.createElement('label');
+      label.textContent = title + ' · ' + text;
+      const input = document.createElement(index < 5 ? 'input' : 'textarea');
+      input.id = 'field' + index;
+      input.required = true;
+      if (index >= 5) input.rows = 2;
+      label.append(input);
+      container.append(label);
+    });
+    get('option-fields').append(container);
+  });
+}
+function addOptions(select, names) {
+  names.forEach((name, index) => select.append(option(name, index)));
+}
+function chapter() {
+  return bank[chapterIndex];
+}
+function locate(id) {
+  for (const [level, sets] of chapter().sets.entries()) {
+    for (const [set, ids] of sets.entries()) {
+      if (ids.includes(id)) return {level, set};
+    }
+  }
+  return null;
+}
+function renderList() {
+  const needle = search.value.trim().toLocaleLowerCase();
+  const allowed = filter.value === '' ? null : new Set(chapter().sets[Number(filter.value)].flat());
+  const fragment = document.createDocumentFragment();
+  let total = 0;
+  chapter().qs.forEach((row, id) => {
+    if ((allowed && !allowed.has(id)) || (needle && !row.join(' ').toLocaleLowerCase().includes(needle))) return;
+    fragment.append(option((id + 1) + '. ' + row[0], id));
+    total += 1;
+  });
+  matches.replaceChildren(fragment);
+  matches.selectedIndex = -1;
+  if (questionIndex !== null) matches.value = String(questionIndex);
+  matches.disabled = total === 0;
+  get('count').textContent = total + (total === 1 ? ' question' : ' questions');
+}
+function confirmDraft() {
+  return !draft || window.confirm('Discard unsaved form changes? Saved questions stay in the editor.');
+}
+function openQuestion(id, focus = false) {
+  questionIndex = id;
+  editing = true;
+  draft = false;
+  form.hidden = false;
+  const isNew = id === null;
+  const title = get('edit-title');
+  title.textContent = isNew ? 'Add question' : 'Edit question ' + (id + 1);
+  get('add-level-label').hidden = !isNew;
+  newLevel.value = filter.value || '0';
+  const row = isNew ? Array(10).fill('') : chapter().qs[id];
+  row.forEach((value, index) => { get('field' + index).value = value; });
+  const location = isNew ? null : locate(id);
+  placement.textContent = isNew ? 'The new question will receive the next available number.' :
+    (location ? levels[location.level] + ' · Set ' + (location.set + 1) : 'This question has no assigned set.');
+  const openInList = id === null ? '' : String(id);
+  matches.value = openInList;
+  get('reset').disabled = true;
+  if (focus) title.focus();
+}
+function clearForm() {
+  questionIndex = null;
+  editing = false;
+  draft = false;
+  form.hidden = true;
+}
+function saveForm(event) {
+  event.preventDefault();
+  const fields = Array.from({length:10}, (_, i) => get('field' + i));
+  const values = fields.map(field => field.value.trim());
+  const blank = values.findIndex(value => !value);
+  if (blank !== -1) {
+    report('Fill in the question, all four options, all four feedback fields and the study tip.', true);
+    fields[blank].focus();
+    return;
+  }
+  const canonical = text => text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  if (new Set(values.slice(1, 5).map(canonical)).size !== 4) {
+    report('Enter four distinct options.', true);
+    fields[1].focus();
+    return;
+  }
+  const key = s => s.split(' — ').slice(s.includes(' — ')?1:0).join(' — ').toLowerCase().replaceAll('round to three decimal places where needed.','').replace(/[^a-z]/g,'') || canonical(s);
+  if (bank.some((c,t) => c.qs.some((row,index) => (t !== chapterIndex || index !== questionIndex) && key(row[0]) === key(values[0])))) {
+    report('A similar question already exists. Change the reasoning required, not just the figures.', true);
+    fields[0].focus();
+    return;
+  }
+  if (questionIndex === null) {
+    const id = chapter().qs.length;
+    const level = Number(newLevel.value);
+    const sets = chapter().sets[level];
+    const originalSetCount = originals[chapterIndex].sets[level].length;
+    const lastSet = sets[sets.length - 1];
+    if (sets.length === originalSetCount || lastSet.length >= 10) sets.push([]);
+    sets[sets.length - 1].push(id);
+    chapter().qs.push(values);
+    questionIndex = id;
+    if (filter.value !== '') filter.value = String(level);
+    search.value = '';
+  } else {
+    chapter().qs[questionIndex] = values;
+  }
+  pendingDownloads.add(chapterIndex);
+  openQuestion(questionIndex);
+  renderList();
+  report('Question ' + (questionIndex + 1) + ' is saved in the editor. Download the updated chapter to keep it.');
+}
+function scriptText(data) {
+  return 'bank.push(' + JSON.stringify(data, null, 2) + ');\n';
+}
+function download(data, name) {
+  const url = URL.createObjectURL(new Blob([scriptText(data)], {type:'text/javascript;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+function loadScript(source) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = source;
+    script.onload = resolve;
+    script.onerror = () => { script.remove(); reject(new Error('Could not load ' + source)); };
+    document.head.append(script);
+  });
+}
+async function loadBank() {
+  // Keep the chapter scripts in sequence so bank order matches the filenames.
+  for (let i = 0; i < chapterFiles.length; i++) {
+    const filename = chapterFiles[i];
+    try {
+      await loadScript('./' + filename);
+    } catch (error) {
+      if (location.protocol !== 'file:') throw error;
+      await loadScript('./web/' + filename);
+    }
+    const entry = bank[i];
+    if (bank.length !== i + 1 || !entry || typeof entry.title !== 'string' ||
+        !Array.isArray(entry.qs) || !Array.isArray(entry.notes) ||
+        !Array.isArray(entry.sets) || entry.sets.length !== levels.length ||
+        !entry.sets.every(sets => Array.isArray(sets) && sets.every(Array.isArray)) ||
+        !entry.qs.every(row => Array.isArray(row) && row.length === 10 && row.every(value => typeof value === 'string'))) {
+      throw new Error(filename + ' did not supply a valid chapter.');
+    }
+  }
+}
+function enableEditor() {
+  originals = JSON.parse(JSON.stringify(bank));
+  createFields();
+  addOptions(chapterPicker, bank.map(ch => ch.title));
+  filter.append(option('All levels', ''));
+  addOptions(filter, levels);
+  addOptions(newLevel, levels);
+  renderList();
+  get('loading').textContent = 'Loaded ' + bank.length + ' chapters.';
+  get('controls').hidden = false;
+  get('exports').hidden = false;
+  chapterPicker.addEventListener('change', () => {
+    if (!confirmDraft()) { chapterPicker.value = String(chapterIndex); return; }
+    chapterIndex = Number(chapterPicker.value);
+    clearForm();
+    report('');
+    search.value = '';
+    get('jump').value = '';
+    filter.value = '';
+    downloadStatus.textContent = '';
+    renderList();
+  });
+  filter.addEventListener('change', renderList);
+  search.addEventListener('input', renderList);
+  matches.addEventListener('change', () => {
+    if (matches.value === '') return;
+    if (!confirmDraft()) {
+      matches.value = questionIndex === null ? '' : String(questionIndex);
+      return;
+    }
+    openQuestion(Number(matches.value));
+    report('');
+  });
+  get('jump-button').addEventListener('click', () => {
+    const id = Number(get('jump').value) - 1;
+    if (!Number.isInteger(id) || id < 0 || id >= chapter().qs.length) {
+      report('Enter a question number from 1 to ' + chapter().qs.length + '.', true);
+      get('jump').focus();
+      return;
+    }
+    if (!confirmDraft()) return;
+    search.value = '';
+    filter.value = '';
+    openQuestion(id, true);
+    renderList();
+    report('');
+  });
+  get('jump').addEventListener('keydown', event => {
+    if (event.key === 'Enter') get('jump-button').click();
+  });
+  get('add').addEventListener('click', () => {
+    if (!confirmDraft()) return;
+    openQuestion(null, true);
+    report('');
+  });
+  get('reset').addEventListener('click', () => {
+    if (!confirmDraft()) return;
+    openQuestion(questionIndex, true);
+    report('Form changes discarded.');
+  });
+  form.addEventListener('input', () => {
+    if (!editing) return;
+    draft = true;
+    get('reset').disabled = false;
+    report('');
+  });
+  form.addEventListener('submit', saveForm);
+  get('export').addEventListener('click', () => {
+    if (draft) { report('Save or discard the open form changes before exporting.', true); return; }
+    const name = chapterFiles[chapterIndex];
+    download(chapter(), name);
+    pendingDownloads.delete(chapterIndex);
+    downloadStatus.textContent = 'Download requested for ' + name + '.';
+  });
+  get('backup').addEventListener('click', () => {
+    const name = 'original-' + chapterFiles[chapterIndex];
+    download(originals[chapterIndex], name);
+    downloadStatus.textContent = 'Download requested for ' + name + '.';
+  });
+  window.addEventListener('beforeunload', event => {
+    if (!draft && pendingDownloads.size === 0) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+}
+loadBank().then(enableEditor).catch(error => {
+  get('loading').classList.add('error');
+  get('loading').textContent = error.message + ' Keep editor.html next to chapter1.js through chapter8.js and reload.';
+});
+</script>
+</body>
+</html>

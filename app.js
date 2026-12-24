@@ -3,7 +3,21 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const link=(path,title,secondary=false)=>'<a class="btn '+(secondary?'sec':'')+'" href="#'+path+'">'+title+'</a>'
 const btn=(fn,label,cls='sec')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 const pad=n=>String(n).padStart(2,'0')
-const all=bank.flatMap((c,t)=>c.qs.map((q,i)=>({q,t,i,id:t+'-'+i})))
+const levels=['Simple','Moderate','Hard','Very hard','Analytical']
+// IDs are append-only. The four original papers use just the legacy rows.
+const core=[24,24,24,24,24,24,28,28]
+const all=bank.flatMap((chapter,t)=>{
+ const info=[]
+ chapter.sets.forEach((level,l)=>level.forEach((set,j)=>set.forEach(i=>info[i]={level:l,set:j})))
+ return chapter.qs.map((q,i)=>({q,t,i,...info[i],id:t+'-'+i}))
+})
+const byID=new Map(all.map(x=>[x.id,x]))
+const fmt=n=>n.toLocaleString('en-US')
+const groupKey=/^S([0-4])-([0-7])-(\d+)$/
+function groupRows(k){
+ const m=groupKey.exec(k)
+ return m?bank[m[2]].sets[m[1]][m[3]]?.map(i=>byID.get(m[2]+'-'+i)):[]
+}
 const mix=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let state={read:[],miss:{},results:[],seen:{}},local=true,clock
 try{Object.assign(state,JSON.parse(localStorage.getItem('econ-v1')))}catch{local=false}
@@ -25,25 +39,76 @@ function chapters(practice){return '<div class="grid">'+bank.map((c,t)=>{
 }).join('')+'</div>'}
 function study(){
  let next=bank.findIndex((_,i)=>!state.read.includes(i))
- page(0,`<section class="hero"><div><div class="eyebrow">Tribhuvan University · MA entrance</div><h1>Economics prep</h1><p>8 chapters &nbsp; / &nbsp; 200 questions &nbsp; / &nbsp; 4 mock exams</p><div class="actions">${link('notes/'+Math.max(next,0),next<0?'Revisit notes':state.read.length?'Continue reading →':'Start reading →')}${link('practice','Practise MCQs',true)}</div></div>${chart}</section><div class="row section"><h2>Study notes</h2><small>${state.read.length} of 8 chapters read</small></div>${chapters(false)}`,true)
+ page(0,`<section class="hero"><div><div class="eyebrow">Tribhuvan University · MA entrance</div><h1>Economics prep</h1><p>8 chapters &nbsp; / &nbsp; ${fmt(all.length)} questions &nbsp; / &nbsp; 80 mock exams</p><div class="actions">${link('notes/'+Math.max(next,0),next<0?'Revisit notes':state.read.length?'Continue reading →':'Start reading →')}${link('practice','Practice by level',true)}</div></div>${chart}</section><div class="row section"><h2>Study notes</h2><small>${state.read.length} of 8 chapters read</small></div>${chapters(false)}`,true)
 }
 function toggleRead(t){state.read=state.read.includes(t)?state.read.filter(k=>k!==t):[...state.read,t];save();document.querySelector('#done').textContent=state.read.includes(t)?'✓ Read · Undo':'Mark as read'}
 function notes(t){
  const c=bank[t]
- page(0,`<a class="back" href="#study">← All chapters</a><div class="eyebrow">Chapter ${pad(t+1)}</div><h1>${c.title}</h1><div class="actions">${link('drill/'+t,'Practice chapter')}${link('notes/'+((t+1)%8),'Next chapter →',true)}</div>
+ page(0,`<a class="back" href="#study">← All chapters</a><div class="eyebrow">Chapter ${pad(t+1)}</div><h1>${c.title}</h1><div class="actions">${link('practice/'+t,'Choose difficulty')}${link('notes/'+((t+1)%8),'Next chapter →',true)}</div>
  ${c.notes.map(([title,body],i)=>`<article class="panel note"><div class="eyebrow">${pad(t+1)} / ${pad(i+1)}</div><h2>${esc(title)}</h2>${esc(body)}</article>`).join('')}
- <div class="actions"><button class="sec" id="done" onclick="toggleRead(${t})">${state.read.includes(t)?'✓ Read · Undo':'Mark as read'}</button>${link('drill/'+t,'Practice chapter →')}${link('notes/'+((t+1)%8),'Next chapter',true)}</div>`)
+ <div class="actions"><button class="sec" id="done" onclick="toggleRead(${t})">${state.read.includes(t)?'✓ Read · Undo':'Mark as read'}</button>${link('practice/'+t,'Choose difficulty →')}${link('notes/'+((t+1)%8),'Next chapter',true)}</div>`)
 }
-function practice(){page(1,`<div class="eyebrow">Question bank</div><h1>Practice by topic</h1><p>Choose an answer to see all four explanations. Missed questions go to Review.</p><div class="actions">${link('drill/mix','10 mixed questions →')}${link('review','Review mistakes',true)}</div><div class="section"></div>${chapters(true)}`,true)}
-function mocks(){page(2,`<div class="eyebrow">Timed practice</div><h1>Mock exams</h1><p>50 questions · 60 minutes · 2 marks per correct answer · 40/100 to pass</p><p>These papers split the practice bank into four distinct sets. No penalty in these mocks. Your clock keeps running if you leave. Review all explanations after submission.</p><div class="grid">${[0,1,2,3].map(i=>{
- let r=state.results.find(x=>x.paper===i),active=state.mock?.paper===i
+function browse(){
+ page(1,`<a href="#practice">← Practice</a><h1>Find a question</h1>
+ <p>Search without revealing the answer. Use a chapter and question number such as 5.120 to open a specific item.</p>
+ <label for="query">Topic, phrase or number</label><input id="query" type="search" placeholder="e.g. elasticity" oninput="searchBank()">
+ <div class="actions section"><select id="chapterFilter" aria-label="Chapter" onchange="searchBank()"><option value="">All chapters</option>${bank.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join('')}</select>
+ <select id="levelFilter" aria-label="Difficulty" onchange="searchBank()"><option value="">All levels</option>${levels.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select></div>
+ <p id="count" aria-live="polite"></p><div id="matches"></div><div id="pager" class="actions"></div>`)
+ searchBank()
+}
+function searchBank(offset=0){
+ const val=id=>document.getElementById(id).value
+ const text=val('query').toLowerCase().trim(),ch=val('chapterFilter'),lv=val('levelFilter')
+ const matches=all.filter(x=>(ch===''||x.t===+ch)&&(lv===''||x.level===+lv)&&(/^\d+\.\d+$/.test(text)?text===(x.t+1)+'.'+(x.i+1):x.q[0].toLowerCase().includes(text)))
+ document.getElementById('count').textContent=matches.length? (offset+1)+'–'+Math.min(offset+20,matches.length)+' of '+fmt(matches.length):'No matches. Try a shorter phrase or clear a filter.'
+ document.getElementById('matches').innerHTML=matches.slice(offset,offset+20).map(x=>`<a class="result" href="#drill/Q${x.id}"><small>${x.t+1}.${x.i+1} · ${esc(bank[x.t].title)} · ${levels[x.level]}</small><div>${esc(x.q[0])}</div></a>`).join('')
+ document.getElementById('pager').innerHTML=(offset?btn('searchBank('+(offset-20)+');window.scrollTo(0,0)','Previous'):'')+(offset+20<matches.length?btn('searchBank('+(offset+20)+');window.scrollTo(0,0)','Next'):'')
+}
+function practice(topic='all'){
+ const scope=topic==='all'?'all':Number(topic)
+ const selected=all.filter(x=>scope==='all'||x.t===scope)
+ const descriptions=['Recognise definitions and basic relationships.','Apply a concept or perform a short calculation.','Connect several steps and choose the right model.','Solve problems with interacting constraints.','Evaluate evidence and compare alternative explanations.']
+ const select='<select id="scope" onchange="location.hash=&quot;practice/&quot;+this.value">'+['All chapters',...bank.map(c=>c.title)].map((title,i)=>'<option value="'+(i?i-1:'all')+'" '+((i?i-1:'all')===scope?'selected':'')+'>'+esc(title)+'</option>').join('')+'</select>'
+ const cards=levels.map((title,i)=>{
+  const qs=selected.filter(x=>x.level===i)
+  const done=qs.filter(x=>state.seen[x.id]).length
+  return `<a class="chapter" href="#sets/${i}-${scope}"><span class="num">${i+1}</span><div><strong>${title}</strong><small>${descriptions[i]}</small><small>${done} of ${qs.length} attempted</small></div><i>→</i></a>`
+ }).join('')
+ page(1,`<div class="eyebrow">${fmt(selected.length)} questions · 5 levels</div><h1>Practice by level</h1><p>Choose a level to browse short sets, or narrow the list to one chapter. Each answer reveals all four explanations.</p><div class="actions">${link("browse","Find a question",true)}</div>
+ ${state.drill?link('drill/'+state.drill.key,'Resume practice · '+Object.keys(state.drill.answers).length+'/'+state.drill.items.length):''}
+ <div class="row section"><label for="scope"><strong>Chapter</strong></label>${select}</div><div class="levels">${cards}</div>
+ <h2 class="section">Mixed practice</h2><div class="actions">${link('drill/'+(scope==='all'?'mix':scope),'10 mixed questions')}${link('review','Review mistakes',true)}</div><p class="muted">The advanced sets extend beyond standard entrance practice. </p><a href="editor.html">Browse and edit the bank →</a>`)
+}
+function sets(key){
+ const [l,t]=key.split('-')
+ const rows=bank.map((c,j)=>{
+  if(t!=='all'&&+t!==j)return ''
+  return `<section class="panel"><div class="row"><h2>${esc(c.title)}</h2><a href="#notes/${j}">Read notes</a></div><div class="sets">${c.sets[l].map((ids,s)=>{
+   const done=ids.filter(i=>state.seen[j+'-'+i]).length
+   return `<a href="#drill/S${l}-${j}-${s}" class="btn ${done===ids.length?'':'sec'}">Set ${pad(s+1)} <span>${done}/${ids.length}</span></a>`
+  }).join('')}</div></section>`
+ }).join('')
+ page(1,`<a href="#practice/${t}">← Choose difficulty</a><h1>${levels[l]}</h1><p>Each counter shows how many questions you’ve tried. Retry a set at any time.</p>${link('drill/L'+key,'10 mixed at this level')}${rows}`)
+}
+// Round-robin across chapters. Expanding the bank never alters old paper IDs.
+const papers=Array.from({length:80},()=>[])
+for(const x of all)if(x.i<core[x.t])papers[x.i%4].push(x)
+const additional=all.filter(x=>x.i>=core[x.t]&&x.i<500).sort((a,b)=>a.level-b.level||a.set-b.set||a.i-b.i||a.t-b.t)
+additional.forEach((x,i)=>papers[4+i%76].push(x))
+function mocks(group){
+ const g=/^[0-7]$/.test(group)?Number(group):state.mock?Math.floor(state.mock.paper/10):0
+ const chooser='<select aria-label="Paper range" onchange="location.hash=&quot;mocks/&quot;+this.value">'+Array.from({length:8},(_,i)=>`<option value="${i}" ${i===g?'selected':''}>Papers ${pad(10*i+1)}–${10*(i+1)}</option>`).join('')+'</select>'
+ page(2,`<div class="eyebrow">Timed practice</div><h1>Mock exams</h1><p>50 questions · 60 minutes · 2 marks per correct answer · 40/100 to pass</p><p>Start with papers 1–4 for entrance practice. Papers 5–80 include harder questions. No penalty for wrong answers in these mocks. Your clock keeps running if you leave.</p><div class="row section">${chooser}${state.mock?link('exam','Resume paper '+(state.mock.paper+1)):''}</div><div class="grid">${papers.slice(10*g,10*g+10).map((_,j)=>{
+ let i=10*g+j,r=state.results.find(x=>x.paper===i),active=state.mock?.paper===i
  return `<section class="panel"><h2>Paper ${pad(i+1)}</h2><p>${active?'In progress':r?'Last score '+r.score+'/100':'Ready to start'}</p>${active?link('exam','Resume →'):state.mock?'Finish your active paper first.':btn('start('+i+')',r?'Retake paper':'Start paper →','')}</section>`
 }).join('')}</div>`,true)}
 function make(rows,paper){return {items:mix(rows).map(x=>({id:x.id,order:mix([1,2,3,4])})),answers:{},pos:0,paper}}
-function start(p){if(state.mock)return;state.mock=make(all.filter(x=>x.i%4===p),p);state.mock.end=Date.now()+3600000;save();location.hash='exam'}
+function start(p){if(state.mock)return;state.mock=make(papers[p],p);state.mock.end=Date.now()+3600000;save();location.hash='exam'}
 function drill(k){
  if(state.drill?.key!==k){
- let rows=k==='mix'?mix(all).slice(0,10):all.filter(x=>k==='miss'?state.miss[x.id]:x.t===Number(k))
+ const match=/^L([0-4])-(all|[0-7])$/.exec(k)
+ let rows=k.startsWith('Q')?[byID.get(k.slice(1))]:groupKey.test(k)?groupRows(k):match?mix(all.filter(x=>x.level===Number(match[1])&&(match[2]==='all'||x.t===Number(match[2])))).slice(0,10):k==='miss'?all.filter(x=>state.miss[x.id]).slice(0,20):mix(all.filter(x=>k==='mix'||x.t===Number(k))).slice(0,10)
  if(!rows.length){location.hash='review';return}
  state.drill={...make(rows),key:k};save()
  }
@@ -63,16 +128,27 @@ function finish(s){
  const mock=!!s.end
  if(mock&&Date.now()<s.end&&!confirm('Submit now? '+(s.items.length-Object.keys(s.answers).length)+' unanswered.'))return
  s.score=2*s.items.filter(x=>s.answers[x.id]===1).length
- if(mock){s.items.forEach(x=>record(x.id,s.answers[x.id]));delete state.mock;state.results.unshift(s);state.results.length=Math.min(12,state.results.length);s.pos=0;save();location.hash='result/0'}
- else{s.items.forEach(x=>record(x.id,s.answers[x.id]));delete state.drill;save();page(1,`<h1>Practice complete</h1><h2>${s.score/2} of ${s.items.length} correct</h2><p>Missed questions are ready for another attempt in Review.</p><div class="actions">${link('review','Review mistakes')}${link('practice','Practice again',true)}</div>`)}
+ if(mock){s.items.forEach(x=>record(x.id,s.answers[x.id]));delete state.mock;state.results.unshift(s);state.results.length=Math.min(80,state.results.length);s.pos=0;save();location.hash='result/0'}
+ else{
+ const match=groupKey.exec(s.key)
+ let next=s.key.startsWith('Q')?link('browse','Find another question'):link('practice','Choose practice',true)
+ if(match){
+  const [,l,t,n]=match, following=Number(n)+1
+  next=link('sets/'+l+'-'+t,'All sets',true)
+  if(following<bank[t].sets[l].length)next+=link('drill/S'+l+'-'+t+'-'+following,'Next set →')
+  else if(+l<4)next+=link('sets/'+(+l+1)+'-'+t,'Next level →')
+ }
+ delete state.drill;save()
+ page(1,`<h1>Practice complete</h1><h2>${s.score/2} of ${s.items.length} correct</h2><p>${s.items.length-Object.keys(s.answers).length} skipped. Retry incorrect answers in Review.</p><div class="actions">${link('review','Review mistakes',true)}${next}</div>`)
+ }
 }
 function show(s){
  if(!s)return mocks()
- const result=s.score!==undefined,exam=s.end&&!result,n=s.pos,len=s.items.length,{id,order}=s.items[n],{q,t}=all.find(x=>x.id===id),a=s.answers[id],explain=result||(!exam&&a)
+ const result=s.score!==undefined,exam=s.end&&!result,n=s.pos,len=s.items.length,{id,order}=s.items[n],{q,t,level}=byID.get(id),a=s.answers[id],explain=result||(!exam&&a)
  let top=result?`<h2>Paper ${pad(s.paper+1)} · ${s.score}/100 · ${s.score>=40?'Pass':'Below 40'}</h2><p>${s.score/2} correct · ${Object.keys(s.answers).length-s.score/2} incorrect · ${len-Object.keys(s.answers).length} skipped</p>`:''
  const map=s.items.map((x,i)=>btn('jump('+i+')',i+1,(result?(s.answers[x.id]===1?'good':'bad'):s.answers[x.id]?'':'sec')+(i===n?' current':''))).join('')
- page(result?3:exam?2:1,top+`<div class="row"><span class="eyebrow">${exam?'Paper '+pad(s.paper+1):bank[t].title} · ${n+1} / ${len}</span><span id="timer"></span></div>
- <h2>${esc(q[0])}</h2>
+ page(result?3:exam?2:1,top+`<div class="row"><span class="eyebrow">${exam?'Paper '+pad(s.paper+1):(t+1)+'.'+(byID.get(id).i+1)+' · '+bank[t].title+' · '+(levels[level]||'Core')} · ${n+1} / ${len}</span><span id="timer"></span></div>
+ <h2 class="stem">${esc(q[0])}</h2>
  ${order.map((v,j)=>{let title='<b>'+'ABCD'[j]+'</b> '+esc(q[v]);return explain?`<div class="${v===1?'good':'bad'}">${title} <strong>· ${v===1?'Correct':'Incorrect'}${v===a?' · Your answer':''}</strong><small>${esc(q[v+4])}</small></div>`:btn('choose('+v+')',title,'opt'+(v===a?' chosen':''))}).join('')}
  ${explain?'<div class="hint"><strong>'+(a?(a===1?'Correct. ':'Review. '):'Skipped. ')+'</strong>'+esc(q[9])+'</div>':''}
  <div class="row section"><div class="actions">${n?btn('jump('+(n-1)+')','← Previous'):''}${n<len-1?btn('jump('+(n+1)+')','Next →',''):result?link('review','All results'):exam?'':btn('finish(current())','Finish practice','')}</div>${exam?btn('finish(current())','Submit paper'):link('notes/'+t,'Read notes',true)}</div>
@@ -81,17 +157,21 @@ function show(s){
 }
 function review(){
  const n=Object.keys(state.miss).length
- page(3,`<h1>Review</h1><section class="panel"><h2>${n} to revisit</h2><p>Answer a missed question correctly to clear it from this list.</p>${n?link('drill/miss','Retry mistakes →'):link('practice','Start practice')}</section><h2>Recent papers</h2>${state.results.map((s,i)=>`<p><a href="#result/${i}">Paper ${pad(s.paper+1)} · ${s.score}/100 · Review answers →</a></p>`).join('')||'<p>No submissions yet. <a href="#mocks">Choose a mock exam</a></p>'}<small>Progress stays in this browser. The last 12 submissions are stored.</small>`)
+ page(3,`<h1>Review</h1><section class="panel"><h2>${n} to revisit</h2><p>Answer a missed question correctly to clear it from this list.</p>${n?link('drill/miss','Retry up to 20 →'):link('practice','Start practice')}</section><h2>Recent papers</h2>${state.results.map((s,i)=>`<p><a href="#result/${i}">Paper ${pad(s.paper+1)} · ${s.score}/100 · Review answers →</a></p>`).join('')||'<p>No submissions yet. <a href="#mocks">Choose a mock exam</a></p>'}<small>Progress stays in this browser. The last 80 submissions are stored.</small>`)
 }
 function sources(){page(0,`<a href="#study">← Study</a><h1>Sources & exam format</h1>
 <h2>What TU specifies</h2><p>The <a href="https://portal.tu.edu.np/notice/16246/1795166667.pdf">2083/84 admissions notice</a> specifies 50 multiple-choice questions based on bachelor’s Economics, 100 marks and a 40% pass threshold. See the <a href="https://portal.tu.edu.np/downloads/4yrsBA-syllabus_2024_03_14_10_37_09.pdf">BA subject list</a>. Check your admit card for current timing and marking rules.</p>
-<h2>How the practice sets were built</h2><p>The 2016 Kirtipur model paper and two scanned collections of TU papers informed the one-hour format, worked calculations and Nepal questions. Each mock draws six questions from each of the first six chapters and seven from each remaining chapter. These proportions are for practice only.</p>
-<p>The 15 distinct references included four microeconomics banks, seven macroeconomics resources including Lipsey and AP exercises, a statistics bank and three entrance collections. Three duplicate uploads were excluded. The questions and explanations here are original. External exercises informed concepts only, and unclear scan text was not treated as an answer key.</p>
+<h2>How the practice sets were built</h2><p>The 2016 Kirtipur model paper and two scanned collections of TU papers informed the one-hour format, worked calculations and Nepal questions. The first four mocks use the original 200 questions. The next 76 divide the remaining 3,800 into mixed papers. These exercises include related scenarios that share formulas and vary assumptions, follow-up concepts and calculations. These proportions are for practice only.</p>
+<p>The 15 distinct references included four microeconomics banks, seven macroeconomics resources including Lipsey and AP exercises, a statistics bank and three entrance collections. Three duplicate uploads were excluded. The practice questions are original. Some advanced items pair a calculation with a separate concept check. External exercises informed concepts only, and unclear scan text was not treated as an answer key.</p>
 <h2>Nepal reading list</h2><p>Use the <a href="https://old.npc.gov.np/en/category/periodic_plans">National Planning Commission</a> for plan dates, the <a href="https://data.nsonepal.gov.np/dataset/b6c3c19b-4b15-44bf-8653-1571e76dad14/resource/46e9357a-143c-4a70-98c9-c7a29aba7b70/download/nepal-living-standard-survey.pdf">Living Standards Survey</a> for national poverty and the <a href="https://www.wto.org/english/news_e/news04_e/wto_147members_23apr04_e.htm">WTO accession record</a> for membership.</p><p>Refresh changing figures from <a href="https://www.nrb.org.np/">Nepal Rastra Bank</a> and the <a href="https://mof.gov.np/">Ministry of Finance</a>. Record each figure’s date, units and source before memorising it.</p>`)}
 function route(){
  if(state.mock&&state.mock.end<=Date.now()){finish(state.mock);return}
  let [path,k]=location.hash.slice(1).split('/')
- if(path==='drill'&&(bank[k]||['mix','miss'].includes(k)))return drill(k)
+ if(path==='practice')return practice(/^[0-7]$/.test(k)?k:'all')
+ if(path==='mocks')return mocks(k)
+ if(path==='sets'&&/^[0-4]-(all|[0-7])$/.test(k))return sets(k)
+ if(path==='browse')return browse()
+ if(path==='drill'&&k&&((k.startsWith('Q')&&byID.has(k.slice(1)))||(groupKey.test(k)&&groupRows(k)?.length)||/^L[0-4]-(all|[0-7])$/.test(k)||bank[k]||['mix','miss'].includes(k)))return drill(k)
  if(path==='notes'&&bank[k])return notes(Number(k))
  if(path==='result')return show(state.results[k])
  if(path==='exam')return show(state.mock)

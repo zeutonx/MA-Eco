@@ -1,6 +1,25 @@
-# MA Economics
-Independent Tribhuvan University entrance revision site. Open index.html in a browser. No dependencies, build step, server or login required for the repository copy.
+# Econ Notes
 
-Study eight chapters, practise by topic, and take four timed papers. The 200 original questions are shared between drills and mocks. Each mock uses a distinct quarter of each chapter. Practice feedback is immediate. Mock feedback appears after submission or timeout. Progress stays in the current browser and origin when local storage is available.
+Independent MA Economics entrance practice for Tribhuvan University. Open index.html directly or serve this directory as static files. There is no build, tracking or external script dependency.
 
-The question mix is for practice. Check the faculty notice and admit card for exam rules. The uploaded reference PDFs are not distributed in this repository.
+## Study
+
+- Study includes 110 lessons across eight chapters.
+- Practice offers five difficulty levels with ten sets of ten per chapter in the initial release. Use Find a question to search by keyword or reference such as 5.120.
+- Mock exams 1–4 retain the original bank. The 76 extended papers include more challenging exercises. Each paper has 50 questions, a 60-minute practice clock and no wrong-answer penalty. These are study settings. Consult official TU instructions for your sitting.
+- Review stores mistakes and up to 80 submissions in local storage for this browser and origin. The clock keeps running after leaving an exam.
+
+## Update a chapter
+
+1. Open editor.html alongside the eight chapter files. Choose a chapter and locate the question by keyword, number or level. The same reference is shown in practice.
+2. Back up the original. Edit the question or use Add question. Enter the correct answer first and give a separate explanation for each choice plus a tip. The study site shuffles the options.
+3. Save in the editor, download the updated chapter and replace its namesake in the repository. Editing in the browser alone changes no public files.
+4. Run node audit.cjs in the project directory. Open the site locally to review the change, then commit the replacement. A separately hosted copy also needs redeployment.
+
+Each chapter file registers a JSON object using bank.push(...). Notes are heading and body pairs. Each question row has ten strings in the order prompt, correct answer, three distractors, four corresponding explanations and tip. The sets array groups zero-based row IDs by level and set. Append rows instead of renumbering them to preserve saved progress. Appended questions appear in practice. The 80 fixed papers only use the original 500 slots per chapter.
+
+## Quality checks
+
+The audit checks schema, four distinct choices, every question assigned once in practice, and matching stems after stripping numeric values, punctuation, initial scenario labels separated by an em dash and standard rounding prompts. A collision needs review, particularly when a mathematical expression is the only difference. This check cannot prove conceptual uniqueness or verify the answer key. The bank includes related applications of recurring models. Some tasks ask for two calculations or a calculation and a conceptual judgment. Hypothetical Nepal cases are practice data.
+
+The source PDFs are not redistributed. See Sources & exam format in the app for reference links and coverage.
