@@ -20,3 +20,20 @@ select{border:1px solid #9fbbb1;background:white;color:var(--ink);font:inherit;f
 .recall .note{border-top:1px solid var(--line);padding-top:20px}
 .levels .chapter:last-child .num{color:white;background:var(--green)}
 .sets.expert{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.expert .btn{justify-content:space-between;padding:14px}
+
+.lead,.terms li{line-height:1.7}.terms li+li{margin-top:.6em}
+#topics{display:block;width:100%;min-width:0;background:white;border:1px solid #9eb5ad;border-radius:8px;font:inherit;color:var(--ink);padding:12px;margin:7px 0 16px}
+.lesson,#topics{scroll-margin-top:18px}
+.panel.lesson{white-space:normal;padding:clamp(16px,4vw,34px);font:19px/1.65 Georgia,serif}
+.lesson h2{font-size:clamp(21px,3vw,26px);margin:14px 0 10px}
+.lesson p{margin:0;color:var(--ink);font:inherit}
+.lesson .jump{padding:6px 0;background:transparent;color:var(--green);font-size:14px}
+.lesson .example{background:#eff7f3;border-left:3px solid var(--green);margin:20px 0;padding:14px 18px;border-radius:0 8px 8px 0}
+.lesson .eyebrow{font:700 12px/1.45 system-ui;letter-spacing:1.2px;margin:0;color:var(--green)}
+.example strong{display:block;padding-bottom:6px}
+.lesson .check{padding:0;margin:0;border:none;border-top:1px solid var(--line);border-radius:0}
+.check summary{padding:18px 0 4px;font:600 16px/1.55 system-ui;color:var(--ink)}
+.check summary::marker{color:var(--green)}
+.check span{margin-right:6px!important}
+.check p{margin-top:10px}
+@media(max-width:550px){.panel.lesson{font-size:17px}.lesson .example{padding:12px}.terms ul{padding-left:20px}}

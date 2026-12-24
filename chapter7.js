@@ -2,84 +2,84 @@ bank.push({
   "title": "Public finance",
   "notes": [
     [
-      "Public finance and the budget",
-      "Public finance asks how governments raise and spend resources, and how these choices affect allocation, distribution and stabilization. Let revenue be Rs 100 billion, noninterest expenditure Rs 112 billion and interest Rs 8 billion. The overall deficit is Rs 20 billion and the primary deficit is Rs 12 billion. Interest explains the difference between these measures. A surplus occurs when relevant receipts exceed expenditures. Borrowing finances a deficit and raises liabilities when the government issues debt."
+      "Where does the government get its money?",
+      "A budget is a plan for money coming in and going out. Governments collect revenue, mainly through taxes. They use it to provide services, support households and keep the economy steady. Spending more than revenue creates a deficit. The opposite is a surplus.\n\nSuppose a government collects Rs 100 billion and spends Rs 112 billion before interest. Its primary deficit is 112 − 100 = Rs 12 billion. Add Rs 8 billion of interest on earlier loans. The overall deficit is Rs 20 billion.\n\nIf the government borrows Rs 20 billion, does the deficit disappear? ||No. Borrowing pays for the gap and creates debt. The gap between spending and revenue is still Rs 20 billion."
     ],
     [
-      "Tax bases and rates",
-      "A direct tax is levied on income, profits or wealth, while an indirect tax is collected on transactions such as sales. An average income tax rate equals total tax divided by taxable income. A marginal rate applies to the next rupee. If the first Rs 100,000 is untaxed and the next Rs 100,000 is taxed at 10%, a person with Rs 160,000 of taxable income pays Rs 6,000. The average rate is 3.75%, and the marginal rate is 10%. A progressive schedule has an average effective rate that rises with the tax base."
+      "How much tax do you pay on the next rupee?",
+      "Income tax is a direct tax on earnings. A sales tax is an indirect tax on purchases. The amount subject to tax is the tax base. Your average rate is the share of your income paid in tax. Your marginal rate applies to the next rupee you earn.\n\nImagine the first Rs 100,000 is tax free and the next Rs 100,000 faces 10% tax. On Rs 160,000, only Rs 60,000 is taxed. You pay Rs 6,000. Your average rate is 6,000 ÷ 160,000 = 3.75%.\n\nWhat happens if you earn Rs 100 more? ||Tax rises by Rs 10 because the marginal rate is 10%. The average rate rises slightly, a feature of progressive taxation."
     ],
     [
-      "Tax incidence and excess burden",
-      "The statutory payer is responsible for remitting the tax. Economic incidence depends on how market prices and real incomes adjust. In a competitive market, the less elastic side usually bears more of a small tax. If a Rs 10 tax raises the buyer’s price from Rs 40 to Rs 47, suppliers receive Rs 37 after tax. Buyers bear Rs 7 per unit and sellers bear Rs 3. With linear demand and supply, competitive equilibrium and no other distortion, a per-unit tax that reduces transactions by 20 units produces deadweight loss of half the wedge times 20."
+      "Who actually bears a tax?",
+      "A seller may send tax money to the government while buyers share the cost through higher prices. This division of the burden is called tax incidence. The side less able to change the quantity it buys or sells usually bears more. Economists call that side less elastic.\n\nTea used to cost Rs 50. After a Rs 10 tax, buyers pay Rs 56 and the shop keeps Rs 46. Buyers lose Rs 6 per cup and sellers lose Rs 4. Some people may stop buying tea altogether.\n\nWhat fraction of the tax do buyers bear? ||They bear 6 ÷ 10 = 60%. Lost gains from trades that no longer happen are a separate cost called deadweight loss."
     ],
     [
-      "Fiscal policy and automatic stabilizers",
-      "Discretionary fiscal policy changes taxes, transfers or purchases through a policy decision. Automatic stabilizers work under existing rules. A downturn reduces receipts from income tax and may increase eligible benefit payments, supporting disposable income. The observed deficit may grow even without a new fiscal package. Analysts estimate a cyclically adjusted balance to assess the budget at a benchmark level of activity. Estimates depend on how potential output and cyclical revenue sensitivity are measured."
+      "What happens to the budget in a slowdown?",
+      "Fiscal policy means using government spending, transfers and taxes to influence the economy. A transfer is money paid to someone without buying a service in return. An automatic stabilizer softens a downturn under existing rules. A new policy decision is called discretionary.\n\nImagine income falls from Rs 50,000 to Rs 40,000 and the tax rate stays at 10%. Tax falls from Rs 5,000 to Rs 4,000. Take-home income falls by Rs 9,000, cushioning Rs 1,000 of the original loss.\n\nIs a new emergency road programme automatic? ||No. Officials had to approve extra spending. The fall in tax collections under the existing rule was automatic."
     ],
     [
-      "Debt dynamics and financing",
-      "Debt is a stock measured at a point in time. A deficit is a flow over a period. Ignoring valuation and other financing adjustments, a Rs 15 billion deficit raises debt by Rs 15 billion when debt-financed. The debt-to-GDP ratio can decline even when nominal debt rises, provided nominal GDP grows proportionally faster. In the standard debt-ratio equation, a higher interest rate relative to growth raises the primary surplus needed to stabilize the ratio, with initial debt fixed."
+      "Can debt rise while its share of GDP falls?",
+      "Debt is a stock, the amount owed on a date. A deficit is a flow, a gap measured over a period. To compare debt with the size of the economy, divide it by gross domestic product (GDP), the value of final goods and services produced domestically in a year.\n\nSuppose debt rises from 50 to 54 billion rupees while annual GDP rises from 100 to 120 billion. The debt share falls from 50 ÷ 100 = 50% to 54 ÷ 120 = 45%.\n\nWhy did the share fall? ||GDP grew by 20% and debt grew by 8%. When interest on debt grows faster than income, keeping the share steady generally requires a larger surplus before interest."
     ],
     [
-      "Public goods and collective budgeting",
-      "A pure public good is nonrival and nonexcludable, which makes voluntary payment difficult to collect. For one more unit, add individuals’ marginal willingness to pay vertically at the same quantity. If households value the next unit at Rs 40 and Rs 25, social marginal benefit is Rs 65. Provision should expand locally if marginal cost is below Rs 65, under the standard efficiency assumptions. Vertical aggregation differs from private-good demand, where quantities are added at a common price."
+      "Why is a flood warning hard to sell?",
+      "A public good has two features. One person using it leaves just as much for others, called non-rivalry. Keeping people from using it is difficult, called non-excludability. Someone who benefits without paying is a free rider.\n\nTwo families hear the same flood siren. One would pay Rs 60 for an extra hour of coverage and the other Rs 40. The hour is worth Rs 100 to them together. If it costs Rs 85, the combined gain is Rs 15.\n\nWhy add the two amounts? ||Both families receive the same hour of protection. Add what each would pay for that shared hour to find its total benefit."
     ],
     [
-      "Fiscal federalism and grants",
-      "Fiscal federalism studies how revenue powers, spending responsibilities and transfers are distributed across levels of government. Local spending decisions can reflect local needs. Activities with benefits that cross boundaries may warrant national involvement or targeted transfers. Equalization transfers aim to reduce differences in governments’ capacity to provide services. If a grant reimburses 40% of eligible spending, an extra Rs 100 of the service costs the local budget Rs 60 while matching funds remain available."
+      "Who pays for local services?",
+      "Fiscal federalism studies how national, provincial and local governments divide responsibilities and funding. A grant moves money between levels. An equalization grant helps places with less ability to raise money provide similar services. A conditional grant limits how the money can be spent.\n\nA municipality needs Rs 1 million for school repairs. If a province offers to pay 30% of eligible costs, the province pays Rs 300,000. The municipality pays the remaining Rs 700,000. This is a matching grant.\n\nHow much would a further Rs 10,000 of eligible work cost the municipality without a cap? ||Rs 7,000. The grant pays Rs 3,000 of the extra bill."
     ],
     [
-      "VAT, tax design and service appraisal",
-      "An invoice-credit VAT taxes a seller’s taxable sales and credits VAT paid on eligible inputs. If a registered firm buys inputs for Rs 500 before tax and sells output for Rs 800 before tax, a uniform 10% rate gives output tax of Rs 80 and an input credit of Rs 50. Net VAT remitted is Rs 30. For spending decisions, compare incremental social benefits and costs over time. At a 10% discount rate, a public project’s Rs 110 benefit in one year has present value Rs 100 today."
+      "How does value added tax work?",
+      "A business adds value when it turns purchased materials into something worth more. Under an invoice-credit value added tax (VAT), a registered seller collects tax on sales and subtracts eligible tax already paid on purchases. An invoice records the amounts.\n\nA bakery buys flour for Rs 500 before tax and sells bread for Rs 800 before tax. With a hypothetical 10% VAT, it pays Rs 50 on flour and collects Rs 80 on bread. It sends 80 − 50 = Rs 30 to the government.\n\nHow can you check the result? ||The bakery added 800 − 500 = Rs 300 of value. At 10%, tax on that amount is Rs 30."
     ],
     [
-      "Extract VAT from a tax-inclusive price",
-      "A retailer invoices Rs 1,356 including a hypothetical 13% VAT. The pre-tax price is 1,356/1.13 = Rs 1,200 and VAT is Rs 156. If the retailer has Rs 91 of allowable input VAT credits, the net remittance is Rs 65. Multiplying 1,356 by 13% overstates the tax because the invoice already includes it. Credits reduce the firm's remittance without changing the tax shown on its sale."
+      "Find VAT inside a shop bill",
+      "First check whether the price already includes tax. A price with 13% VAT is 113% of the original amount. Write 113% as 1.13. Multiplying by 1.13 adds the tax. Dividing by 1.13 works backwards.\n\nA bill including 13% VAT is Rs 1,356. Divide 1,356 by 1.13 to recover the original Rs 1,200. Subtract 1,200 from 1,356 to get Rs 156 in VAT. Check that 13% of 1,200 is 156.\n\nWhy would 13% of Rs 1,356 give too much? ||That calculation charges tax on the tax already in the bill. The percentage applies to the original Rs 1,200."
     ],
     [
-      "Solve the buyer–seller wedge",
-      "Suppose demand is Q = 120 − 2Pᵦ and supply is Q = Pₛ. Without tax, the common price is 40. A unit tax of 12 implies Pᵦ = Pₛ + 12. Substitution gives 120 − 2(Pₛ + 12) = Pₛ, so sellers retain 32, buyers pay 44 and 32 units trade. Buyers bear 4 per unit and sellers bear 8; government collects 384. Naming the party that sends the payment does not determine the split."
+      "Find both prices after a tax",
+      "A unit tax creates a gap between what buyers pay and what sellers keep. Call the buyer price B and the seller price S. In equilibrium, the number buyers want equals the number sellers offer.\n\nBuyers want 120 − 2B units. Sellers offer S units. Without tax the prices match, so 120 − 2S = S and S = 40. With tax of 12, B = S + 12. Substitute to get 120 − 2S − 24 = S. Then 96 = 3S, so sellers keep 32 and buyers pay 44.\n\nHow many units sell now? ||32 units. Sellers offer 32 and buyers want 120 − 2 × 44 = 32. The prices differ by exactly 12."
     ],
     [
-      "Value a shared service when one household drops out",
-      "For one public siren system, two neighbourhoods have marginal willingness to pay max(18 − Q, 0) and max(6 − Q, 0). At Q = 6 the second neighbourhood's marginal benefit reaches zero, while the first still values another unit at 12. If marginal cost is 8, expansion continues until 18 − Q = 8, giving Q = 10. Adding both untruncated lines beyond six would assign a negative benefit to a group whose stated valuation is zero."
+      "When does an extra warning stop helping?",
+      "Marginal benefit means the value of one more unit. For a shared service, add each group’s extra benefit at the same level of service. A group that has enough may value another unit at zero.\n\nAt coverage level Q, two neighbourhoods value extra siren coverage at 18 − Q and 6 − Q, each with a minimum of zero. At Q = 4 their values are 14 and 2. At Q = 8 they are 10 and 0. The second neighbourhood has enough by level 6.\n\nIf extra coverage costs 10 per unit, where do benefits and costs balance? ||At Q = 8. Only the first neighbourhood still benefits. Its extra benefit of 10 equals the extra cost."
     ],
     [
-      "Find the transfer that equalizes fiscal capacity",
-      "Two municipalities raise Rs 600 and Rs 420 per resident. The poorer one has 25,000 residents. If only it receives an unconditional grant, closing the gap costs (600 − 420) × 25,000 = Rs 4.5 million. A grant of Rs 3 million instead adds 120 per resident, leaving a gap of 60. When comparing fiscal capacity, use equal tax effort and distinguish per-person amounts from total transfers."
+      "Close a funding gap per resident",
+      "Two towns may raise different amounts per person even with similar tax rules. To make their available funds equal per resident, first find the difference per person. Then multiply by the population of the town receiving help.\n\nTown A has Rs 600 per resident. Town B has Rs 420 and 25,000 residents. The gap is 600 − 420 = Rs 180 per resident. A grant of 180 × 25,000 = Rs 4,500,000 closes it if Town A’s funding stays unchanged.\n\nWhat if the grant is only Rs 3 million? ||Each resident gets the equivalent of Rs 120 because 3,000,000 ÷ 25,000 = 120. Town B reaches Rs 540 per resident, still Rs 60 short."
     ],
     [
-      "Identify where a matching grant stops changing incentives",
-      "A grant reimburses 30% of eligible spending up to a maximum grant of 90. Spending of 200 attracts 60 and costs the municipality 140. The cap binds at spending of 90/0.30 = 300. Moving from 280 to 340 increases the grant from 84 to 90, so the additional 60 of spending costs the municipality 54. Only the portion below the cap attracts matching funds."
+      "What changes once a grant reaches its limit?",
+      "A matching grant covers part of each eligible expense until a maximum payment, called a cap. The amount the town pays for the next rupee of work changes at that point.\n\nA province pays 30% of spending up to a grant of 90. At spending of 200, the grant is 60 and the town pays 140. Divide 90 by 0.30 to find the cap is reached at spending of 300. At spending of 350, the grant stays at 90 and the town pays 260.\n\nHow much does it cost the town to raise spending from 280 to 320? ||The first 20 costs 14 after matching. The last 20 costs the full 20. Together the town pays 34 more."
     ],
     [
-      "Compare projects at the margin",
-      "A municipality may fund one of two mutually exclusive projects. A costs 100 now and returns 132 next year. B costs 160 and returns 209 next year. At 10% their net present values are 20 and 30. If both are affordable, upgrading from A to B costs 60 and delivers an additional discounted benefit of 70. Choose B for the extra net benefit of 10. The higher benefit-to-cost ratio of A answers a different question."
+      "Compare a cost today with a benefit next year",
+      "If Rs 100 today can grow to Rs 110 next year, then Rs 110 next year is worth Rs 100 today. This is discounting at 10%. Subtract today’s costs from the present value of benefits to find net present value (NPV).\n\nA town can choose only one project. A costs 100 today and returns 132 next year. Its NPV is 132 ÷ 1.10 − 100 = 20. B costs 160 and returns 198 next year. Its NPV is 198 ÷ 1.10 − 160 = 20.\n\nDoes B’s larger payment make it better? ||No. The extra 66 next year is worth 60 today, exactly the extra cost. Both give the same net gain."
     ],
     [
-      "Allow the tax base to respond",
-      "Suppose sales Q decline with a unit tax t according to Q = 120 − 4t. Revenue R = tQ = 120t − 4t². Its slope is 120 − 8t, so revenue peaks at t = 15, with 60 sales and receipts of 900. At t = 10 an infinitesimal increase yields marginal revenue of 40; an entire one-unit increase raises actual revenue from 800 to 836. A derivative is a local rate, not an exact finite change."
+      "Can raising a tax reduce revenue?",
+      "Revenue from a tax per unit equals the tax times the number sold. A higher tax can reduce sales. If sales fall enough, the government collects less.\n\nSuppose sales are 120 − 4t when the tax per unit is t. At t = 10, sales are 80 and revenue is 800. At t = 15, sales are 60 and revenue is 900. At t = 20, sales fall to 40 and revenue returns to 800.\n\nHow can you show that 15 gives the highest revenue? ||Rewrite 120t − 4t² as 900 − 4(t − 15)². A square is at least zero, so the most revenue possible is 900, reached at t = 15."
     ],
     [
-      "Separate debt revaluation from fresh borrowing",
-      "A treasury owes 300 in domestic currency and 4 foreign units. At 50 domestic units per foreign unit, total debt is 500. A depreciation to 60 raises its local value to 540 even with no new borrowing. If nominal GDP rises from 1,000 to 1,050, the ratio moves from 50% to about 51.43%. Apply the exchange-rate change only to the foreign-currency liability, then update the GDP denominator."
+      "Why can foreign debt rise without new borrowing?",
+      "When a government owes money in another currency, the local value changes with the exchange rate. Revaluation means updating the recorded value of an existing debt at the new rate.\n\nA treasury owes Rs 300 and another 4 foreign currency units. At Rs 50 per unit the total is 300 + 4 × 50 = Rs 500. If the rate rises to Rs 60, the total becomes 300 + 4 × 60 = Rs 540. The same foreign bill now costs more rupees.\n\nHow much of the Rs 40 increase came from new loans? ||None. Each of the 4 foreign units costs Rs 10 more. The entire increase comes from revaluation."
     ],
     [
-      "Check the social gain from a corrective tax",
-      "A unit tax of 10 reduces sales from 100 to 80 in a competitive linear market. Forgone private surplus is the triangle 0.5 × 10 × 20 = 100. If every avoided sale eliminates external damage of 7, the environmental gain is 140 and net social gain is 40. Tax receipts of 800 are a transfer within the economy under the usual equal-weight assumption; adding them again overstates the benefit."
+      "When does a pollution tax help?",
+      "Pollution can impose costs on neighbours who had no part in a sale. This is an external cost. A corrective tax can reduce that harm. Compare the damage avoided with the gains people give up when trades stop.\n\nA tax of 10 cuts sales from 100 to 80. Each avoided sale prevents 7 of damage, so the benefit is 20 × 7 = 140. With straight demand and supply lines, lost trading gains form a triangle with base 20 and height 10. Its area is 20 × 10 ÷ 2 = 100. Net gain is 40.\n\nShould you also add the 800 in tax collected? ||No. That money moved from buyers and sellers to the government. Counting it again would exaggerate the gain."
     ],
     [
-      "When a benefit disappears as earnings rise",
-      "To find a household’s incentive to work, calculate the change in disposable resources, including benefits. Suppose wages are taxed at 15% and a grant of 60 falls by 40% of earnings above 100, stopping at zero. At earnings of 90 the household has 76.5 + 60 = 136.5. At 150 it has 127.5 + 40 = 167.5. Of the extra 60 earned, it keeps 31. The effective marginal rate is 15% before withdrawal, 55% during withdrawal and 15% again beyond 250. For a rise across a boundary, calculate the endpoints. Applying the highest rate to the entire change overstates the loss."
+      "How much of a pay rise can you keep?",
+      "Disposable resources are earnings after tax plus benefits. A pay rise can reduce a household’s benefit. Check both the extra tax and the benefit lost to see what reaches the household.\n\nEarnings face 15% tax. A benefit starts at 60 and falls by 40% of earnings above 100 until it reaches zero. At earnings of 90 the household has 90 × 0.85 + 60 = 136.5. At 150 it has 150 × 0.85 + 40 = 167.5. It keeps 31 of the extra 60.\n\nWhat share of one extra rupee is lost at earnings of 150? ||55%. Tax takes 15% and the benefit falls by another 40%. This combined rate applies only while the benefit is shrinking."
     ],
     [
-      "Put road maintenance and construction on the same clock",
-      "A municipality can repair a flood barrier now for 100, or risk damage of 300 one year from now. If failure probability falls from 50% to 10% with repair, expected damage avoided is 0.40 × 300 = 120. At a 10% discount rate that is worth 109.09 today. The net gain is 9.09. The break-even probability reduction is 100 × 1.10 / 300 = 36.67 percentage points. This test assumes risk neutrality and identical consequences conditional on failure. Insurance payouts can change the municipal budget without changing the physical loss. Identify whose costs the question asks you to count."
+      "Is a flood barrier worth repairing?",
+      "Expected damage is the chance of a loss multiplied by its size. A repair reduces that risk. To compare future savings with today’s repair bill, bring the savings back to today’s value.\n\nFailure next year causes damage of 300. A repair costing 100 today cuts the chance of failure from 50% to 10%. Expected damage falls from 150 to 30, saving 120 on average. At a 10% discount rate, the saving is worth 120 ÷ 1.10 = 109.09 today. The expected net gain is 9.09.\n\nWhat if repairs cost 115 today? ||Using expected values, the project loses 115 − 109.09 = 5.91. This comparison assumes the decision depends only on average monetary outcomes."
     ],
     [
-      "Build a debt bridge from the opening balance",
-      "Suppose a treasury owes 500 at the start of a year. Interest is 30, noninterest spending is 170 and receipts are 190. The primary surplus of 20 offsets part of interest, leaving a deficit of 10. If the treasury also buys a financial asset for 15 using debt, gross debt rises by 25 even though the deficit remains 10 under this accounting convention. If 80 of old bonds mature, gross issuance must be 105 to refinance those bonds and cover the net increase. Check the difference between the deficit, net borrowing and gross funding before choosing an option."
+      "How much must the treasury borrow?",
+      "A bond is a loan investors make to the government. When a bond comes due, the treasury may issue a new bond to repay the old one. This is refinancing. Total new bonds issued can be much larger than the increase in debt.\n\nOpening debt is 500. Revenue of 190 covers ordinary spending of 170 with 20 left over. Interest of 30 leaves a deficit of 10. The treasury borrows another 15 to buy a financial asset outside this deficit measure. Debt rises by 25 to 525.\n\nIf 80 of old bonds also come due, how many new bonds are needed in value? ||105. The treasury replaces 80 and raises 25 more. Check that 500 − 80 + 105 = 525."
     ]
   ],
   "qs": [

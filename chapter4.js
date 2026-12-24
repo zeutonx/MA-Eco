@@ -2,68 +2,68 @@ bank.push({
   "title": "Money and trade",
   "notes": [
     [
-      "Functions and forms of money",
-      "Money serves as a medium of exchange, unit of account and store of value. Quoting rent in rupees uses the unit of account. Paying the landlord uses the medium of exchange. Bank deposits withdrawable on demand can perform these functions. Wealth also includes less liquid assets such as land."
+      "What does money do?",
+      "Think of three things you can do with rupees. You can quote a price, make a payment or keep funds for later. Economists call these functions the unit of account, medium of exchange and store of value. Liquidity means how readily you can use an asset to pay for things.\n\nA landlord asks for Rs 8,000 in rent. That price uses the rupee as a unit of account. You transfer Rs 8,000 from a bank deposit available on demand. The deposit serves as a medium of exchange. Keeping Rs 2,000 for next month uses money as a store of value.\n\nWhy is land less liquid than a demand deposit? ||Selling land usually takes time. You can spend a demand deposit immediately."
     ],
     [
-      "Bank reserves and deposit creation",
-      "Required reserves equal the required reserve ratio times deposits. With deposits of 500 and a 10% requirement, a bank needs 50 in reserves. Holding 65 gives it 15 in excess reserves. In the textbook system with no cash drain, no excess reserves and full lending and redeposit, a new reserve injection of 15 supports up to 150 of additional deposits across all banks."
+      "How reserves support deposits",
+      "Banks hold funds called reserves to settle payments and meet withdrawals. The required reserve ratio tells a bank what fraction of deposits it must keep as reserves. Any reserves above that minimum are excess reserves.\n\nFor Rs 500 in deposits and a 10% requirement, the minimum is 0.10 × 500 = Rs 50. A bank holding Rs 65 has Rs 15 extra. Across the banking system, suppose banks lend all available funds and borrowers’ payments return to banks as deposits. A fresh Rs 15 of reserves can then support up to 15/0.10 = Rs 150 in additional deposits.\n\nWhat if households keep some payments in cash? ||Deposit growth falls because less money returns to banks in each round."
     ],
     [
-      "Central bank operations",
-      "When a central bank purchases securities from a commercial bank and credits its reserve account, reserves and the monetary base rise. A sale reduces reserves. In a conventional money-market model at given prices and output, more money balances lower the equilibrium interest rate. Actual deposit and lending responses depend on banks and customers."
+      "How a central bank changes reserves",
+      "A central bank can buy and sell securities, such as government bonds. These trades are called open market operations. The monetary base is currency held by the public plus bank reserves. A commercial bank’s balance at the central bank counts as reserves.\n\nSuppose a central bank buys a Rs 100 bond from a bank. It adds Rs 100 to the bank’s reserve account. With currency unchanged, the monetary base rises by Rs 100. If the money supply expands, the simple money market model predicts a lower interest rate at unchanged output and prices. Actual lending depends on banks and borrowers.\n\nWhat happens if the central bank sells a Rs 40 bond to a bank? ||Reserves fall by Rs 40 as the bank pays."
     ],
     [
-      "Money demand and inflation",
-      "Holding liquid money makes transactions easier but can forgo interest. A rise in the return on alternative assets raises the opportunity cost of idle cash. The quantity identity MV = PY relates money, velocity, prices and real output. With constant velocity, if money doubles and output stays fixed, the price level doubles. The identity alone does not fix velocity."
+      "Why hold cash?",
+      "Money demand means the amount people want to keep ready to spend. Holding cash can cost you interest you could earn elsewhere. Economists call that forgone return an opportunity cost. Inflation means a rise in the general price level over time.\n\nKeeping Rs 1,000 in cash for a year gives up Rs 50 if a deposit earns 5%. For the whole economy, MV = PY. Money M times its average number of uses per period V, called velocity, equals the price level P times real output Y. If M doubles while V and Y stay fixed, P doubles.\n\nCould prices stay unchanged if money doubled and output stayed fixed? ||Yes. If velocity halved, total spending MV would stay the same."
     ],
     [
-      "Opportunity cost and trade",
-      "Compare what each producer sacrifices to make one more unit. If one hour makes either four scarves or two baskets, a basket costs two scarves. A second producer able to make either three scarves or three baskets gives up one scarf per basket and has comparative advantage in baskets. Trading one basket for 1.5 scarves can benefit both."
+      "Who should make the baskets?",
+      "Opportunity cost measures what you give up to produce one more unit. A producer with a lower opportunity cost has a comparative advantage. To see whether trade helps both producers, express their costs in the same units.\n\nIn one hour, Asha can make four scarves or two baskets. Each basket costs her 4/2 = 2 scarves. Bina can make three scarves or three baskets, so each basket costs her one scarf. Bina has a comparative advantage in baskets. She trades two baskets to Asha for three scarves. Making them costs Bina just two scarves.\n\nHow much does Asha save? ||She saves one scarf. Making two baskets herself would cost four scarves, and she pays three."
     ],
     [
-      "Exchange rate quotations",
-      "Write down the units. If the exchange rate changes from Rs 100 to Rs 110 per unit of foreign currency, the rupee depreciates. A foreign item priced at 20 now costs Rs 2,200 before other charges. A domestic item priced in rupees becomes cheaper to foreign buyers if its rupee price is unchanged. Trade volumes may adjust with a lag."
+      "Reading an exchange rate",
+      "An exchange rate tells you how much of one currency buys a unit of another. When the quote is rupees per dollar, a higher number means you need more rupees for each dollar. Economists call this a depreciation of the rupee.\n\nSuppose a dollar rises from Rs 100 to Rs 110. A shop importing a $20 bag previously paid 20 × 100 = Rs 2,000. Now it pays 20 × 110 = Rs 2,200 before other charges. Export orders may take time to adjust because buyers may already have contracts.\n\nWhat happens to a Nepali scarf priced at Rs 1,100? ||Its dollar price falls from 1,100/100 = $11 to 1,100/110 = $10."
     ],
     [
-      "External accounts and saving",
-      "The current account includes trade in goods and services, primary income and secondary income such as personal transfers. A nonresident sending a gift to a resident household creates a secondary-income credit. Foreign purchases of domestic bonds go in the financial account. In the simplified national income accounts, the current account equals national saving less investment."
+      "Where do remittances appear?",
+      "The current account records a country’s exchanges of goods and services, primary income such as interest and wages, and secondary income such as gifts. A credit records a receipt from abroad. The financial account tracks transactions in assets and liabilities, including bonds and loans.\n\nA nonresident sends a Rs 5,000 gift to a family living in Nepal. Nepal records a secondary income credit. If a foreign investor buys a Nepali bond, the bond purchase belongs in the financial account. In simplified national accounts, the current account balance equals national saving minus domestic investment.\n\nWhat if saving is Rs 80 billion and investment is Rs 95 billion? ||The balance is 80 − 95 = −15 billion rupees, a current account deficit."
     ],
     [
-      "Policy regimes and trade barriers",
-      "Under a fixed exchange rate, a central bank facing downward pressure on its currency can sell foreign reserves to buy domestic currency. With a floating rate, the market rate can adjust instead. In a competitive small-country model, a tariff raises the domestic price of imports, helps domestic producers and generates revenue on imports that still enter."
+      "Fixed rates and import taxes",
+      "Under a fixed exchange rate, the central bank aims to maintain a chosen currency price. If the rupee comes under pressure to fall, the bank can sell foreign currency from its reserves and buy rupees. Under a floating rate, market demand and supply can move the rate.\n\nA tariff is a tax on imports. Suppose a small economy takes the world price of rice as given at Rs 50 per kg. A Rs 5 tariff lifts the domestic price to Rs 55 if competitive imports continue. Local growers benefit from the higher price. Buyers pay more.\n\nWhat revenue comes from 200 kg still imported? ||The government collects Rs 1,000 because the tax applies to 200 kg at Rs 5 each."
     ],
     [
-      "A reserve injection with currency leakage",
-      "Suppose households hold currency equal to 25% of deposits and banks reserve 15%. With a monetary base of 80, currency plus reserves equals 0.40D. Deposits are 200, public currency 50 and reserves 30. Money is 250, so the multiplier is 3.125. The ratio 1/0.15 assumes away the currency drain."
+      "When households keep cash",
+      "The money multiplier tells us how much money the public holds per rupee of the monetary base. Here money includes cash and deposits. The base includes public cash and bank reserves. Currency leakage means that households keep some funds in cash.\n\nCall deposits D. Households hold cash equal to 25% of D and banks keep reserves equal to 15% of D. A base of Rs 80 therefore equals 0.25D + 0.15D = 0.40D. Divide 80 by 0.40 to get deposits of Rs 200. Cash is Rs 50 and reserves are Rs 30.\n\nWhat is the money multiplier? ||Money is Rs 200 + Rs 50 = Rs 250. Dividing by the base gives 250/80 = 3.125."
     ],
     [
-      "Hedging a committed import payment",
-      "A firm owes 50 foreign units in three months. A forward purchase at Rs 101 fixes payment at Rs 5,050. If spot at settlement is 108, an unhedged buyer would pay 5,400 and the hedge saves 350. If spot falls to 98 the firm pays 150 more than an unhedged buyer. The contract fixes the cost under either outcome."
+      "Fixing an import bill in advance",
+      "The spot rate is the exchange rate available for immediate exchange. A forward contract fixes a rate today for a trade on a future date. Using this contract to reduce uncertainty is called hedging.\n\nA Nepali shop owes $50 in three months. It agrees to buy those dollars then at Rs 101 each. Its bill is fixed at 50 × 101 = Rs 5,050. If the spot rate reaches Rs 108 on payment day, buying dollars without the contract would cost Rs 5,400. The shop saves Rs 350.\n\nWhat if the spot rate falls to Rs 98? ||The shop still pays Rs 5,050. That is Rs 150 above the spot cost of Rs 4,900 because the contract fixes the rate."
     ],
     [
-      "Tariffs on outputs and inputs",
-      "At free-trade prices, an item sells for 80 and uses 50 of imported components, leaving domestic value added of 30. A 15% output tariff raises the price to 92; a 6% input tariff raises component cost to 53. Value added becomes 39, giving effective protection of (39 − 30)/30 = 30%. A nominal output tariff alone does not capture the input-cost change."
+      "How tariffs affect local producers",
+      "Domestic value added is the selling price of a finished item less the cost of purchased inputs. The nominal tariff is the stated import tax rate. Effective protection measures the percentage change in domestic value added after taxes affect both the product and its inputs.\n\nA bag sells for Rs 80 and uses Rs 50 of imported cloth. Local value added is Rs 30. Suppose a 15% tariff on finished bags raises the selling price to 80 × 1.15 = Rs 92. A 6% cloth tariff raises input cost to 50 × 1.06 = Rs 53. Local value added becomes Rs 39.\n\nWhat is effective protection? ||It is (39 − 30)/30 × 100 = 30% because local value added rises by Rs 9 from Rs 30."
     ],
     [
-      "Covered parity across two currencies",
-      "With spot at Rs 120 per foreign unit, home interest 8% and foreign interest 4%, one foreign unit sold today yields 120 × 1.08 = 129.6 rupees after a year. Investing the foreign unit abroad yields 1.04 foreign units. Equal hedged proceeds require a forward quote of 129.6/1.04, about Rs 124.62. Reversing the quotation requires taking the reciprocal."
+      "Comparing returns in two currencies",
+      "Covered interest parity means two equally safe investments should pay the same in one currency when a forward contract fixes the future exchange rate. Assume you can move funds freely and pay no transaction fees. Compare both choices on the same date.\n\nStart with $1. Exchange it today for Rs 120 and invest at 8% for one year. You receive 120 × 1.08 = Rs 129.60. Alternatively, invest the dollar at 4% to receive $1.04. Selling those dollars forward must bring Rs 129.60 for equal returns. Divide 129.60 by 1.04 to get about Rs 124.62 per dollar.\n\nHow do you quote dollars per rupee? ||Take the reciprocal, about 1/124.62 = $0.00802 per rupee, because the units reverse."
     ],
     [
-      "Separating spending growth from inflation",
-      "If money grows 18% and velocity falls 4%, nominal spending grows by 1.18 × 0.96 − 1 = 13.28%. If real output grows 6%, the price level rises by 1.1328/1.06 − 1, about 6.87%. The additive estimate 18 − 4 − 6 = 8% ignores interactions. For exact questions multiply growth factors before converting back to percentages."
+      "Finding inflation from spending",
+      "Nominal spending measures purchases at current prices. Real output measures how much the economy produces after removing price changes. Spending equals price level times real output. To separate the two, convert each growth rate to a factor by adding its decimal form to one.\n\nMoney grows 18% and velocity, the rate at which money circulates, falls 4%. Spending rises by a factor of 1.18 × 0.96 = 1.1328, or 13.28%. Real output grows 6%. Divide the spending factor by the output factor to find the price factor, 1.1328/1.06 ≈ 1.0687. Inflation is about 6.87%.\n\nWhy does 18 − 4 − 6 give 8%? ||Adding percentage changes gives an approximation because it leaves out how the changes compound."
     ],
     [
-      "Sterilising a foreign currency purchase",
-      "Suppose the central bank buys USD 2 million at NPR 130 per dollar. It credits banks with NPR 260 million in reserves. A sale of NPR 195 million of domestic bonds to banks drains three quarters of the injection. The monetary base rises by NPR 65 million if currency is unchanged. The central bank now holds more foreign assets and fewer domestic securities. A full offset would require another NPR 65 million sale. This exercise tracks settlement balances only. To predict deposits or credit, ask whether banks want to expand lending, whether borrowers qualify and how much cash the public wishes to hold."
+      "Offsetting a rise in reserves",
+      "When a central bank buys foreign currency from banks, it can pay by increasing their reserve balances. It can then sell domestic bonds to remove some or all of those extra reserves. This offset is called sterilisation.\n\nSuppose the bank buys $2 million at Rs 130 per dollar. Reserves rise by 2 million × 130 = Rs 260 million. Banks then buy Rs 195 million of domestic bonds from it. That removes 195/260 = 75% of the increase. With currency unchanged, the monetary base rises by Rs 65 million. The central bank holds more foreign currency and fewer domestic bonds.\n\nHow much more must it sell for full sterilisation? ||Another Rs 65 million, since 260 − 195 = 65 million remains in reserves."
     ],
     [
-      "A quota with auctioned licences",
-      "At a world price of NPR 40, a small economy consumes 100 units and produces 20. For each rupee rise in price, demand falls by two units and supply rises by one. Restricting imports to 50 closes a gap of 30 units. The price rises by 30/3 = NPR 10. Domestic output reaches 30 and consumption falls to 80. Each import licence is worth NPR 10 per unit, so competitive auctions can raise NPR 500. Domestic licence owners keep that rent if licences are given away. If foreign exporters receive the rights free, the rent leaves the importing country."
+      "What is an import licence worth?",
+      "A quota limits how much a country can import. When the quota raises the local price above the world price, the right to import becomes valuable. The price gap per unit is called quota rent when other trading costs are zero.\n\nAt Rs 40, buyers want 100 units and local producers supply 20. Imports are 80. A quota of 50 cuts imports by 30. Each rupee increase reduces demand by two and raises supply by one. The gap shrinks by three per rupee. Price rises by 30/3 = Rs 10. Demand becomes 80 and supply reaches 30.\n\nWho gets the rent? ||A competitive government auction can raise 50 × 10 = Rs 500. Free licences give this gain to their holders, including foreign exporters if they receive them."
     ],
     [
-      "A dollar loan on a rupee balance sheet",
-      "A mill borrows USD 10,000 for one year at 5% when a dollar costs NPR 120. It receives NPR 1.2 million. At maturity it owes USD 10,500. If a dollar then costs NPR 132, repayment is NPR 1,386,000. The rupee cost of borrowing is 1,386,000/1,200,000 − 1 = 15.5%. Adding depreciation and interest misses the exchange loss on interest itself. A firm expecting dollar receipts on the due date can match those receipts against its debt. For example, USD 6,000 of certain receipts leaves USD 4,500 exposed. Match dates and currencies before sizing a forward contract."
+      "The rupee cost of a dollar loan",
+      "A firm earning rupees and borrowing dollars faces exchange rate risk. If the rupee loses value, repaying the same dollars costs more rupees. Compare the rupees received today with the rupees needed to repay principal and interest together.\n\nA mill borrows $10,000 at 5% for one year. At Rs 120 per dollar it receives Rs 1,200,000. It owes 10,000 × 1.05 = $10,500 next year. At Rs 132 per dollar repayment costs Rs 1,386,000. The rupee borrowing cost is (1,386,000/1,200,000 − 1) × 100 = 15.5%.\n\nHow much should the mill cover with a forward purchase if it will receive $6,000 on repayment day? ||It needs $4,500 because the receipts already cover $6,000 of the $10,500 debt."
     ]
   ],
   "qs": [

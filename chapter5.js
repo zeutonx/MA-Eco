@@ -2,68 +2,68 @@ bank.push({
   "title": "Maths and statistics",
   "notes": [
     [
-      "Market equations",
-      "Equilibrium requires equal quantities at one price. With Qd = 70 − 3P and Qs = 10 + 2P, collect the price terms to obtain 60 = 5P. Substituting P = 12 gives 34 units on both sides. A slope depends on the axes. Here ΔQd/ΔP = −3, while a graph with price on the vertical axis has slope −1/3."
+      "Finding the market price",
+      "Market equilibrium occurs when buyers want exactly the quantity sellers offer at the same price. Let P stand for price, Qd for quantity demanded and Qs for quantity supplied. To find the equilibrium price, set Qd equal to Qs.\n\nSuppose Qd = 70 − 3P and Qs = 10 + 2P. Write 70 − 3P = 10 + 2P. Subtract 10 and add 3P on both sides to get 60 = 5P. Divide by 5 to find P = 12. Check both quantities. Demand is 70 − 36 = 34 and supply is 10 + 24 = 34.\n\nWhat is the demand slope with price on the vertical axis? ||It is −1/3 because a one rupee price rise cuts demand by three units."
     ],
     [
-      "Roots and matrices",
-      "To solve x² − 9x + 20 = 0, find numbers whose sum is 9 and product is 20. Factoring gives (x − 4)(x − 5) = 0. For a matrix with rows (a,b) and (c,d), compute ad − bc. A zero determinant means the matrix has no inverse. Symmetry requires equality with the transpose, so b = c in this example."
+      "Solving equations and checking matrices",
+      "A root is a number that makes an equation true when the expression equals zero. Factoring means writing the expression as a product. A matrix is a rectangular table of numbers. Its transpose swaps rows and columns. A symmetric matrix stays the same after this swap.\n\nFor x² − 9x + 20 = 0, find two numbers adding to 9 and multiplying to 20. They are 4 and 5. So (x − 4)(x − 5) = 0 gives roots 4 and 5. For a matrix with rows (a,b) and (c,d), the determinant is ad − bc. An inverse can undo the matrix operation when this number is nonzero.\n\nDo rows (1,2) and (2,4) give a symmetric, invertible matrix? ||It is symmetric because b = c. Its determinant is 4 − 4 = 0, so no inverse exists."
     ],
     [
-      "Average and marginal cost",
-      "Divide total cost by positive output to find average cost. Differentiate total cost to find marginal cost. For C = 36 + 2Q + Q², AC = 36/Q + 2 + Q and MC = 2 + 2Q. At Q = 6 both equal 14. Fixed cost affects the average but its derivative is zero."
+      "Cost per unit and marginal cost",
+      "Average cost, AC, spreads total cost C across all units produced. Marginal cost, MC, measures how quickly cost rises as output Q increases. The derivative gives this rate of change. A fixed cost stays the same at every output, so its derivative is zero.\n\nSuppose C = 36 + 2Q + Q². Divide each term by Q for positive output to get AC = 36/Q + 2 + Q. Differentiate each term to get MC = 0 + 2 + 2Q. At six units, AC = 6 + 2 + 6 = 14 and MC = 2 + 12 = 14.\n\nWhat if fixed cost rises by Rs 12? ||At six units AC rises by 12/6 = Rs 2. MC stays at 14 because fixed cost is constant."
     ],
     [
-      "Optimisation",
-      "For profit π = 24Q − 2Q² − 10, the first derivative 24 − 4Q vanishes at Q = 6. The second derivative is −4, confirming a maximum. If capacity limits output to 4, profit still rises over the feasible interval from 0 to 4, so choose 4. In a bounded linear programme with a polygonal feasible region, compare the objective at its corners."
+      "Choosing the most profitable output",
+      "Optimisation means finding the best choice among those allowed. For a smooth profit curve, the first derivative gives its slope. A zero slope marks a possible turning point. A negative second derivative there indicates a local maximum. Always check the limits on output too.\n\nSuppose profit is π = 24Q − 2Q² − 10. The first derivative is 24 − 4Q. Setting this equal to zero gives Q = 6. The second derivative is −4, confirming a maximum. If a workshop can make only four units, profit rises throughout the allowed range, so choose four.\n\nWhere should you check a linear programme with a bounded polygon of feasible choices? ||Compare its corners because a linear objective reaches its maximum at a corner, possibly along a whole edge."
     ],
     [
-      "Choosing an average",
-      "The arithmetic mean shares the total equally. For 2, 3, 3, 20 it is 7, while both median and mode are 3. An extreme value pulls the mean towards it. For unequal groups, weight each mean by its group size. For compounded growth use a geometric mean. Two growth factors of 1.21 and 1 give an annual factor of √1.21 = 1.10."
+      "Which average fits the question?",
+      "The arithmetic mean shares a total equally. The median is the middle value after sorting, averaging the middle pair for an even count. The mode is the most frequent value. To combine group means, weight each by the number in its group.\n\nFour shops sell 2, 3, 3 and 20 bags. The mean is 28/4 = 7. The median and mode are both 3. One large shop pulls up the mean. For growth that compounds, use the geometric mean of growth factors. A 21% rise followed by zero growth gives √(1.21 × 1) = 1.10.\n\nWhat constant yearly growth gives the same total rise? ||It is 10% because 1.10 × 1.10 = 1.21 over two years."
     ],
     [
-      "Dispersion and units",
-      "For a population of 2, 4 and 6 the mean is 4. Squared deviations sum to 8, so population variance is 8/3. If estimating variance from a random sample, divide by n − 1 to get 4 instead. Standard deviation takes the square root. For positive ratio-scale means, compare relative spread with CV = 100 × SD/mean."
+      "Measuring the spread of values",
+      "Variance measures spread by squaring distances from the mean. Standard deviation, or SD, is the square root of variance and uses the original units. For a full population divide the sum of squared distances by its size n. To estimate population variance from a random sample, divide by n − 1.\n\nFor 2, 4 and 6 kg the mean is 4 kg. The distances from the mean are −2, 0 and 2. Their squares total 8. Population variance is 8/3 and SD is about 1.63 kg. As a sample, the variance estimate is 8/2 = 4.\n\nHow can you compare relative spread for weights with positive means? ||Use the coefficient of variation, 100 × SD/mean. Here the population value is about 40.8%."
     ],
     [
-      "Shape of a distribution",
-      "Skewness describes asymmetry. A few unusually large incomes can create a long right tail. Pearson’s rough relation for moderately skewed distributions is mode ≈ 3 median − 2 mean. Kurtosis β₂ = μ₄/μ₂² uses central moments and gives large deviations substantial weight. The normal benchmark is 3, or 0 when expressed as excess kurtosis."
+      "Skewness and extreme values",
+      "Skewness describes the lack of symmetry in a distribution. A few very high incomes can stretch its right side into a long tail. Kurtosis measures the influence of large distances from the mean. A central moment is the average of those signed differences raised to a chosen power.\n\nFor moderate skewness, Pearson’s rough rule gives mode ≈ 3 × median − 2 × mean. If the median is 12 and mean is 14, the estimated mode is 36 − 28 = 8. Kurtosis β₂ equals the fourth central moment divided by the square of the second, μ₄/μ₂². If these moments are 48 and 4, β₂ = 48/16 = 3.\n\nWhat is excess kurtosis here? ||It is zero because we subtract the normal distribution benchmark of 3."
     ],
     [
-      "Price indices",
-      "Laspeyres prices the base basket at current and base prices, then multiplies the ratio by 100. Paasche uses current quantities in both sums. Fisher takes √(Laspeyres × Paasche). If the two indices are 100 and 121, Fisher is 110. In ratio form, reversing time gives its reciprocal and multiplying corresponding Fisher price and quantity ratios gives the value ratio."
+      "Tracking prices with a basket",
+      "A price index compares the cost of a basket at current prices with its cost at base year prices. Divide current cost by base cost and multiply by 100. Laspeyres uses base year quantities in both costs. Paasche uses current quantities in both. Fisher combines the two using their geometric mean.\n\nSuppose Laspeyres is 100 and Paasche is 121. Fisher’s index is √(100 × 121) = 110, a 10% price rise. Divide by 100 to express it as the ratio 1.10. Under the time reversal test, swapping the years gives the reciprocal, 1/1.10.\n\nWhat does Fisher’s factor reversal test give for a quantity ratio of 1.20? ||The value ratio is 1.10 × 1.20 = 1.32 because price and quantity changes together determine spending."
     ],
     [
-      "Capitalising a payment stream",
-      "Move all receipts to one comparison date. At 10%, Rs 110 in one year and Rs 121 in two years each have present value Rs 100. An investment costing Rs 190 now therefore earns NPV of Rs 10. If only the second receipt arrives one year later, its value becomes 100/1.1 = 90.91, cutting NPV to about Rs 0.91. To accumulate equal year-end deposits of A for n years at rate r, use A[(1 + r)ⁿ − 1]/r. The final payment earns no interest before that date."
+      "What is a future payment worth today?",
+      "Present value tells you how much money today would grow into a future payment. Divide the payment by 1 plus the interest rate for each year you wait. Net present value, or NPV, subtracts today’s investment cost from the present value of future receipts.\n\nAt 10%, Rs 110 next year is worth 110/1.10 = Rs 100 now. Rs 121 in two years is worth 121/1.10² = Rs 100. Paying Rs 190 now for both gives NPV of Rs 10. Delaying the second payment one year reduces its value to Rs 90.91 and NPV to Rs 0.91.\n\nWhat do equal year-end deposits A grow to over n years at positive rate r? ||A[(1 + r)ⁿ − 1]/r, since the first earns interest for n − 1 years and the last for zero years."
     ],
     [
-      "Combining populations without losing variation",
-      "Consider groups of 20 and 30 with means 10 and 20 and variances 4 and 9. The combined mean is 16. Within-group variation contributes 0.4 × 4 + 0.6 × 9 = 7. Between-group variation contributes 0.4 × (10 − 16)² + 0.6 × (20 − 16)² = 24. Total variance is 31 and SD is √31. For corrections to individual records, recover the original sum of squares from n(variance + mean²), replace the erroneous square and recompute both moments."
+      "Combining two groups",
+      "To combine two populations, account for spread inside each group and the distance between their means. The first part is within-group variance. The second is between-group variance. Give each group a weight equal to its share of the total population.\n\nTwo groups contain 20 and 30 people, with means 10 and 20 and variances 4 and 9. Their weights are 20/50 = 0.4 and 30/50 = 0.6. The combined mean is 0.4 × 10 + 0.6 × 20 = 16. Within-group variance is 0.4 × 4 + 0.6 × 9 = 7. Between-group variance is 0.4 × (10 − 16)² + 0.6 × (20 − 16)² = 24.\n\nWhat is the combined standard deviation? ||Add both variances first to get 31, then take √31 ≈ 5.57."
     ],
     [
-      "Tax wedges and lost trades",
-      "Suppose buyers pay P = 70 − 2Q and sellers require P = 10 + Q. Initially Q = 20. A tax of 9 opens a gap of 9 between buyer and seller prices, so 60 − 3Q = 9 and Q = 17. Buyers pay 36 and sellers receive 27. Government receives 9 × 17 = 153. With linear curves and no other distortions, deadweight loss is the triangle ½ × 9 × 3 = 13.5. Tax revenue is a transfer, while the triangle measures gains forgone on the missing trades."
+      "How a tax changes trade",
+      "A tax wedge is the gap between the price buyers pay and the amount sellers keep. Some trades disappear when this gap opens. The lost gains from those trades are called deadweight loss. Tax revenue passes to the government as a transfer.\n\nBuyers will pay 70 − 2Q and sellers require 10 + Q for quantity Q. Equating them gives 60 = 3Q, so Q = 20. A Rs 9 tax changes the equation to 60 − 3Q = 9. Now Q = 17. Buyers pay Rs 36, sellers keep Rs 27 and revenue is 9 × 17 = Rs 153.\n\nWhat is deadweight loss with straight lines and no other distortions? ||The lost gains form a triangle of area ½ × 9 × (20 − 17) = Rs 13.50."
     ],
     [
-      "Optimal expenditure and changing input prices",
-      "To maximise u²v subject to 3u + 2v = 90, substitute v = (90 − 3u)/2. Differentiating the product gives 90u − 4.5u², so the positive stationary point is u = 20. This gives v = 15 and outperforms either endpoint. The spending split is 60 to 30, reflecting the exponents 2 and 1. Doubling the price of u halves its optimal amount to 10, while v stays at 15."
+      "Spending a fixed budget",
+      "Utility is a score representing satisfaction. Suppose buying quantities u and v gives utility u²v. A budget constraint lists what you can afford. Substitution lets you express one quantity using the other, so you can maximise utility using a single variable.\n\nWith Rs 90 and prices Rs 3 and Rs 2, write 3u + 2v = 90. Solve for v = (90 − 3u)/2. Utility becomes 45u² − 1.5u³. Set its derivative 90u − 4.5u² to zero. The positive solution is u = 20, giving v = 15. Either endpoint gives zero utility. Spending is Rs 60 and Rs 30, matching the powers 2 and 1.\n\nWhat if u costs Rs 6? ||The same spending shares give u = 60/6 = 10 and v = 30/2 = 15."
     ],
     [
-      "Capacity limits and the value of an extra resource",
-      "Maximise 7u + 5v with nonnegative inputs, u + v ≤ 20 and 2u + v ≤ 32. The intersection (12,8) gives 124, beating the axis corners worth 112 and 100. Increasing the second limit to 33 moves the intersection to (13,7), worth 126. One extra unit of capacity adds 2 because it allows one more u at the expense of one v. At a second limit of 40, the first constraint alone prevents further gains."
+      "What is extra capacity worth?",
+      "A linear programme finds the best value of a linear expression within given limits. Its shadow price measures the gain from relaxing one limit by one unit while other limits stay fixed. The gain can change as capacity expands.\n\nMaximise 7u + 5v for nonnegative quantities with u + v ≤ 20 and 2u + v ≤ 32. Subtract the first equality from the second at their intersection to get u = 12, then v = 8. The value is 124, beating 112, 100 and zero at the other corners. Raising 32 to 33 gives (13,7), worth 126. The gain is 2.\n\nWhy does raising the second limit above 40 give no further gain? ||At (20,0) all capacity goes to the higher earning product and the first limit still applies."
     ],
     [
-      "Tracing demand through two industries",
-      "A food processor uses 0.2 units of food and 0.1 units of packaging per unit of output. Packaging requires 0.4 units of food and 0.3 of packaging. Write gross outputs as F and P. For final orders of 40 food and 16 packaging, the balances become 0.8F − 0.4P = 40 and −0.1F + 0.7P = 16. Doubling the first equation after dividing by 0.8 gives 2F − P = 100. Substitute P = 2F − 100 into the second equation to obtain 1.3F = 86. Gross food output is about 66.15. The excess over 40 supplies intermediate users."
+      "How industries supply each other",
+      "An input-output model counts what industries supply to one another as well as to final buyers. Gross output includes both uses. Suppose each food unit uses 0.2 food and 0.1 packaging, and each packaging unit uses 0.4 food and 0.3 packaging.\n\nLet F and P be total food and packaging output. Final buyers want 40 food and 16 packaging. Subtract industrial use from output to obtain 0.8F − 0.4P = 40 and −0.1F + 0.7P = 16. Divide the first equation by 0.4 to get P = 2F − 100. Substitution gives −0.1F + 1.4F − 70 = 16, so F = 86/1.3 ≈ 66.15.\n\nWho uses the extra 26.15 food units? ||The two industries use them as inputs, leaving 40 for final buyers."
     ],
     [
-      "How quickly does a market settle?",
-      "Suppose current demand is 120 − 4P and growers supply 20 + 2L where L is last season’s price. Market clearing gives P = 25 − 0.5L. At a steady price, P = L, so 1.5P = 25 and P is about 16.67. Start instead at 20. The next two prices are 15 and 17.5. Each deviation switches sign and halves in magnitude. A negative slope alone tells us that prices alternate around equilibrium. Convergence requires the absolute slope to be below one. A slope of −1 would sustain a two-season cycle after any nonzero initial deviation."
+      "Will seasonal prices settle down?",
+      "In a cobweb model, farmers decide how much to grow using last season’s price. Today’s price adjusts until buyers take the harvest. A steady price repeats each season. Convergence means the distance from this steady price shrinks over time.\n\nLet P be today’s price and L last season’s price. Demand is 120 − 4P and supply is 20 + 2L. Equating them gives P = 25 − 0.5L. Set P = L to find 1.5P = 25, or P ≈ 16.67. Starting at 20 gives 15 next and then 17.5. The slope −0.5 changes the sign of each deviation and halves its size.\n\nWould a slope of −1 give convergence from another price? ||No. Deviations alternate at constant size. Convergence requires an absolute slope below one."
     ],
     [
-      "Repairing a survey summary",
-      "Ten wage records have mean 30 and population variance 16. One observation entered as 34 should read 24. Reconstruct the total as 10 × 30 = 300 and the sum of squares as 10 × (16 + 30²) = 9,160. Correcting the entry gives a total of 290 and a square sum of 9,160 − 34² + 24² = 8,580. The corrected mean is 29 and population variance is 858 − 29² = 17. A correction can lower the mean while raising dispersion. For sample variance, reconstruct the centred sum of squares with the divisor n − 1."
+      "Correcting a mistaken wage entry",
+      "You can repair a mean and variance without the full data list if you know the incorrect value and its replacement. Recover the total and the sum of squared values first. For a population of size n, the sum of squares equals n × (variance + mean²).\n\nTen wage entries have mean 30 and population variance 16. Replace 34 with 24. The total falls from 10 × 30 = 300 to 290. The original sum of squares is 10 × (16 + 900) = 9,160. Correct it to 9,160 − 34² + 24² = 8,580. The new mean is 29 and variance is 8,580/10 − 29² = 17.\n\nHow does reconstruction change for sample variance? ||Use (n − 1) × sample variance + n × mean² because sample variance uses divisor n − 1."
     ]
   ],
   "qs": [

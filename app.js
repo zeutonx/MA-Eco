@@ -42,10 +42,44 @@ function study(){
  page(0,`<section class="hero"><div><div class="eyebrow">Tribhuvan University · MA entrance</div><h1>Economics prep</h1><p>8 chapters &nbsp; / &nbsp; ${fmt(all.length)} questions &nbsp; / &nbsp; 80 mock exams</p><div class="actions">${link('notes/'+Math.max(next,0),next<0?'Revisit notes':state.read.length?'Continue reading →':'Start reading →')}${link('practice','Practice by level',true)}</div></div>${chart}</section><div class="row panel"><div><div class="eyebrow">Level 6 · Expert cases</div><strong>From worked examples to exam questions</strong></div><div class="actions">${link('sets/5-all','Explore cases')}${link('cards/all','Flashcards',true)}</div></div><div class="row section"><h2>Study notes</h2><small>${state.read.length} of 8 chapters read</small></div>${chapters(false)}`,true)
 }
 function toggleRead(t){state.read=state.read.includes(t)?state.read.filter(k=>k!==t):[...state.read,t];save();document.querySelector('#done').textContent=state.read.includes(t)?'✓ Read · Undo':'Mark as read'}
+const guides=[
+ ['Start with a choice you make every day. What do you give up when you spend your money or time?','P = price per unit. Q = number of units.','Marginal means the change from one extra unit.','Utility means satisfaction. A budget is the amount available to spend.','Elasticity compares a percentage response with the percentage change that caused it.'],
+ ['Imagine you run a bakery. Follow the costs of making more bread before deciding what price to charge.','Inputs are things you use, such as labour and flour. Output is what you make.','Revenue is sales income. Profit (π) equals revenue minus cost.','Average cost is cost per unit. Marginal cost (MC) is the cost of one more unit.','Marginal revenue (MR) is the extra revenue from selling one more unit.'],
+ ['Picture the whole economy as many households and firms buying from each other. Track what gets produced and who earns income.','GDP measures production inside a country. GNI measures income earned by its residents.','Nominal values use current prices. Real values remove the effect of price changes.','Y usually means total output or income. C, I and G stand for consumption, investment and government purchases.','A rise from 4% to 6% is 2 percentage points, or a 50% increase relative to 4%.'],
+ ['Follow a rupee from a wallet into a bank. Then see what happens when someone buys goods from another country.','A deposit is money held in a bank account. Reserves include cash banks keep and balances with the central bank.','Interest is the price of borrowing money. 5% a year means Rs 5 on Rs 100 for one year.','An exchange rate is the price of one currency in another.','Imports come in from abroad. Exports go out to buyers abroad. A tariff is a tax on imports in these examples.'],
+ ['Read each formula as a sentence. Write down what each letter stands for and the units of the answer before calculating.','P means price and Q means quantity. 2Q means 2 × Q. Q² means Q × Q.','A fraction such as 3/4 means 3 divided by 4. Multiply by 100 to convert 0.75 to 75%.','Σ means add up the listed values. For 2, 4 and 6, their sum is 12.','A derivative measures how quickly a value changes. For Q² the slope is 2Q, so at Q = 3 the slope is 6.'],
+ ['Before using a probability formula, ask which people or events you are counting and which group they come from.','The population is the full group of interest. A sample is the part you observe. Its size is often written n.','P(A) means the chance of event A. A chance of 0.25 means 25 in 100 on average.','In 3/10, the numerator 3 counts the cases of interest and the denominator 10 counts all eligible cases.','An estimate uses a sample to learn about the population. A larger random sample generally reduces sampling uncertainty.'],
+ ['Read a government budget like a ledger. Keep money collected, money spent and money borrowed on separate lines.','Revenue is money the government collects. Expenditure means spending.','A deficit is a shortfall over a period. Debt is the total owed at a point in time.','A rate of 10% means 10 per 100. Multiply by 0.10 to find the tax and by 1.10 to find the total including tax.','A billion is 1,000 million or 100 crore. One lakh is 100,000.'],
+ ['Ask what a figure tells you about people’s lives. For Nepal questions, write down the source, year and unit beside the number.','Per capita means per person. Divide the total by the number of people.','A share is a part divided by the whole. A weight tells you how much a group counts toward an average.','A change from 20% to 15% is a fall of 5 percentage points, or one quarter of the starting rate.','An index combines information into a single number. Always check what the index measures.']
+]
+function lesson([title,body],t,i,full){
+ const [idea,example,check]=body.split('\n\n')
+ const [question,answer]=check.split('||')
+ const stage=i< (t<2?7:8)?'Basics':i<bank[t].notes.length-3?'Apply it':'Exam example'
+ return `<article class="panel note lesson" id="lesson${i}" tabindex="-1">
+ <div class="row"><span class="eyebrow">${stage} · ${pad(i+1)} / ${bank[t].notes.length}</span>${full?'<button class="jump" onclick="jumpToLesson(-1)">Topics ↑</button>':''}</div>
+ <h2>${esc(title)}</h2><p>${esc(idea)}</p>
+ <div class="example"><strong class="eyebrow">Worked example</strong><p>${esc(example)}</p></div>
+ <details class="check"><summary><span class="eyebrow">Quick check</span> ${esc(question.trim())}</summary><p>${esc(answer.trim())}</p></details></article>`
+}
+function jumpToLesson(i){
+ const target=document.getElementById(i<0?'topics':'lesson'+i)
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start'})
+}
+function guide(t){
+ const [intro,...terms]=guides[t], lessons=bank[t].notes
+ const groups=[0,t<2?7:8,lessons.length-3,lessons.length]
+ return `<p class="lead">${esc(intro)} Start with the first ${groups[1]} lessons. Try each quick check, then open it to see the answer.</p>
+ <label for="topics" class="eyebrow">Jump to a lesson</label>
+ <select id="topics" onchange="if(this.value!=='')jumpToLesson(+this.value);this.selectedIndex=0"><option value="">Choose a topic…</option>${['Basics','Apply it','Exam examples'].map((g,j)=>`<optgroup label="${g}">${lessons.slice(groups[j],groups[j+1]).map(([h],n)=>`<option value="${groups[j]+n}">${pad(groups[j]+n+1)} · ${esc(h)}</option>`).join('')}</optgroup>`).join('')}</select>
+ <details class="terms"><summary>Words and symbols in this chapter</summary><ul>${terms.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details>`
+}
+
 function notes(t){
  const c=bank[t]
  page(0,`<a class="back" href="#study">← All chapters</a><div class="eyebrow">Chapter ${pad(t+1)}</div><h1>${c.title}</h1><div class="actions">${link('practice/'+t,'Choose difficulty')}${link('worked/'+t,'Worked examples',true)}${link('cards/'+t,'Flashcards',true)}</div>
- ${c.notes.map(([title,body],i)=>`<article class="panel note"><div class="eyebrow">${pad(t+1)} / ${pad(i+1)}</div><h2>${esc(title)}</h2>${esc(body)}</article>`).join('')}
+ ${guide(t)}${c.notes.map((item,i)=>lesson(item,t,i,true)).join('')}
  <div class="actions"><button class="sec" id="done" onclick="toggleRead(${t})">${state.read.includes(t)?'✓ Read · Undo':'Mark as read'}</button>${link('practice/'+t,'Choose difficulty →')}${link('notes/'+((t+1)%8),'Next chapter',true)}</div>`)
 }
 function browse(){
@@ -198,7 +232,7 @@ function drawCard(revealed=false){
 function worked(t){
  const c=bank[t]
  page(0,`<a href="#notes/${t}">← Full chapter</a><div class="eyebrow section">Worked examples · Chapter ${t+1}</div><h1>${esc(c.title)}</h1>
- ${c.notes.slice(-3).map(([h,b])=>`<article class="panel note"><h2>${esc(h)}</h2>${esc(b)}</article>`).join('')}
+ ${c.notes.slice(-3).map((item,i)=>lesson(item,t,c.notes.length-3+i,false)).join('')}
  <div class="actions">${link('sets/5-'+t,'Try expert cases')}${link('cards/'+t,'Test your recall',true)}</div>`)
 }
 
@@ -210,6 +244,7 @@ function sources(){page(0,`<a href="#study">← Study</a><h1>Sources & exam form
 <h2>What TU specifies</h2><p>The <a href="https://portal.tu.edu.np/notice/16246/1795166667.pdf">2083/84 admissions notice</a> specifies 50 multiple-choice questions based on bachelor’s Economics, 100 marks and a 40% pass threshold. See the <a href="https://portal.tu.edu.np/downloads/4yrsBA-syllabus_2024_03_14_10_37_09.pdf">BA subject list</a>. Check your admit card for current timing and marking rules.</p>
 <h2>How the practice sets were built</h2><p>The 2016 Kirtipur model paper and two scanned collections of TU papers informed the one-hour format, worked calculations and Nepal questions. The first four mocks use the original 200 questions. The next 76 divide the remaining 3,800 into mixed papers. The expert cases are extra untimed practice. These exercises include related scenarios that share formulas and vary assumptions, follow-up concepts and calculations. These proportions are for practice only.</p>
 <p>The 15 distinct references included four microeconomics banks, seven macroeconomics resources including Lipsey and AP exercises, a statistics bank and three entrance collections. Three duplicate uploads were excluded. The practice questions are original. Some advanced items pair a calculation with a separate concept check. External exercises informed concepts only, and unclear scan text was not treated as an answer key.</p>
+<h2>Read a little further</h2><ul><li>For choices, supply and demand, start with chapters 2 and 3 of <a href="https://openstax.org/details/books/principles-economics-3e">OpenStax Principles of Economics</a>.</li><li>For data and chance, try chapters 1 to 3 of <a href="https://www.openintro.org/book/os/">OpenIntro Statistics</a>. Follow one example with a pencil before trying the exercises.</li><li>For development, use the <a href="https://hdr.undp.org/data-center/human-development-index">UNDP guide to the Human Development Index</a> to review how health, schooling and income fit together.</li></ul>
 <h2>Nepal reading list</h2><p>Use the <a href="https://old.npc.gov.np/en/category/periodic_plans">National Planning Commission</a> for plan dates, the <a href="https://data.nsonepal.gov.np/dataset/b6c3c19b-4b15-44bf-8653-1571e76dad14/resource/46e9357a-143c-4a70-98c9-c7a29aba7b70/download/nepal-living-standard-survey.pdf">Living Standards Survey</a> for national poverty and the <a href="https://www.wto.org/english/news_e/news04_e/wto_147members_23apr04_e.htm">WTO accession record</a> for membership.</p><p>Refresh changing figures from <a href="https://www.nrb.org.np/">Nepal Rastra Bank</a> and the <a href="https://mof.gov.np/">Ministry of Finance</a>. Record each figure’s date, units and source before memorising it.</p>`)}
 function route(){
  if(state.mock&&state.mock.end<=Date.now()){finish(state.mock);return}

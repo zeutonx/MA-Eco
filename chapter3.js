@@ -2,68 +2,68 @@ bank.push({
   "title": "Income and employment",
   "notes": [
     [
-      "Domestic output and resident income",
-      "GDP counts final production inside the economy during a period. Sum value added across producers to avoid counting an input twice. If a farm sells grain for 40 and a mill sells the resulting flour for 65 to households, the two producers add 40 and 25. GNI adds net primary income from abroad to GDP. Residence determines whose primary income counts."
+      "What do GDP and GNI measure?",
+      "Gross domestic product (GDP) measures the value of final goods and services produced inside an economy during a period. Each producer’s value added equals sales minus the inputs bought from other producers and used up in production. Adding these contributions counts each stage once. Gross national income (GNI) measures the primary income residents earn from work and ownership.\n\nA farm sells grain for Rs 40 to a mill that sells flour to households for Rs 65. Assume the farm buys no inputs. The farm adds Rs 40 and the mill adds 65 − 40 = Rs 25. Together they add Rs 65 to GDP.\n\nWhat if residents earn Rs 8 abroad and nonresidents earn Rs 3 locally? ||GNI equals GDP plus net primary income from abroad, or 65 + 8 − 3 = Rs 70."
     ],
     [
-      "Spending and inventories",
-      "GDP equals C + I + G + X − M. Investment includes new capital, residential construction and changes in inventories. A machine produced this year and left unsold counts as inventory investment. An imported machine bought by a domestic firm enters investment and imports equally, so its foreign production adds zero to domestic GDP."
+      "Does an unsold machine count in GDP?",
+      "The spending formula for GDP is C + I + G + X − M. Add household consumption, investment, government purchases and exports, then subtract imports to remove foreign production. Investment includes new equipment, new housing and changes in inventories, the goods businesses hold in stock.\n\nA factory in Nepal builds a machine worth Rs 100,000 in December. It remains unsold at year-end. Inventories rise by Rs 100,000, so investment and GDP rise by that amount. If a local business buys it next year at the same price, equipment investment rises and inventories fall equally.\n\nWhat if the business imports a new machine for Rs 100,000? ||Investment and imports each rise by Rs 100,000. The two entries cancel in domestic GDP."
     ],
     [
-      "Prices and purchasing power",
-      "Real GDP values output at constant prices in a fixed-base exercise. Divide nominal GDP by real GDP and multiply by 100 to get the deflator. If nominal output is 240 and real output is 200, the index is 120. Inflation is the percentage change in an index. A rise from 120 to 126 means 5% inflation."
+      "How fast are prices rising?",
+      "Nominal GDP values output at current prices. Real GDP in a fixed-base calculation uses prices from a chosen base year. The GDP deflator is a price index covering domestic production. Divide nominal GDP by real GDP and multiply by 100. Inflation measures the percentage change in a price index over time.\n\nSuppose nominal GDP is 240 and real GDP is 200 in the same units. The deflator is 100 × 240/200 = 120. Next year it reaches 126. Subtract 120 to get the change of 6 index points. Divide by the initial 120 and multiply by 100 to get 5% inflation.\n\nWhat does a deflator of 120 tell us? ||Current output costs 20% more at current prices than at base-year prices because the base index is 100."
     ],
     [
-      "Measuring unemployment",
-      "The labour force includes the employed and people without work who are available and actively seeking it. Divide unemployment by the labour force for the unemployment rate. With 90 employed and 10 seeking work, the rate is 10%. If five seekers stop searching, it becomes 5/95, about 5.3%, even though employment stays at 90."
+      "Who counts as unemployed?",
+      "The labour force includes employed people and unemployed people. In this exercise, unemployed people have no work, are available and actively seek jobs. Divide their number by the labour force and multiply by 100 to get the unemployment rate. People who stop looking leave the labour force under this definition.\n\nIn a town, 90 people work and 10 seek work. The labour force is 90 + 10 = 100 and unemployment is 10%. Five job seekers give up searching. There are now 5 unemployed people and 95 in the labour force. The new rate is 100 × 5/95 = 5.26%.\n\nHow many new jobs explain the fall? ||Zero. Employment stays at 90. The rate falls because five people stop searching."
     ],
     [
-      "Consumption and the spending multiplier",
-      "With C = a + bYd, a is autonomous consumption and b is the marginal propensity to consume from disposable income. In a closed fixed-price model with lump-sum taxes and spare capacity, the spending multiplier is 1/(1 − b). If b = 0.75, an initial purchase of 10 ultimately adds 40 to equilibrium output through successive rounds of spending."
+      "How can one purchase lead to more spending?",
+      "Disposable income Yd is money available after taxes and transfers. In the consumption equation C = a + bYd, a is autonomous spending, what households spend even at zero disposable income. The marginal propensity to consume b tells us how much of each extra rupee households spend.\n\nAssume fixed prices, spare production capacity, no foreign trade and taxes fixed in amount. If b = 0.75, a government order worth Rs 10 lakh creates income. Recipients spend Rs 7.5 lakh, the next recipients spend Rs 5.625 lakh and so on. The spending multiplier is 1/(1 − 0.75) = 4.\n\nHow much does equilibrium output rise? ||Rs 40 lakh. Multiply the first order of Rs 10 lakh by 4 to include all spending rounds."
     ],
     [
-      "Goods and money markets together",
-      "IS shows income and interest-rate pairs that clear the goods market. A higher interest rate discourages interest-sensitive investment. LM shows pairs that clear the money market. At a given real money supply, more income raises transactions demand, requiring a higher interest rate to restore equilibrium. More government purchases shift IS right, while more real money balances shift LM right."
+      "What do IS and LM show?",
+      "IS shows combinations of income and interest rates where planned spending equals output. Higher rates make borrowing dearer, reducing investment and income. LM shows combinations where people want to hold the available money supply. With a fixed supply of money in purchasing-power terms, higher income increases the need for transaction balances, pushing interest rates up.\n\nSuppose a workshop plans a Rs 100,000 loan. Annual interest rises from Rs 5,000 at 5% to Rs 8,000 at 8%. A project earning Rs 7,000 before interest may now be cancelled. This illustrates the downward slope of IS.\n\nWhich curve shifts when government purchases rise? ||IS shifts right because planned spending rises at each rate. Increasing the real money supply shifts LM right."
     ],
     [
-      "Demand shocks and supply shocks",
-      "Sticky wages and prices allow stronger aggregate demand to raise short-run output. A rise in imported fuel costs can instead shift short-run aggregate supply left, raising the price level and reducing output. A Phillips curve relates inflation and unemployment conditional on inflation expectations and supply conditions. Higher expected inflation raises the short-run curve."
+      "Why do prices and output sometimes move apart?",
+      "Aggregate demand is total planned spending on domestic output at each price level. Short-run aggregate supply shows how much firms offer at each price level. When wages and prices adjust slowly, stronger demand can raise output. A sudden rise in production costs shifts short-run supply left.\n\nSuppose imported fuel becomes dearer. Transport and factory costs rise. In a simple example, the price index climbs from 100 to 105 and output falls from 100 to 97. That means prices rose 5% while output fell 3%. This combination suggests an adverse supply shock.\n\nWhat happens to the short-run Phillips curve when expected inflation rises? ||It shifts up. The curve shows inflation at different unemployment rates, and higher expected inflation raises inflation at each rate, other conditions unchanged."
     ],
     [
-      "Growth and productive capacity",
-      "Long-run potential output depends on labour, capital and productivity. In a standard Solow model with diminishing returns, higher saving raises the steady-state level of output per worker. Sustained growth of output per worker in the steady state requires continuing technological progress. Distinguish a one-time increase in a level from a persistent increase in its growth rate."
+      "Can higher saving keep growth going?",
+      "Potential output is how much an economy can produce sustainably with its labour, capital and productivity. In the Solow growth model, saving finances investment in capital such as machinery. Diminishing returns mean another machine adds less output as each worker already has more machines. A steady state is a position where capital per worker stays constant in the basic model.\n\nSuppose higher saving eventually raises output per worker from 100 to 120. That is a 20% gain. If output then remains at 120 the following year, growth for that year is (120 − 120)/120 = 0%.\n\nWhat supports lasting growth per worker in the standard Solow model? ||Continuing technological progress allows workers to produce more with available resources even after the transition ends."
     ],
     [
-      "Reconstructing a domestic production chain",
-      "Suppose a grower sells fibre for 18, a mill sells cloth for 55 and a shop sells it for 80. With no other intermediate inputs, contributions are 18, 37 and 25. The sum equals the final sale of 80. If asked for just the mill’s contribution, subtract its purchases from its own sales. Retail value includes both earlier stages."
+      "Tracing the value of a piece of cloth",
+      "A production chain follows a good from raw material to final sale. At every stage, subtract the cost of intermediate inputs, the goods and services used up in production, from the value of output. This gives the stage’s value added. The final price already includes the value created earlier.\n\nA grower sells fibre for Rs 18. A mill turns it into cloth worth Rs 55. A shop sells the cloth for Rs 80. Assume no other intermediate inputs. The grower adds Rs 18, the mill adds 55 − 18 = Rs 37 and the shop adds 80 − 55 = Rs 25.\n\nHow much does this chain add to GDP? ||Rs 80. Add 18 + 37 + 25. Adding all three sales would count the fibre and cloth repeatedly."
     ],
     [
-      "An output gap can change as capacity grows",
-      "An economy starts at actual output 92 and potential 100. If production grows 6% while capacity grows 2%, actual output reaches 97.52 and potential reaches 102. The gap changes from −8% to (97.52 − 102)/102 = −4.39%. Using the original potential would understate the shortfall."
+      "Is production catching up with capacity?",
+      "The output gap measures how far actual production lies above or below sustainable production, called potential output. Subtract potential from actual output, divide by potential output and multiply by 100. A negative gap indicates spare capacity. Update both figures when capacity grows.\n\nActual output starts at 92 and potential output at 100. The gap is −8%. Next year production grows 6%, reaching 92 × 1.06 = 97.52. Capacity grows 2%, reaching 100 × 1.02 = 102. The new gap is 100 × (97.52 − 102)/102 = −4.39% approximately.\n\nHas production caught up completely? ||No. The gap has narrowed, yet actual output remains 4.48 units below current capacity. Using last year’s capacity would hide part of that shortfall."
     ],
     [
-      "Solving a two-market equilibrium",
-      "Let IS be Y = 150 − 3i and LM be Y = 50 + 2i. Equating them gives 100 = 5i, hence i = 20 and Y = 90. If autonomous spending shifts the IS intercept up to 160, i becomes 22 and Y becomes 94. The horizontal shift of 10 yields only four additional units of equilibrium output because the clearing rate rises."
+      "Finding income and interest together",
+      "In an IS–LM exercise, equilibrium means the goods market and money market balance at the same income Y and interest rate i. Both equations give a value for Y, so set their right sides equal. Solve for i first and then substitute it into either equation.\n\nSuppose IS gives Y = 150 − 3i and LM gives Y = 50 + 2i. Equating them gives 100 = 5i. Hence i = 20 and Y = 90. New spending raises the IS starting value to 160. Now 110 = 5i, so i = 22 and Y = 50 + 44 = 94.\n\nWhy does income rise by only 4 when IS shifts by 10? ||The interest rate rises by 2. This reduces spending by 3 × 2 = 6, leaving 10 − 6 = 4."
     ],
     [
-      "A primary surplus and a rising debt ratio",
-      "Start with debt 80 and nominal output 160. Interest accrues at 10%, nominal GDP grows 2% and the government runs a primary surplus of 2. New debt equals 80 + 8 − 2 = 86, against new output of 163.2. The ratio rises from 50% to about 52.70%. A primary surplus can coexist with debt growth when the interest bill exceeds it."
+      "Why can debt rise during a primary surplus?",
+      "A government runs a primary surplus when revenue exceeds spending before interest payments. To update debt, add interest to opening debt and subtract the primary surplus, assuming no other changes. Divide debt by nominal GDP to measure its size relative to the economy.\n\nSuppose debt starts at Rs 80 billion and nominal GDP at Rs 160 billion. The ratio is 50%. Interest at 10% costs Rs 8 billion. With a primary surplus of Rs 2 billion, new debt is 80 + 8 − 2 = Rs 86 billion. GDP grows 2% to 160 × 1.02 = Rs 163.2 billion.\n\nDoes the ratio fall? ||No. It reaches 100 × 86/163.2 = 52.70% approximately. Interest exceeds the surplus and debt grows faster than GDP."
     ],
     [
-      "Reading positive steady states",
-      "With output per worker equal to the square root of capital per worker, saving of 24% and break-even investment of 6% of capital, equate 0.24√k and 0.06k. Dividing by √k at a positive steady state gives √k = 4. Thus output per worker is 4, capital is 16 and investment is 0.96. Check that depreciation and dilution also require 0.96."
+      "Finding steady capital per worker",
+      "In a Solow steady state, investment per worker exactly covers what is needed to keep capital per worker unchanged. This break-even investment replaces worn equipment and equips new workers. Let k mean capital per worker and √k mean output per worker.\n\nIf workers save 24% of output and break-even investment is 6% of capital, solve 0.24√k = 0.06k. For a positive solution, divide both sides by √k to get 0.24 = 0.06√k. Divide by 0.06 to get √k = 4. Squaring gives k = 16, so each worker produces 4 units.\n\nHow can you check the answer? ||Saving is 0.24 × 4 = 0.96. Break-even investment is 0.06 × 16 = 0.96. Equal amounts leave capital per worker unchanged."
     ],
     [
-      "Following workers between employment and unemployment",
-      "In a fixed labour force of 1,000, suppose 2% of employed workers separate each month and 18% of unemployed workers find work. Apply both rates to opening stocks. Starting with 200 unemployed, separations add 16 and job finding removes 36, leaving 180. The steady state satisfies 0.02(1000 − U) = 0.18U, giving U = 100. At that point 18 workers still move in each direction every month. The distance from the steady state shrinks by a factor of 1 − 0.02 − 0.18 = 0.80 each month. A stable unemployment rate can conceal substantial turnover."
+      "How do workers move between jobs and unemployment?",
+      "Job separations add to unemployment and job finding reduces it. Apply both rates to the groups at the start of the month. Unemployment reaches a steady state when the number losing jobs equals the number finding jobs.\n\nOf 1,000 workers, 200 are unemployed and 800 employed. Each month 2% of employed workers lose jobs and 18% of unemployed workers find work. This month 0.02 × 800 = 16 enter unemployment and 0.18 × 200 = 36 leave. The new total is 200 + 16 − 36 = 180. For steady unemployment U, solve 0.02(1,000 − U) = 0.18U to get 100.\n\nDoes movement stop at 100? ||No. Each month 18 move each way. Before reaching balance, the remaining gap shrinks to 1 − 0.02 − 0.18 = 80% of its previous size."
     ],
     [
-      "Remittances and demand for domestic production",
-      "Suppose households consume 80% of disposable income, taxes take 25% of domestic income and imports rise by 10% of domestic income. An extra 50 in untaxed transfers from relatives abroad directly raises consumption by 40. The induced domestic spending fraction is 0.8 × 0.75 − 0.1 = 0.5. With idle capacity and fixed prices, domestic output rises by 40/(1 − 0.5) = 80. Tax receipts rise by 20 and imports by 8. The transfer itself is secondary income from abroad. Counting it as an export would overstate domestic production and distort the multiplier calculation."
+      "How do remittances affect local production?",
+      "Money a family receives as a gift from relatives abroad is a remittance recorded as secondary income. It adds to purchasing power. Spending on domestic goods can then raise local output if firms have spare capacity and prices stay fixed.\n\nHouseholds receive Rs 50 lakh tax-free and spend 80%, or Rs 40 lakh. Each new rupee of domestic income faces 25% tax. Households spend 0.8 × 0.75 = Rs 0.60, including Rs 0.10 on imports. That leaves Rs 0.50 for domestic output. Across all rounds, output rises by 40/(1 − 0.50) = Rs 80 lakh.\n\nHow much do taxes and imports rise? ||Taxes rise by 0.25 × 80 = Rs 20 lakh and imports by 0.10 × 80 = Rs 8 lakh. The gift itself creates no export."
     ],
     [
-      "Separating price changes from production changes",
-      "A district produces 10 baskets of fruit at 4 each and 20 bags of grain at 3 each. Next year it produces 12 baskets at 5 and 16 bags at 4. Nominal output rises from 100 to 124. Valuing new quantities at old prices gives 48 + 48 = 96, so real output falls by 4%. The GDP deflator becomes 100 × 124/96 = 129.17. A fixed basket of the original quantities would now cost 50 + 80 = 130. The difference between the two price indices comes from the shift in quantities even though both cover precisely the same goods."
+      "Did the district produce more or charge more?",
+      "To separate price changes from production changes, value both years’ quantities at the same prices. For the GDP deflator use current quantities to compare prices. A fixed-basket price index keeps the original quantities throughout. The two indices can differ as the mix of goods changes.\n\nA district produces 10 fruit baskets at Rs 4 and 20 grain bags at Rs 3, worth Rs 100. Next year 12 baskets at Rs 5 and 16 bags at Rs 4 total Rs 124. At old prices they are worth 12 × 4 + 16 × 3 = Rs 96. Real output fell 4%.\n\nWhat are the two indices? ||The deflator is 100 × 124/96 = 129.17. The original basket now costs 10 × 5 + 20 × 4 = Rs 130, giving an index of 130."
     ]
   ],
   "qs": [

@@ -2,68 +2,68 @@ bank.push({
   "title": "Probability and research",
   "notes": [
     [
-      "Data and measurement",
-      "Primary data come from your own collection for the study. A published survey reused by your team is secondary. Many firms measured once form a cross-section. Annual observations on one firm form a time series. Following the same firms over years creates a panel. Check identifiers, units, duplicates and missing-value codes before calculating averages."
+      "Recognising different kinds of data",
+      "Primary data are observations you collect for your study. Secondary data come from existing sources, such as a published survey. A cross-section compares many units at one time. A time series follows one unit over time. A panel follows the same units over several periods.\n\nSuppose you interview 20 shops in Pokhara this year. You have a primary cross-section. Visit the same shops for three years and you can build a panel of 20 × 3 = 60 shop-year records. Before calculating mean sales, check shop identifiers, duplicate records, units and codes for missing answers.\n\nWhat if you use published annual sales for just one shop over ten years? ||You have a secondary time series because someone else collected the figures and you follow one shop over time."
     ],
     [
-      "Sampling a population",
-      "A simple random sample gives each possible subset of the chosen size equal probability. Stratification divides units into groups and samples within each. Cluster sampling selects groups such as villages, then studies all or some units inside them. A large online survey can still miss households without internet access. Increasing sample size alone cannot repair that coverage gap."
+      "Choosing whom to survey",
+      "A population is the full group you want to understand. A sample is the part you observe. Simple random sampling gives every possible sample of a chosen size an equal chance. Stratified sampling draws from every defined group. Cluster sampling selects whole groups first, then surveys all or some members inside them.\n\nA district has ten wards of 100 households each. Drawing ten households at random from each ward gives a stratified sample of 100. Drawing two wards at random and then 50 households from each gives a cluster sample of 100.\n\nCan a very large online survey still have coverage bias? ||Yes. Households without internet may be missing, and their circumstances may differ from those who respond."
     ],
     [
-      "Combining events",
-      "For equally likely outcomes, divide favourable cases by all cases. For A or B, add their probabilities and subtract the overlap once. A fair die gives an even number or a number above 4 on outcomes 2, 4, 5 and 6, so the probability is 4/6. Mutually exclusive events cannot coincide. Independent events satisfy P(A and B) = P(A)P(B)."
+      "Finding the chance of either event",
+      "An event is a set of possible outcomes. When all outcomes are equally likely, divide the number meeting your condition by the total number. For A or B, add the probabilities and subtract their overlap once. Mutually exclusive events have no overlap. Independent events satisfy P(A and B) = P(A) × P(B).\n\nRoll a fair die. Event A means an even number, giving 2, 4 or 6. Event B means above four, giving 5 or 6. The overlap is 6. The chance of either event is 3/6 + 2/6 − 1/6 = 4/6.\n\nAre A and B independent? ||Yes. Multiplying 3/6 by 2/6 gives 1/6, exactly the probability that both occur."
     ],
     [
-      "Conditional probability",
-      "Restrict the denominator to the given group. If 30 of 100 farms irrigate and 12 of these grow tea, P(tea given irrigation) = 12/30. If 20 farms in total grow tea, P(irrigation given tea) = 12/20. Bayes’ rule reverses the conditioning using P(A given B) = P(B given A)P(A)/P(B), assuming P(B) is positive."
+      "Which group goes in the denominator?",
+      "Conditional probability asks how likely an event is once you know something else. Start by limiting attention to the group that meets the known condition. Bayes’ rule reverses the condition using P(A given B) = P(B given A) × P(A)/P(B), provided P(B) is positive.\n\nAmong 100 farms, 30 irrigate, 20 grow tea and 12 do both. Among irrigated farms, the chance of growing tea is 12/30 = 40%. Among tea farms, the chance of irrigation is 12/20 = 60%. Bayes’ rule gives the same second answer using 0.40 × 0.30/0.20 = 0.60.\n\nWhy do the percentages differ? ||Both use the same 12 farms in the numerator. The groups under consideration contain 30 and 20 farms respectively."
     ],
     [
-      "Counts and distributions",
-      "Choose an unordered pair from six people in 6 × 5/2 = 15 ways. A binomial variable counts successes in n independent trials with constant probability p. Its mean is np and variance np(1 − p). Exactly k successes have probability C(n,k)pᵏ(1 − p)ⁿ⁻ᵏ. A Poisson count with mean λ has variance λ and probability e⁻λ of zero occurrences."
+      "Counting ways and counting successes",
+      "A combination C(n,k) counts ways to choose k items from n when order is irrelevant. A binomial count records successes in n independent attempts with the same success probability p. The chance of exactly k successes is C(n,k)pᵏ(1 − p)ⁿ⁻ᵏ. Its mean is np and variance is np(1 − p).\n\nChoosing two of six traders gives 6 × 5/2 = 15 pairs because each pair appears twice in an ordered list. If six traders independently respond with probability 0.5 each, exactly two respond with probability 15 × (0.5)⁶ = 15/64. The expected count is 6 × 0.5 = 3.\n\nFor a Poisson count of arrivals with mean λ, what is the chance of zero? ||The Poisson formula at zero gives e raised to −λ. The variance also equals λ."
     ],
     [
-      "Sampling means",
-      "A z-score measures standard deviations from the mean, so 70 with mean 60 and SD 5 gives z = 2. For independent identically distributed observations with finite positive variance, the central limit theorem makes the sample mean approximately normal at large n. Its standard error is σ/√n. At σ = 15 and n = 25, this equals 3."
+      "How much can a sample mean vary?",
+      "A z-score counts how many standard deviations a value lies above or below the mean. A standard error, or SE, measures how much an estimate varies across repeated samples. The central limit theorem says sample means become approximately normal, following a bell-shaped curve, for large samples of independent observations from the same distribution with finite positive variance.\n\nA score of 70 with mean 60 and standard deviation 5 gives z = (70 − 60)/5 = 2. For a separate survey with population standard deviation σ = 15 and sample size n = 25, the mean’s SE is σ/√n = 15/5 = 3.\n\nWhat if the sample grows to 100? ||The SE halves to 15/10 = 1.5 because the square root of sample size doubles."
     ],
     [
-      "Intervals and tests",
-      "With a normal sample mean and known σ, a 95% interval is the sample mean ± 1.96 standard errors. A mean of 50 with SE 2 gives 46.08 to 53.92. For a normal population with unknown σ, use the sample SD and a t critical value with n − 1 degrees of freedom. Reject the null when p ≤ α. A false rejection is Type I and missing a real departure is Type II."
+      "Testing a claim about a mean",
+      "A 95% confidence interval uses a method that captures the true value in about 95% of repeated samples. The null hypothesis is the claim being tested. A p-value measures how likely a result at least as extreme would be under that claim. Reject when p is at or below your chosen significance level α.\n\nFor a normally distributed sample mean with known population standard deviation, take the mean plus or minus 1.96 standard errors. With mean 50 and SE 2, this gives 50 ± 3.92, or 46.08 to 53.92. For a normal population with unknown spread, use sample SD and the t cutoff with n − 1 degrees of freedom.\n\nWhat are Type I and Type II errors? ||Type I rejects a true null. Type II misses a real departure from it."
     ],
     [
-      "Reading a regression",
-      "Ordinary least squares chooses coefficients to minimise the sum of squared residuals. In Ŷ = 5 + 3X, raising X by one raises fitted Y by 3. At X = 4 the prediction is 17. An observed 15 leaves a residual of −2. With one predictor and an intercept, R² = r². A rising spread of residuals suggests unequal error variance. A fitted association alone cannot establish causality."
+      "Reading a regression line",
+      "A regression line predicts an outcome Y from a predictor X. A residual is the observed outcome minus its prediction. Ordinary least squares chooses the line that makes the sum of squared residuals as small as possible. An association can have several causes, so the fitted line alone cannot prove causation.\n\nFor predicted sales Ŷ = 5 + 3X, the intercept 5 gives predicted sales at X = 0. Each extra unit of X raises predicted sales by 3. At X = 4, the prediction is 17. Actual sales of 15 leave a residual of −2. Widening residual spread suggests unequal error variance.\n\nWith one predictor, an intercept and correlation r = 0.8, what share of variation is explained? ||R² = r² = 0.64, or 64%."
     ],
     [
-      "Updating a hidden risk class",
-      "Suppose 20% of accounts are high risk. Failure probabilities are 0.6 for high and 0.1 for low risk. Of 1,000 accounts, expect 120 high-risk and 80 low-risk failures, so the posterior high-risk share after failure is 120/200 = 0.6. If successive outcomes are independent conditional on fixed risk, the next failure probability becomes 0.6 × 0.6 + 0.4 × 0.1 = 0.4. The updated class probability and predicted event probability answer different questions."
+      "Updating risk after a missed payment",
+      "A prior probability describes what you know before new evidence. A posterior probability updates that belief after you see the evidence. Bayes’ rule becomes easier to follow if you first count how many cases you expect in each group.\n\nOf 1,000 accounts, 20% are high risk. Suppose 60% of high-risk accounts and 10% of low-risk accounts miss a payment. Expect 200 × 0.60 = 120 high-risk misses and 800 × 0.10 = 80 low-risk misses. Among accounts that missed a payment, the high-risk share becomes 120/200 = 60%.\n\nWhat is the chance of another miss if risk stays fixed and payments are independent within each class? ||Weight each class rate by its updated share. The chance is 0.60 × 0.60 + 0.40 × 0.10 = 40%."
     ],
     [
-      "Paired observations and cluster sampling",
-      "A before score with SD 5 and after score with SD 4 have correlation 0.5. Their covariance is 10, so the variance of change is 25 + 16 − 20 = 21. With 49 independent pairs the SE is √21/7. Dependence works differently when averaging related responses. For clusters of 5 with within-cluster correlation 0.2, the mean variance is multiplied by 1 + 4 × 0.2 = 1.8 relative to independent observations. Multiply the SE by √1.8."
+      "When observations are related",
+      "Paired observations measure the same person twice. Covariance measures how two scores move together. Positive covariance reduces the variance of their difference. In a cluster sample, such as several households per village, positive correlation within villages raises the variance of the overall mean.\n\nBefore and after scores have standard deviations 5 and 4 and correlation 0.5. Covariance is 0.5 × 5 × 4 = 10. The variance of change is 5² + 4² − 2 × 10 = 21. With 49 independent pairs, the mean change has standard error √21/7 ≈ 0.65.\n\nFor equal clusters of five with correlation 0.2, how does the mean’s standard error change? ||Variance grows by a factor of 1 + (5 − 1) × 0.2 = 1.8. Multiply the standard error by √1.8."
     ],
     [
-      "Pooling independent estimates and comparing bias",
-      "Two independent unbiased estimates of one target are 12 and 18 with SEs 2 and 4. Precision weights are 1/4 and 1/16. Normalising yields 0.8 and 0.2, giving 13.2 with SE √(1/0.3125) ≈ 1.79. If estimates can be biased, compare mean squared error, which is variance plus squared bias. An estimate with bias 1 and SE 2 has MSE 5, below the MSE of 9 for an unbiased estimate with SE 3."
+      "Combining estimates fairly",
+      "An unbiased estimator gets the right answer on average across repeated samples. To combine independent unbiased estimates of the same value, give more weight to the more precise one. Precision equals one divided by variance. Variance is the square of the standard error, or SE.\n\nTwo estimates are 12 and 18 with SEs 2 and 4. Their precisions are 1/4 and 1/16. Divide each by their sum, 0.3125, to get weights 0.8 and 0.2. The combined estimate is 0.8 × 12 + 0.2 × 18 = 13.2. Its SE is √(1/0.3125) ≈ 1.79.\n\nCan an estimate with bias 1 and SE 2 beat an unbiased one with SE 3? ||Yes. Mean squared error adds variance and squared bias, giving 4 + 1 = 5 versus 9."
     ],
     [
-      "How regression slopes change when information is missing",
-      "Suppose Y = 4X + 3Z + error and the error is uncorrelated with X. If Cov(X,Z) = 6 and Var(X) = 9, omitting Z changes the slope to 4 + 3 × 6/9 = 6. In a separate simple model with true slope 4, measuring X with independent additive noise of variance 3 changes the slope to 4 × 9/(9 + 3) = 3. The first example adds an omitted association. The second inflates measured predictor variance without adding covariance with the outcome."
+      "Why a regression slope can change",
+      "Omitted variable bias arises when a missing factor affects the outcome and moves with the included predictor. Measurement error occurs when a recorded value differs from the true one. Independent random noise in a single predictor can pull the estimated slope towards zero, a pattern called attenuation.\n\nSuppose Y = 4X + 3Z + error, with error uncorrelated with X. The covariance of X and Z is 6 and the variance of X is 9. Leaving out Z gives a population slope of 4 + 3 × 6/9 = 6. In a separate simple model with slope 4, independent noise of variance 3 in X gives 4 × 9/(9 + 3) = 3.\n\nWhy does the second slope shrink? ||Noise increases measured X variance while leaving its covariance with Y unchanged."
     ],
     [
-      "Two ways to estimate programme effects",
-      "Suppose participating villages gain 15 and comparison villages gain 8. Under parallel untreated changes and no spillovers, difference-in-differences estimates 7. If untreated gains in participating villages would have exceeded comparison gains by 2, adjust to 5. In a separate random encouragement study, participation rises from 30% to 50% and mean outcomes rise by 4. If encouragement affects outcomes only through participation, nobody is discouraged by assignment and there is no interference, the estimated effect for compliers is 4/0.20 = 20."
+      "Estimating a programme’s effect",
+      "Difference-in-differences compares changes in two groups. It assumes parallel trends, meaning both groups would have changed equally without the programme. It also assumes the programme has no spillovers to comparison villages. A second method uses random encouragement to study people who participate because they were encouraged, called compliers.\n\nParticipating villages gain 15 points and comparison villages gain 8. The estimated effect is 15 − 8 = 7. If participants would already have gained two extra points, adjust to 5. In a separate study, encouragement raises participation from 30% to 50% and outcomes by 4 points. The complier effect is 4/0.20 = 20 points.\n\nWhat assumptions support the second calculation? ||Random encouragement must affect outcomes only through participation, discourage nobody and leave other people’s outcomes unaffected."
     ],
     [
-      "Sampling traders without replacement",
-      "A ward has ten registered traders, four of whom sell fruit. Select three distinct names uniformly. The chance of exactly two fruit sellers is C(4,2)C(6,1)/C(10,3) = 36/120 = 0.30. The denominator counts unordered samples. The chance that no fruit seller appears is C(6,3)/120 = 1/6. After the first draw reveals a fruit seller, the chance of another falls from 4/10 to 3/9. This dependence matters in a small register. A binomial model would hold the success probability fixed. For an expected count, however, multiplying the sample size by the original fraction still works."
+      "Drawing names without replacement",
+      "Sampling without replacement means a selected name stays out of later draws. The probability changes as the list shrinks. The hypergeometric distribution counts successes in this setting. Write C(n,k) for the number of ways to choose k names from n, ignoring order.\n\nA ward lists ten traders, including four fruit sellers. Draw three at random. There are C(10,3) = 120 groups. Exactly two fruit sellers can appear in C(4,2) × C(6,1) = 6 × 6 = 36 groups. The probability is 36/120 = 30%. No fruit seller appears with probability C(6,3)/120 = 1/6. The expected count is 3 × 4/10 = 1.2.\n\nWhy does a binomial model fail here? ||After drawing one fruit seller, the next chance falls from 4/10 to 3/9. A binomial model requires a constant probability."
     ],
     [
-      "Making sense of a noisy comparison",
-      "Two independent groups report mean weekly earnings of 460 and 430 with standard errors of 12 and 9. Their estimated gap is 30. Independence lets us add variances, giving a standard error of √(144 + 81) = 15. A normal 95% interval runs from 30 − 1.96 × 15 = 0.6 to 59.4. This narrowly excludes zero. A 99% interval using 2.576 includes zero. Report the estimate and its uncertainty together. If the groups consist of the same households before and after a programme, their covariance also enters the variance and the independent calculation needs revision."
+      "How certain is an earnings gap?",
+      "When comparing two groups, report the estimated difference and its uncertainty together. For independent estimates, add their variances to get the variance of the difference. Take the square root to recover the standard error, or SE. A higher confidence level needs a wider interval.\n\nTwo groups earn weekly means of Rs 460 and Rs 430, with SEs of 12 and 9. The gap is Rs 30. Its SE is √(12² + 9²) = 15. A normal 95% interval is 30 ± 1.96 × 15, from Rs 0.60 to Rs 59.40. A 99% interval uses 2.576 and includes zero.\n\nCan you use this calculation for the same households measured twice? ||Their earnings may be related. Subtract twice the covariance from the sum of variances before taking the square root."
     ],
     [
-      "Interpreting a treatment interaction",
-      "A study models monthly sales as 100 + 12T + 8R − 5TR, where T indicates training and R identifies rural firms. For urban firms set R = 0. Predicted sales move from 100 to 112 with training. For rural firms set R = 1. Sales move from 108 to 115, a difference of seven. The interaction of −5 means that the rural difference is five smaller. It does not mean rural sales decline. Whether these comparisons identify causal effects depends on the assignment process. When reporting an overall difference, weight the subgroup effects using the target population’s rural share."
+      "Does training help both groups equally?",
+      "An interaction term lets the association between training and sales vary by location. Let T equal one for trained firms and zero otherwise. Let R equal one for rural firms and zero for urban firms. Their product TR equals one only for trained rural firms. Causal interpretation depends on how training was assigned.\n\nPredicted monthly sales equal 100 + 12T + 8R − 5TR. For urban firms, set R = 0. Training changes predicted sales from 100 to 112. For rural firms, set R = 1. Sales move from 108 to 115. The interaction of −5 reduces the rural gain to 12 − 5 = 7.\n\nWhat is the overall predicted gain if 60% of firms are rural? ||Weight by population shares to get 0.60 × 7 + 0.40 × 12 = 9."
     ]
   ],
   "qs": [
