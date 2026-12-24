@@ -52,6 +52,18 @@ bank.push({
     [
       "Capacity limits and the value of an extra resource",
       "Maximise 7u + 5v with nonnegative inputs, u + v ≤ 20 and 2u + v ≤ 32. The intersection (12,8) gives 124, beating the axis corners worth 112 and 100. Increasing the second limit to 33 moves the intersection to (13,7), worth 126. One extra unit of capacity adds 2 because it allows one more u at the expense of one v. At a second limit of 40, the first constraint alone prevents further gains."
+    ],
+    [
+      "Tracing demand through two industries",
+      "A food processor uses 0.2 units of food and 0.1 units of packaging per unit of output. Packaging requires 0.4 units of food and 0.3 of packaging. Write gross outputs as F and P. For final orders of 40 food and 16 packaging, the balances become 0.8F − 0.4P = 40 and −0.1F + 0.7P = 16. Doubling the first equation after dividing by 0.8 gives 2F − P = 100. Substitute P = 2F − 100 into the second equation to obtain 1.3F = 86. Gross food output is about 66.15. The excess over 40 supplies intermediate users."
+    ],
+    [
+      "How quickly does a market settle?",
+      "Suppose current demand is 120 − 4P and growers supply 20 + 2L where L is last season’s price. Market clearing gives P = 25 − 0.5L. At a steady price, P = L, so 1.5P = 25 and P is about 16.67. Start instead at 20. The next two prices are 15 and 17.5. Each deviation switches sign and halves in magnitude. A negative slope alone tells us that prices alternate around equilibrium. Convergence requires the absolute slope to be below one. A slope of −1 would sustain a two-season cycle after any nonzero initial deviation."
+    ],
+    [
+      "Repairing a survey summary",
+      "Ten wage records have mean 30 and population variance 16. One observation entered as 34 should read 24. Reconstruct the total as 10 × 30 = 300 and the sum of squares as 10 × (16 + 30²) = 9,160. Correcting the entry gives a total of 290 and a square sum of 9,160 − 34² + 24² = 8,580. The corrected mean is 29 and population variance is 858 − 29² = 17. A correction can lower the mean while raising dispersion. For sample variance, reconstruct the centred sum of squares with the divisor n − 1."
     ]
   ],
   "qs": [
@@ -6054,6 +6066,246 @@ bank.push({
       "Each of 15 extra u replaces one v at the intersection since the objective slope lies between constraint slopes = 45.",
       "Treating extra capacity as added v = 60.",
       "Set up the calculation for original optimal u share using 25/93. Evaluate before rounding."
+    ],
+    [
+      "Industry balances • Food and packaging outputs satisfy F = 0.2F + 0.4P + 48 and P = 0.1F + 0.3P + 20. Find F.",
+      "80",
+      "60",
+      "68",
+      "40",
+      "Multiply 0.8F − 0.4P = 48 by 7 and −0.1F + 0.7P = 20 by 4. Adding gives 5.2F = 416, hence 80.",
+      "This ignores food used in packaging.",
+      "This sums final orders.",
+      "This is packaging output.",
+      "Eliminate the second variable."
+    ],
+    [
+      "Industry balances • With rows and columns ordered food, packaging, the matrix I − A has rows (0.8, −0.4) and (−0.1, 0.7). How much extra food output meets 13 more final packaging orders only?",
+      "10",
+      "5.2",
+      "17.5",
+      "20",
+      "The determinant is 0.56 − 0.04 = 0.52. The response is 13 × 0.4/0.52 = 10.",
+      "This counts direct inputs only.",
+      "This uses the food diagonal of the inverse.",
+      "This gives packaging output change.",
+      "Select the inverse entry by output row and demand column."
+    ],
+    [
+      "Industry balances • Gross outputs are 80 food and 40 packaging. Each unit requires respectively 3 and 2 labour hours. With 300 hours available, what common fraction of these outputs is feasible at most?",
+      "93.75%",
+      "106.67%",
+      "75%",
+      "87.5%",
+      "Labour required is 80 × 3 + 40 × 2 = 320. Scale both by 300/320 = 0.9375.",
+      "This inverts the ratio.",
+      "This uses 400 hours as the denominator.",
+      "This assumes a 40-hour shortage.",
+      "Fixed coefficients imply proportional scaling."
+    ],
+    [
+      "Industry balances • Unit prices satisfy f = 0.2f + 0.1p + 6 and p = 0.4f + 0.3p + 3. If food’s labour cost rises by 1.30 only, how much does packaging price rise?",
+      "1.00",
+      "1.30",
+      "0.52",
+      "1.75",
+      "Price changes satisfy 0.8Δf − 0.1Δp = 1.30 and 0.7Δp = 0.4Δf. Thus Δp = 0.4 × 1.30/0.52 = 1.",
+      "This assumes identical increases.",
+      "This counts one input round.",
+      "This is the food price increase.",
+      "Subtract the original equations first."
+    ],
+    [
+      "Industry balances • A nonnegative technical matrix has rows (0.5, a) and (0.25, 0.4). At which a does I − A first become singular as a rises from zero?",
+      "1.2",
+      "0.3",
+      "0.8",
+      "2.4",
+      "Set 0.5 × 0.6 − 0.25a = 0. Then a = 0.30/0.25 = 1.2.",
+      "This is the diagonal product.",
+      "This uses the original second diagonal.",
+      "This halves the cross coefficient.",
+      "A singular matrix has zero determinant."
+    ],
+    [
+      "Vegetable auction • Demand is 160 − 5P and supply is 10 + 3L with L last week’s price. Which price law clears the auction?",
+      "P = 30 − 0.6L",
+      "P = 30 + 0.6L",
+      "P = 34 − 0.6L",
+      "P = 50 − 5L/3",
+      "Equate quantities to get 5P = 150 − 3L, then divide by 5.",
+      "More supply pushes price down.",
+      "Subtract the supply intercept.",
+      "This reverses current and lagged prices.",
+      "Isolate today’s price."
+    ],
+    [
+      "Vegetable auction • Prices follow Pₜ = 30 − 0.5Pₜ₋₁ starting at 28. What is the signed deviation from equilibrium after three updates?",
+      "−1",
+      "+1",
+      "19",
+      "−4",
+      "Equilibrium is 30/1.5 = 20. The deviation becomes (28 − 20)(−0.5)³ = −1.",
+      "Three reversals leave a negative sign.",
+      "This is the price level.",
+      "This is the first deviation.",
+      "Work in deviations."
+    ],
+    [
+      "Vegetable auction • Sellers adjust forecast E by E′ = E + λ(P − E). Clearing gives P = 60 − 1.5E. Which positive λ removes forecast deviations in one update?",
+      "0.4",
+      "0.6",
+      "2/3",
+      "0.8",
+      "Substitution gives E′ = 60λ + (1 − 2.5λ)E. Set 1 − 2.5λ = 0 to get 0.4.",
+      "This leaves coefficient −0.5.",
+      "This leaves coefficient −2/3.",
+      "This leaves coefficient −1.",
+      "One-step adjustment removes dependence on E."
+    ],
+    [
+      "Vegetable auction • With Pₜ = 36 − 0.8Pₜ₋₁, a permanent demand shift raises the intercept to 45. Find the long-run price increase.",
+      "5",
+      "9",
+      "45",
+      "25",
+      "Steady prices change by (45 − 36)/(1 + 0.8) = 5.",
+      "This is the immediate impact.",
+      "This is the new intercept.",
+      "This is the new steady price.",
+      "Set consecutive prices equal."
+    ],
+    [
+      "Vegetable auction • An unexpected shock raises today’s price by 12. Subsequent price effects follow ΔPₜ = −0.5ΔPₜ₋₁. Sum all signed effects including today.",
+      "8",
+      "24",
+      "6",
+      "−4",
+      "The geometric sum is 12/(1 + 0.5) = 8.",
+      "This sums absolute effects.",
+      "This stops after two terms.",
+      "This excludes today.",
+      "Keep the negative common ratio."
+    ],
+    [
+      "Wage audit • Twenty wages average 45. An entry of 82 is replaced by 28. What is the corrected mean?",
+      "42.3",
+      "47.7",
+      "43.6",
+      "41.9",
+      "The total falls by 54, so the mean is 45 − 54/20 = 42.3.",
+      "This reverses the correction.",
+      "This subtracts 28 only.",
+      "This would require a decrease of 62.",
+      "The record count stays fixed."
+    ],
+    [
+      "Wage audit • Five wages have mean 10 and sample variance 9. Find their raw sum of squares.",
+      "536",
+      "545",
+      "136",
+      "500",
+      "Raw squares total (5 − 1) × 9 + 5 × 10² = 536.",
+      "This uses the population divisor.",
+      "This adds the squared mean only once.",
+      "This omits dispersion.",
+      "Recover the centred sum first."
+    ],
+    [
+      "Wage audit • Wages X average 40 with SD 8. A new contract pays Y = 1.25X + 10. Find the new coefficient of variation.",
+      "16.67%",
+      "20%",
+      "33.33%",
+      "13.33%",
+      "Mean becomes 60 and SD becomes 10. Thus CV = 100 × 10/60 ≈ 16.67%.",
+      "This ignores the fixed addition to mean.",
+      "This adds the bonus to SD.",
+      "This leaves SD unscaled.",
+      "A constant changes location only."
+    ],
+    [
+      "Wage audit • A frequency table gives 12 wages below 30, 20 in [30,50) and 18 at least 50. Estimate the median by uniform interpolation.",
+      "43",
+      "40",
+      "42",
+      "45",
+      "The halfway count is 25. Move (25 − 12)/20 through the class, giving 30 + 20 × 13/20 = 43.",
+      "This uses the midpoint.",
+      "This advances twelve observations.",
+      "This advances fifteen observations.",
+      "Subtract cumulative frequency below the class."
+    ],
+    [
+      "Wage audit • Wages X and hours H have population means 20 and 8, with population covariance −6. What is mean daily pay XH?",
+      "154",
+      "160",
+      "166",
+      "−6",
+      "E[XH] = E[X]E[H] + Cov(X,H) = 20 × 8 − 6 = 154.",
+      "This assumes zero covariance.",
+      "This reverses the covariance sign.",
+      "This omits the product of means.",
+      "Use the covariance identity."
+    ],
+    [
+      "Workshop • Profit is 40x + 32y − 2x² − 2xy − 2y². Which pair solves the interior first-order conditions?",
+      "(8,4)",
+      "(10,8)",
+      "(4,8)",
+      "(6,6)",
+      "Derivatives give 2x + y = 20 and x + 2y = 16. Subtract to get x − y = 4, hence (8,4).",
+      "This omits the interaction.",
+      "The higher intercept favours x.",
+      "Equal levels fail both equations.",
+      "Differentiate the cross term in both equations."
+    ],
+    [
+      "Workshop • A stationary point has Hessian rows (−4, 5) and (5, −4). How is it classified?",
+      "Saddle",
+      "Strict maximum",
+      "Strict minimum",
+      "Inconclusive second-order test",
+      "The determinant is 16 − 25 = −9, so curvature changes sign across directions.",
+      "Negative diagonals alone do not suffice.",
+      "Curvature along x is negative.",
+      "The determinant is strictly negative.",
+      "Check interaction strength."
+    ],
+    [
+      "Workshop • Production is Q = 4√(KL). Capital costs 9 and labour 4 per unit. What cost-minimising ratio K/L produces a positive target?",
+      "4/9",
+      "9/4",
+      "2/3",
+      "1",
+      "Equal marginal products per rupee imply (L/K)/9 = 1/4. Thus K/L = 4/9.",
+      "This reverses the price ratio.",
+      "This takes an unnecessary square root.",
+      "Equal quantities require equal prices here.",
+      "Match the derivative order to prices."
+    ],
+    [
+      "Workshop • Producing Q requires KL = (Q/4)². Capital costs 9 and labour 4. Find minimum cost at Q = 48.",
+      "144",
+      "72",
+      "156",
+      "288",
+      "KL = 144. Cost is at least 2√(9 × 4 × 144) = 144, attained at K = 8 and L = 18.",
+      "This counts one input bill.",
+      "Equal quantities cost 156.",
+      "This doubles total cost.",
+      "At the optimum both input bills match."
+    ],
+    [
+      "Workshop • Output is Q = K^0.3 L^0.5. Both inputs double with unchanged unit prices. By what factor does average cost change?",
+      "2^0.2",
+      "2^0.8",
+      "2^−0.2",
+      "1",
+      "Cost doubles and output grows by 2^(0.3 + 0.5). Their ratio is 2/2^0.8 = 2^0.2.",
+      "This is the output factor.",
+      "This measures output per rupee.",
+      "The exponents sum to less than one.",
+      "Compare cost growth with output growth."
     ]
   ],
   "sets": [
@@ -6666,6 +6918,58 @@ bank.push({
         493,
         21
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "What does a column of a technical coefficient matrix show?",
+      "Inputs needed per unit of one industry’s output."
+    ],
+    [
+      "When does a linear price recurrence converge from every starting price?",
+      "When its lag coefficient has absolute value below one."
+    ],
+    [
+      "Which sum reconstructs population variance from raw moments?",
+      "Mean of squares minus square of the mean."
+    ],
+    [
+      "What Hessian test gives a strict maximum in two variables?",
+      "At a stationary point, a negative first diagonal entry and positive determinant suffice."
+    ],
+    [
+      "How do you combine successive growth rates?",
+      "Multiply their growth factors and subtract one."
     ]
   ]
 });

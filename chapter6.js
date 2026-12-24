@@ -52,6 +52,18 @@ bank.push({
     [
       "Two ways to estimate programme effects",
       "Suppose participating villages gain 15 and comparison villages gain 8. Under parallel untreated changes and no spillovers, difference-in-differences estimates 7. If untreated gains in participating villages would have exceeded comparison gains by 2, adjust to 5. In a separate random encouragement study, participation rises from 30% to 50% and mean outcomes rise by 4. If encouragement affects outcomes only through participation, nobody is discouraged by assignment and there is no interference, the estimated effect for compliers is 4/0.20 = 20."
+    ],
+    [
+      "Sampling traders without replacement",
+      "A ward has ten registered traders, four of whom sell fruit. Select three distinct names uniformly. The chance of exactly two fruit sellers is C(4,2)C(6,1)/C(10,3) = 36/120 = 0.30. The denominator counts unordered samples. The chance that no fruit seller appears is C(6,3)/120 = 1/6. After the first draw reveals a fruit seller, the chance of another falls from 4/10 to 3/9. This dependence matters in a small register. A binomial model would hold the success probability fixed. For an expected count, however, multiplying the sample size by the original fraction still works."
+    ],
+    [
+      "Making sense of a noisy comparison",
+      "Two independent groups report mean weekly earnings of 460 and 430 with standard errors of 12 and 9. Their estimated gap is 30. Independence lets us add variances, giving a standard error of √(144 + 81) = 15. A normal 95% interval runs from 30 − 1.96 × 15 = 0.6 to 59.4. This narrowly excludes zero. A 99% interval using 2.576 includes zero. Report the estimate and its uncertainty together. If the groups consist of the same households before and after a programme, their covariance also enters the variance and the independent calculation needs revision."
+    ],
+    [
+      "Interpreting a treatment interaction",
+      "A study models monthly sales as 100 + 12T + 8R − 5TR, where T indicates training and R identifies rural firms. For urban firms set R = 0. Predicted sales move from 100 to 112 with training. For rural firms set R = 1. Sales move from 108 to 115, a difference of seven. The interaction of −5 means that the rural difference is five smaller. It does not mean rural sales decline. Whether these comparisons identify causal effects depends on the assignment process. When reporting an overall difference, weight the subgroup effects using the target population’s rural share."
     ]
   ],
   "qs": [
@@ -6054,6 +6066,246 @@ bank.push({
       "Ignoring predictor variance = -20.",
       "Bias alone = -8.",
       "Set up the calculation for variance of fitted outcome using X alone using (4 × 3-8 × 3)^2/3. Evaluate before rounding."
+    ],
+    [
+      "Trader register • Six of 15 traders are wholesalers. Four distinct names are sampled uniformly. What is the chance of exactly two wholesalers?",
+      "540/1365",
+      "225/1365",
+      "216/1365",
+      "6/15",
+      "Choose 2 of 6 and 2 of 9. The probability is 15 × 36/C(15,4) = 540/1365.",
+      "There are 36 ways to choose two retailers.",
+      "Six counts single wholesalers only.",
+      "This is a single-draw probability.",
+      "Use unordered combinations throughout."
+    ],
+    [
+      "Trader register • Among 12 names, three have expired permits. Draw two without replacement. Given at least one expired permit, what is the chance both expired?",
+      "1/10",
+      "1/22",
+      "1/6",
+      "1/4",
+      "There are C(12,2) − C(9,2) = 30 eligible pairs. Three have both expired, so 3/30 = 1/10.",
+      "This is the unconditional probability.",
+      "This replaces the conditioning event with an incorrect pair count.",
+      "This is the expired share.",
+      "Remove all pairs with two valid permits."
+    ],
+    [
+      "Trader register • A uniform sample of five distinct traders comes from 20, eight of them exporters. Find the variance of the exporter count.",
+      "18/19",
+      "1.2",
+      "2",
+      "0.24",
+      "The variance is 5 × 0.4 × 0.6 × 15/19 = 18/19.",
+      "This ignores finite population correction.",
+      "This is the expected count.",
+      "This is a single indicator variance.",
+      "Use (N − n)/(N − 1) for a count."
+    ],
+    [
+      "Trader register • Randomly order ten records including four inactive ones. What is the probability the first inactive record appears third?",
+      "1/6",
+      "0.144",
+      "1/3",
+      "2/5",
+      "Two active then one inactive gives (6/10)(5/9)(4/8) = 1/6.",
+      "This assumes replacement.",
+      "This counts two active draws only.",
+      "This describes inactivity at a fixed position regardless of earlier records.",
+      "Track remaining records."
+    ],
+    [
+      "Trader register • A simple random sample of six from 30 includes trader A. Given this, what is the probability trader B is also selected?",
+      "5/29",
+      "6/30",
+      "6/29",
+      "1/29",
+      "A occupies one place. B can fill any of 6 − 1 = 5 remaining places among 29 names, giving 5/29.",
+      "This is unconditional.",
+      "Only five places remain.",
+      "This allows one position only.",
+      "Condition on the known inclusion."
+    ],
+    [
+      "Ward survey • Urban and rural households number 800 and 200. Independent samples of 50 each report mean spending 60 and 35. Estimate mean spending across households.",
+      "55",
+      "47.5",
+      "40",
+      "95",
+      "Population weights give 0.8 × 60 + 0.2 × 35 = 55.",
+      "This weights equal samples equally.",
+      "This reverses population weights.",
+      "This adds subgroup means.",
+      "Use target population shares."
+    ],
+    [
+      "Ward survey • Two strata contain 600 and 400 households with outcome SDs 10 and 30. Under equal costs, how should 90 interviews be split to minimise variance?",
+      "(30,60)",
+      "(54,36)",
+      "(45,45)",
+      "(60,30)",
+      "Neyman weights are 600 × 10 and 400 × 30. The ratio 1 to 2 splits 90 into 30 and 60.",
+      "This uses population sizes alone.",
+      "This ignores size and spread.",
+      "This reverses optimal shares.",
+      "Allocate in proportion to size times SD."
+    ],
+    [
+      "Ward survey • Independent strata have population shares 0.6 and 0.4. Their estimated means have standard errors 5 and 10. Find the combined standard error.",
+      "5",
+      "7",
+      "√55",
+      "15",
+      "Variance is 0.6² × 25 + 0.4² × 100 = 25. Its root is 5.",
+      "This averages standard errors.",
+      "This uses unsquared weights.",
+      "This adds standard errors.",
+      "Square the weights when combining variances."
+    ],
+    [
+      "Ward survey • Selection probability is 0.25 and conditional response probability is 0.8 for a household. With correct probabilities, what weight accounts for both stages?",
+      "5",
+      "4",
+      "1.25",
+      "3.2",
+      "Observation probability is 0.25 × 0.8 = 0.2. The reciprocal is 5.",
+      "This adjusts only for sampling.",
+      "This adjusts only for response.",
+      "This shrinks the sampling weight.",
+      "Use the joint observation probability."
+    ],
+    [
+      "Ward survey • A sample reaches 80% of selected households. Respondents have mean income 50. If the full selected sample mean is 46, what is the missing group’s mean?",
+      "30",
+      "42",
+      "40",
+      "20",
+      "Solve 46 = 0.8 × 50 + 0.2m. Thus m = 6/0.2 = 30.",
+      "This assumes equal shares.",
+      "This is the respondent contribution.",
+      "This is the gap from respondent income.",
+      "Distinguish the missing mean from its contribution."
+    ],
+    [
+      "Earnings trial • Independent treatment and control means are 240 and 220 with standard errors 8 and 6. What z statistic tests a zero difference?",
+      "2",
+      "1.43",
+      "10",
+      "2.5",
+      "The gap is 20 and its SE is √(8² + 6²) = 10. Hence z = 2.",
+      "This adds standard errors.",
+      "This is the gap’s standard error.",
+      "This ignores control uncertainty.",
+      "Standardise the difference."
+    ],
+    [
+      "Earnings trial • A normal 95% interval for an effect is [10.4,49.6]. Using 1.96, recover the standard error.",
+      "10",
+      "19.6",
+      "20",
+      "30",
+      "The half-width is (49.6 − 10.4)/2 = 19.6. Divide by 1.96 to get 10.",
+      "This is the margin.",
+      "This uses full width.",
+      "This is the estimate.",
+      "Intervals extend on both sides."
+    ],
+    [
+      "Earnings trial • Known individual SD is 24. For an independent sample mean, how many observations ensure a 95% normal margin at most 5 using 1.96?",
+      "89",
+      "88",
+      "24",
+      "9",
+      "Require n ≥ (1.96 × 24/5)² = 88.510464. Round up to 89.",
+      "Rounding down breaches the margin.",
+      "This roughly omits the critical value.",
+      "This omits squaring.",
+      "Always check the integer bound."
+    ],
+    [
+      "Earnings trial • A one-sided rule rejects when the estimate exceeds 15. Under a true effect of 20, estimates are normal with SE 5. Given Φ(1) = 0.8413, find power.",
+      "0.8413",
+      "0.1587",
+      "0.5",
+      "0.05",
+      "The threshold standardises to (15 − 20)/5 = −1. The upper tail is Φ(1) = 0.8413.",
+      "This is the missed rejection probability.",
+      "This applies at a true effect of 15.",
+      "Size under the null differs from power.",
+      "Centre on the alternative."
+    ],
+    [
+      "Earnings trial • Three independent tests each use size 0.05. If all nulls hold, what is the chance of at least one false rejection?",
+      "0.142625",
+      "0.15",
+      "0.000125",
+      "0.857375",
+      "No rejection has probability 0.95³ = 0.857375. Its complement is 0.142625.",
+      "This double counts overlaps.",
+      "This requires all three rejections.",
+      "This is the complement.",
+      "Check independence before multiplying."
+    ],
+    [
+      "Training study • Predicted profit is 80 + 15T + 6R − 9TR for binary training T and rural status R. What training difference is predicted for rural firms?",
+      "6",
+      "15",
+      "−9",
+      "92",
+      "Set R = 1. The coefficient on T becomes 15 − 9 = 6.",
+      "This is the urban difference.",
+      "This is the change between subgroup differences.",
+      "This is trained rural profit.",
+      "Compare two predictions holding location fixed."
+    ],
+    [
+      "Training study • Training differences are 12 for urban firms and 4 for rural firms. A target district is 75% rural. Find its standardised difference.",
+      "6",
+      "8",
+      "10",
+      "16",
+      "Weight by target shares. 0.25 × 12 + 0.75 × 4 = 6.",
+      "This assumes equal shares.",
+      "This reverses the shares.",
+      "This sums the effects.",
+      "Use a common target mix."
+    ],
+    [
+      "Training study • A rural effect equals the sum of training and interaction coefficients. Their estimated variances are 16 and 9 with covariance −6. Find its standard error.",
+      "√13",
+      "5",
+      "√19",
+      "√37",
+      "Variance of the sum is 16 + 9 + 2(−6) = 13. Take its square root.",
+      "This assumes zero covariance.",
+      "This includes covariance once.",
+      "This uses the difference formula.",
+      "Retain the covariance sign."
+    ],
+    [
+      "Training study • A log sales model estimates a binary training coefficient of 0.20. Given exp(0.20) = 1.2214, what is the exact implied percentage difference in fitted geometric means to two decimals?",
+      "22.14%",
+      "20.00%",
+      "122.14%",
+      "18.13%",
+      "The ratio is 1.2214. Subtract one and multiply by 100 for 22.14%.",
+      "This is a linear approximation.",
+      "This expresses the entire ratio as a percentage.",
+      "This reverses the comparison and takes its magnitude.",
+      "Exponentiate before converting."
+    ],
+    [
+      "Training study • A regression with intercept has residual sum of squares 180 and total sum 600. Adding training interactions reduces residual sum to 150 on the same sample. What fraction of previously unexplained variation is removed?",
+      "1/6",
+      "0.05",
+      "0.75",
+      "5/6",
+      "The reduction is 180 − 150 = 30. Divide by 180 for partial R² = 1/6.",
+      "This divides by total variation.",
+      "This is the expanded model R².",
+      "This is the unexplained fraction retained relative to the old residual.",
+      "Choose the denominator from the question."
     ]
   ],
   "sets": [
@@ -6666,6 +6918,58 @@ bank.push({
         498,
         22
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "What distribution counts successes in a simple sample without replacement?",
+      "The hypergeometric distribution."
+    ],
+    [
+      "What is an inverse inclusion weight?",
+      "One divided by the unit’s probability of selection."
+    ],
+    [
+      "How do independent estimates’ variances combine for a difference?",
+      "Add their variances."
+    ],
+    [
+      "What is power against a specified alternative?",
+      "The probability of rejecting the null under that alternative."
+    ],
+    [
+      "What does a binary interaction coefficient measure in a linear model?",
+      "The difference between two subgroup slopes or effects."
     ]
   ]
 });

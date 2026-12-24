@@ -9,8 +9,9 @@ const bank=files.map(f=>{
 const norm=s=>s.split(' — ').slice(s.includes(' — ')?1:0).join(' — ').toLowerCase().replaceAll('round to three decimal places where needed.','').replace(/[^a-z]/g,'')
 const seen=new Map()
 for(const [i,c] of bank.entries()){
+ assert(c.cards.length===5&&c.cards.every(n=>n.length===2&&n.every(v=>v.trim())))
  assert(c.notes.every(n=>n.length===2&&n.every(v=>v.trim())))
- assert.equal(c.sets.length,5)
+ assert.equal(c.sets.length,6)
  assert(c.sets.every(level=>level.every(a=>a.length&&a.length<=10)))
  assert.deepEqual(c.sets.flat(2).sort((a,b)=>a-b),c.qs.map((_,j)=>j))
  for(const [j,q] of c.qs.entries()){

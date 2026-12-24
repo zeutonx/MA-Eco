@@ -48,6 +48,18 @@ bank.push({
     [
       "Surplus accounting under taxes, ceilings and subsidies",
       "With inverse demand P = 80 − Q and supply P = Q, initial output is 40. A Rs 10 tax reduces output to 35. Government revenue is Rs 350 and the lost gains from trade are ½ × 5 × 10 = Rs 25. Combined consumer and producer surplus falls by Rs 375 before accounting for government revenue. A ceiling of Rs 35 would also reduce volume to 35 in the basic model. With efficient rationing, the gap between willingness to pay and marginal cost at that output is Rs 10, so total surplus again falls by Rs 25. The distribution differs because the tax raises revenue while the ceiling directly constrains prices and allocation."
+    ],
+    [
+      "A staple allowance changes the income response",
+      "Suppose a household must buy four measures of grain before discretionary spending begins. It maximises (G − 4)H, where H is another good. With Rs 100 and prices of Rs 5 and Rs 2, the minimum grain bill absorbs Rs 20. Split the Rs 80 balance equally between extra grain and H. Grain demand is 4 + 40/5 = 12 and H demand is 40/2 = 20. Grain takes 60% of total spending, yet only half of each extra rupee. Its income elasticity is therefore 0.50/0.60 = 5/6. A necessity can gain sales while losing budget share as income rises."
+    ],
+    [
+      "Pricing a pass for a local bus",
+      "A rider’s inverse demand for monthly trips is P = 30 − 2Q. Treat trips as divisible and assume constant marginal utility of money. At a fare of Rs 10 the rider buys ten trips and enjoys surplus of ½ × 20 × 10 = Rs 100. A pass offering zero fares raises use to fifteen trips and creates gross benefit of ½ × 30 × 15 = Rs 225. The rider will pay at most Rs 125 for the pass because ordinary tickets remain available. Of that gain, Rs 100 comes from savings on old trips and Rs 25 from additional journeys."
+    ],
+    [
+      "Valuing harvest insurance",
+      "A farmer with utility √W finishes the season with wealth of Rs 100 or Rs 400, each equally likely. Expected wealth is Rs 250. Expected utility is (10 + 20)/2 = 15, equivalent to certain wealth of Rs 225. The risk premium is Rs 25. An insurer offers to raise bad-season wealth to Rs 400 before deducting a premium in either state. Full cover then leaves Rs 400 less the premium for sure. The farmer will pay up to 400 − 225 = Rs 175. This includes the expected claim of Rs 150 as well as the Rs 25 value of removing risk."
     ]
   ],
   "qs": [
@@ -6050,6 +6062,246 @@ bank.push({
       "This measures percentage change from the base.",
       "This uses a base of one.",
       "Distinguish output sold to both buyers from desired supply at the posted price."
+    ],
+    [
+      "Grain budget • With U = (G − 4)H, prices (5, 2) and income 100, what is the vertical intercept of the grain Engel curve G(M) extended to M = 0?",
+      "2",
+      "4",
+      "0",
+      "12",
+      "G = 4 + (M − 20)/10 = 2 + M/10.",
+      "Four is subsistence consumption.",
+      "A zero intercept would imply proportional demand.",
+      "Twelve is demand at M = 100.",
+      "The extrapolated intercept lies outside the feasible income range."
+    ],
+    [
+      "Grain budget • A family maximises (G − 4)H at prices (5, 2). How much extra income raises H from 20 to 23?",
+      "12",
+      "6",
+      "15",
+      "3",
+      "Half the increment buys H, so ΔM = 2 × 2 × 3 = 12.",
+      "Six funds only H.",
+      "Fifteen uses the grain price.",
+      "Three measures units of H.",
+      "Use the marginal budget share."
+    ],
+    [
+      "Grain budget • At income 100, U = (G − 4)H and H costs 2. Grain rises from 5 to 10. How much less H is bought?",
+      "5",
+      "10",
+      "0",
+      "4",
+      "H falls from (100 − 20)/4 = 20 to (100 − 40)/4 = 15, a fall of 5.",
+      "Ten assigns the whole subsistence shock to H.",
+      "The minimum grain bill changes.",
+      "Four is the fall in grain purchases.",
+      "Reprice the minimum basket first."
+    ],
+    [
+      "Grain budget • For U = (G − 4)H and prices (5, 2), what minimum expenditure attains utility 90?",
+      "80",
+      "60",
+      "90",
+      "100",
+      "Discretionary spending D gives U = (D/10)(D/4). Thus D = √3600 = 60 and total spending is 60 + 20 = 80.",
+      "Sixty excludes subsistence.",
+      "Utility units differ from rupees.",
+      "One hundred attains utility 160.",
+      "Invert the indirect utility function."
+    ],
+    [
+      "Grain budget • With income 100, prices (5, 2) and U = (G − 4)H, a cap limits G to 10. What is the marginal utility gain from easing the cap by one infinitesimal unit, per unit?",
+      "10",
+      "25",
+      "15",
+      "6",
+      "H = 25. Along the budget dU/dG = 25 − 6 × 5/2 = 10.",
+      "This holds H fixed.",
+      "This counts only the utility cost of lost H.",
+      "Six is marginal utility of H.",
+      "Include the cost of financing extra grain."
+    ],
+    [
+      "Bus pass • Monthly inverse demand is P = 30 − 2Q with no income effects. A pass cuts the fare from 10 to 6. What maximum fee leaves the rider indifferent?",
+      "44",
+      "40",
+      "48",
+      "144",
+      "Trips rise from 10 to 12. The surplus gain is 4 × (10 + 12)/2 = 44.",
+      "Forty ignores additional trips.",
+      "This values new trips at the full saving.",
+      "This is total surplus at fare 6 before fees.",
+      "Integrate demand over the fare reduction."
+    ],
+    [
+      "Bus pass • A rider has P = 30 − 2Q. A compulsory monthly fee of 45 accompanies fare 6. What is average payment per trip at optimal use, assuming no income effects?",
+      "9.75",
+      "6",
+      "3.75",
+      "10.50",
+      "Q = (30 − 6)/2 = 12. Average payment is 6 + 45/12 = 9.75.",
+      "Six is marginal payment.",
+      "This includes only the fee per trip.",
+      "This spreads the fee over ten trips.",
+      "A paid fixed fee changes average cost."
+    ],
+    [
+      "Bus pass • Riders have inverse demands 30 − 2Q and 18 − 2Q. At fare 6 with no other travel option, what largest common fee keeps both willing to join? Assume no income effects.",
+      "36",
+      "144",
+      "90",
+      "72",
+      "The lower type buys 6 trips and gains ½ × 12 × 6 = 36. The higher type gains 144.",
+      "This excludes the lower type.",
+      "An average ignores individual participation.",
+      "This doubles the smaller triangle.",
+      "Find the tighter participation constraint."
+    ],
+    [
+      "Bus pass • A rider has P = 30 − 2Q with no income effects. Each trip costs society 8. How much surplus is lost under unlimited free trips compared with efficient use?",
+      "16",
+      "32",
+      "120",
+      "8",
+      "Free use is 15 versus efficient use of 11. Loss = ½ × 4 × 8 = 16.",
+      "This ignores benefits on extra trips.",
+      "This is total operating cost.",
+      "Eight is cost per trip.",
+      "Count the net cost of excess rides."
+    ],
+    [
+      "Bus pass • Inverse demand is P = 30 − 2Q. A pass includes eight free rides, then charges 10 per ride. What is the gross benefit less ride charges before the pass fee? Assume no income effects.",
+      "180",
+      "160",
+      "200",
+      "100",
+      "At Q = 8 willingness to pay is 14, so use rises to 10. Benefit = (30 + 10) × 10/2 = 200. Subtract 2 × 10 = 20.",
+      "This subtracts four fares.",
+      "This omits extra fares.",
+      "This charges for every ride.",
+      "Only rides above the allowance incur a fare."
+    ],
+    [
+      "Harvest risk • Wealth is 100 with probability ¼ and 400 otherwise. Under √W, what certain wealth gives equal utility?",
+      "306.25",
+      "325",
+      "225",
+      "17.5",
+      "Expected utility = 10/4 + 3 × 20/4 = 17.5. Squaring gives 306.25.",
+      "This is mean wealth.",
+      "This assumes equal probabilities.",
+      "This is utility.",
+      "Invert utility after weighting outcomes."
+    ],
+    [
+      "Harvest risk • Wealth is equally likely to be 100 or 400. A contract pays 180 only in the bad state and costs 84 in either state. What is the insurer’s expected profit before expenses?",
+      "−6",
+      "6",
+      "90",
+      "−96",
+      "Premium less expected payment is 84 − 0.5 × 180 = −6.",
+      "This reverses the sign.",
+      "This is expected payout.",
+      "This assumes a certain claim.",
+      "Price the payment by its probability."
+    ],
+    [
+      "Harvest risk • Before insurance, equally likely wealth levels are 100 and 400. A policy pays 180 in the low state for a certain premium of 84. What is the standard deviation of insured wealth?",
+      "60",
+      "120",
+      "90",
+      "150",
+      "Net outcomes are 196 and 316. Each is 60 from their mean of 256.",
+      "This is the range.",
+      "This is expected payout.",
+      "This is uninsured dispersion.",
+      "Equal probabilities make the mean the midpoint."
+    ],
+    [
+      "Harvest risk • With U = √W and equally likely wealth of 100 or 400, full cover pays 300 in the low state. What maximum percentage loading over expected payout is acceptable?",
+      "16⅔%",
+      "10%",
+      "14.29%",
+      "25%",
+      "Certainty-equivalent wealth is [(10 + 20)/2]² = 225. Maximum premium = 400 − 225 = 175. Loading = 25/150 = 16⅔%.",
+      "This divides by expected wealth.",
+      "This divides by the maximum premium.",
+      "This treats a rupee amount as a percentage.",
+      "Use the actuarially fair premium as denominator."
+    ],
+    [
+      "Harvest risk • An uninsured farmer has U = √W and wealth 100 or 400. A safer seed guarantees 256 after costs. Above what probability of low wealth is the seed strictly preferred?",
+      "0.4",
+      "0.6",
+      "0.48",
+      "0.5",
+      "Set 10p + 20(1 − p) = √256 = 16. Then p = 4/10 = 0.4.",
+      "This is the high-state probability at indifference.",
+      "This equates expected wealth.",
+      "Equal chances already favour the seed.",
+      "Compare utilities at the threshold."
+    ],
+    [
+      "Tea exchange • A owns (8 tea, 2 rice), B owns (2 tea, 8 rice). Both maximise TR. With rice as numeraire, which tea price clears both markets?",
+      "1",
+      "¼",
+      "4",
+      "2",
+      "Total tea demand = (10p + 10)/(2p) = 10, so 10p = 10 and p = 1.",
+      "This is A’s initial MRS.",
+      "This is B’s initial MRS.",
+      "At 2 aggregate tea demand is 7.5.",
+      "Value endowments at the trial price."
+    ],
+    [
+      "Tea exchange • A owns (8 tea, 2 rice) and maximises TR. If tea costs 2 and rice 1, how much tea does A supply net?",
+      "3.5",
+      "4.5",
+      "1",
+      "7",
+      "Income = 18. Tea demand = 9/2 = 4.5, so sales = 8 − 4.5 = 3.5.",
+      "This is own consumption.",
+      "Selling one leaves seven units of tea, above optimal consumption.",
+      "Seven is rice bought.",
+      "Separate consumption from endowment."
+    ],
+    [
+      "Tea exchange • A owns (8 tea, 2 rice) and maximises TR. Rice costs 1. At tea price 1, what is the point elasticity of A’s gross tea demand allowing endowment income to vary?",
+      "−0.2",
+      "−1",
+      "0.8",
+      "−0.5",
+      "T = (8p + 2)/(2p) = 4 + 1/p. At p = 1 elasticity = −1 × 1/5 = −0.2.",
+      "This holds money income fixed.",
+      "This is tea’s share in endowment value.",
+      "This uses a budget share as elasticity.",
+      "Differentiate income as well as price."
+    ],
+    [
+      "Tea exchange • Totals are 10 tea and 10 rice. A maximises T²R, B maximises TR. At an interior efficient allocation A has 4 tea. How much rice has A?",
+      "2.5",
+      "4",
+      "5",
+      "7.5",
+      "Equal MRS requires 2R/4 = (10 − R)/6, hence 4R = 10 and R = 2.5.",
+      "Equal quantities suit identical exponents.",
+      "Five splits rice evenly.",
+      "This is B’s rice.",
+      "Write B’s bundle as the residual."
+    ],
+    [
+      "Tea exchange • Two traders each maximise TR and initially hold (8, 2) and (2, 8). With totals (10, 10), what range of equal-component bundles (x, x) for A is efficient and weakly acceptable to both?",
+      "4 ≤ x ≤ 6",
+      "0 ≤ x ≤ 10",
+      "2 ≤ x ≤ 8",
+      "Only x = 5",
+      "Both require utility at least 16. Thus x² ≥ 16 and (10 − x)² ≥ 16, giving 4 through 6.",
+      "This checks feasibility alone.",
+      "At 2 one trader gets utility 4.",
+      "Equal division is only one possibility.",
+      "Intersect the contract curve with both participation constraints."
     ]
   ],
   "sets": [
@@ -6662,6 +6914,58 @@ bank.push({
         495,
         49
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "How does a subsistence bill enter discretionary income?",
+      "Subtract minimum quantities valued at current prices from income."
+    ],
+    [
+      "When is an income elasticity below one for a normal good?",
+      "When its marginal spending share is below its average budget share."
+    ],
+    [
+      "What limits a pass fee when single tickets remain available?",
+      "The increase in consumer surplus before paying the fee."
+    ],
+    [
+      "How do you recover a certainty equivalent?",
+      "Apply inverse utility to expected utility."
+    ],
+    [
+      "What does a binding consumption cap do to the last unit’s value?",
+      "Marginal willingness to pay can exceed the posted price."
     ]
   ]
 });

@@ -52,6 +52,18 @@ bank.push({
     [
       "Reading positive steady states",
       "With output per worker equal to the square root of capital per worker, saving of 24% and break-even investment of 6% of capital, equate 0.24√k and 0.06k. Dividing by √k at a positive steady state gives √k = 4. Thus output per worker is 4, capital is 16 and investment is 0.96. Check that depreciation and dilution also require 0.96."
+    ],
+    [
+      "Following workers between employment and unemployment",
+      "In a fixed labour force of 1,000, suppose 2% of employed workers separate each month and 18% of unemployed workers find work. Apply both rates to opening stocks. Starting with 200 unemployed, separations add 16 and job finding removes 36, leaving 180. The steady state satisfies 0.02(1000 − U) = 0.18U, giving U = 100. At that point 18 workers still move in each direction every month. The distance from the steady state shrinks by a factor of 1 − 0.02 − 0.18 = 0.80 each month. A stable unemployment rate can conceal substantial turnover."
+    ],
+    [
+      "Remittances and demand for domestic production",
+      "Suppose households consume 80% of disposable income, taxes take 25% of domestic income and imports rise by 10% of domestic income. An extra 50 in untaxed transfers from relatives abroad directly raises consumption by 40. The induced domestic spending fraction is 0.8 × 0.75 − 0.1 = 0.5. With idle capacity and fixed prices, domestic output rises by 40/(1 − 0.5) = 80. Tax receipts rise by 20 and imports by 8. The transfer itself is secondary income from abroad. Counting it as an export would overstate domestic production and distort the multiplier calculation."
+    ],
+    [
+      "Separating price changes from production changes",
+      "A district produces 10 baskets of fruit at 4 each and 20 bags of grain at 3 each. Next year it produces 12 baskets at 5 and 16 bags at 4. Nominal output rises from 100 to 124. Valuing new quantities at old prices gives 48 + 48 = 96, so real output falls by 4%. The GDP deflator becomes 100 × 124/96 = 129.17. A fixed basket of the original quantities would now cost 50 + 80 = 130. The difference between the two price indices comes from the shift in quantities even though both cover precisely the same goods."
     ]
   ],
   "qs": [
@@ -6054,6 +6066,246 @@ bank.push({
       "The calculation is right. Capital is measured on a date. Investment is a flow.",
       "This reverses A. Sum domestic expenditure and net exports. A yields 173, below 182.5. Capital is measured on a date. Investment is a flow.",
       "GDP measures domestic production. Tax and expenditure multipliers differ."
+    ],
+    [
+      "Labour flows • Of 1,000 workers, 200 start unemployed. Each month 2% of those employed separate and 18% of the unemployed find jobs. What expected unemployment rate follows two months with no participation changes?",
+      "16.4%",
+      "18%",
+      "16%",
+      "10%",
+      "U₁ = 200 + 16 − 36 = 180. U₂ = 180 + 16.4 − 32.4 = 164. Divide by 1,000.",
+      "This stops after one month.",
+      "This repeats a fixed net decline of 20.",
+      "This is the steady state.",
+      "Update both opening stocks."
+    ],
+    [
+      "Labour flows • With a fixed workforce and monthly separation probability 2%, which monthly job-finding probability sustains 5% unemployment?",
+      "38%",
+      "40%",
+      "36%",
+      "10%",
+      "0.02 × 0.95 = f × 0.05 gives f = 0.38.",
+      "This applies separations to everyone.",
+      "This assumes an employed share of 90%.",
+      "This gives steady unemployment near 16.7%.",
+      "Flows have different base populations."
+    ],
+    [
+      "Labour flows • Monthly separation and job-finding probabilities are 2% and 18%. With a fixed workforce, what fraction of an initial unemployment gap from steady state remains after three months?",
+      "51.2%",
+      "48.8%",
+      "55.14%",
+      "80%",
+      "The gap multiplier is 1 − 0.02 − 0.18 = 0.8. Three applications give 0.8³ = 0.512.",
+      "This is the fraction closed.",
+      "This uses only the job-finding hazard.",
+      "This is the one-month fraction.",
+      "Distinguish the gap from the unemployment level."
+    ],
+    [
+      "Labour flows • A workforce of 1,000 has 900 employed and 100 unemployed. During a month 18 lose jobs, 30 find work and 20 other unemployed people stop searching and leave the workforce. What is the closing unemployment rate to two decimals?",
+      "6.94%",
+      "6.80%",
+      "8.80%",
+      "7.46%",
+      "Unemployed = 100 + 18 − 30 − 20 = 68. Labour force = 980. Thus 68/980 = 6.94%.",
+      "This keeps the opening denominator.",
+      "This ignores exits.",
+      "This divides by closing employment of 912.",
+      "Only exits change workforce size here."
+    ],
+    [
+      "Labour flows • A panel with fixed membership reports steady unemployment of 10%. Each month 4% of all members change between employment and unemployment exactly once. What is expected unemployment duration under a constant monthly job-finding probability?",
+      "5 months",
+      "2.5 months",
+      "10 months",
+      "25 months",
+      "Each direction accounts for 2% of members. Exit probability = 0.02/0.10 = 0.2, so duration = 1/0.2 = 5.",
+      "This counts both directions as job finding.",
+      "This inverts unemployment prevalence.",
+      "This inverts gross turnover.",
+      "Split balanced flows before calculating a hazard."
+    ],
+    [
+      "Remittance case • C = 20 + 0.8(0.75Y + R), imports = 0.1Y. Other autonomous domestic demand including exports totals 100. At fixed prices with R = 50, what is equilibrium Y?",
+      "320",
+      "240",
+      "340",
+      "400",
+      "Y = 20 + 40 + 100 + 0.5Y gives Y = 160/0.5 = 320.",
+      "This omits transfer spending.",
+      "This spends all transfers immediately.",
+      "This ignores imports.",
+      "Apply the consumption propensity to transfers."
+    ],
+    [
+      "Remittance case • C = 20 + 0.8(0.75Y + R), imports = 0.1Y. With fixed prices and all other demand unchanged, R rises by 50. How much does household saving rise?",
+      "22",
+      "10",
+      "30",
+      "16",
+      "ΔY = 0.8 × 50/(1 − 0.6 + 0.1) = 80. Saving rises by 0.2 × (60 + 50) = 22.",
+      "This counts only direct transfer saving.",
+      "This applies the wrong disposable income change.",
+      "This uses gross output alone.",
+      "Include induced after-tax domestic income."
+    ],
+    [
+      "Remittance case • Consumption rises by 0.8 per unit of untaxed transfers. Imports rise by 0.2 per unit of transfers and 0.1 per unit of output. Induced consumption from output is 0.6Y. At fixed prices what is the transfer multiplier?",
+      "1.2",
+      "1.6",
+      "2",
+      "0.6",
+      "Direct domestic spending = 0.8 − 0.2 = 0.6. Divide by 1 − 0.6 + 0.1 = 0.5 to get 1.2.",
+      "This misses direct imports.",
+      "This treats the transfer as domestic purchases.",
+      "This stops after the first round.",
+      "Separate direct and induced import leakages."
+    ],
+    [
+      "Remittance case • At fixed prices C = 0.8(0.75Y + R), imports = 0.1Y. Transfers fall by 50. What increase in domestic government purchases keeps output unchanged if financed by equal extra lump-sum taxes on households?",
+      "200",
+      "40",
+      "80",
+      "50",
+      "With ΔY = 0, the demand loss is 0.8 × 50 = 40. Each balanced-budget unit adds 1 − 0.8 = 0.2. Thus ΔG = 40/0.2 = 200.",
+      "This ignores tax financing.",
+      "This is the unoffset output decline.",
+      "This equals lost transfers.",
+      "At unchanged output induced leakages are unchanged."
+    ],
+    [
+      "Remittance case • Overseas household gifts rise by 50. GDP rises 80, imports rise 8 and exports and net primary income are unchanged. What are the changes in gross national disposable income and the current account, respectively, with no other changes?",
+      "130 and 42",
+      "80 and −8",
+      "130 and −8",
+      "122 and 50",
+      "Disposable income rises 80 + 50 = 130. The current account rises 50 − 8 = 42.",
+      "This omits secondary income twice.",
+      "This omits gifts from the current account.",
+      "This deducts imports twice from income and ignores them externally.",
+      "Use the transfer in both relevant accounts."
+    ],
+    [
+      "District accounts • Base prices are (4, 3), current prices (5, 4), base quantities (10, 20) and current quantities (12, 16). What is the Laspeyres quantity index with base 100?",
+      "96",
+      "124",
+      "95.38",
+      "130",
+      "Current volumes at base prices cost 4 × 12 + 3 × 16 = 96 versus 40 + 60 = 100. Index = 96.",
+      "This is the value index.",
+      "This uses current prices as weights.",
+      "This is the fixed-basket price index.",
+      "Hold base prices fixed."
+    ],
+    [
+      "District accounts • Fruit and grain prices move from (4, 3) to (5, 4). Quantities move from (10, 20) to (12, 16). By how many index points does the base-basket price index exceed the current-basket price index, base 100?",
+      "0.83",
+      "1.00",
+      "0.64",
+      "4.00",
+      "Base basket gives 130/100 × 100 = 130. Current basket gives 124/96 × 100 = 129.17. Difference ≈ 0.83.",
+      "Rounding both indices first loses precision.",
+      "This approximates the relative percentage difference.",
+      "Four is the real output decline in percent.",
+      "Subtract indices before rounding."
+    ],
+    [
+      "District accounts • Current prices are (5, 4), base prices (4, 3), base quantities (10, 20) and current quantities (12, 16). What is the Fisher quantity index to two decimals, base 100?",
+      "95.69",
+      "96.00",
+      "95.38",
+      "109.11",
+      "Laspeyres = 96. Paasche = 100 × 124/130. Their geometric mean is √(96 × 12400/130) ≈ 95.69.",
+      "This uses base weights alone.",
+      "This uses current weights alone.",
+      "This incorrectly includes price growth.",
+      "Keep unrounded component indices."
+    ],
+    [
+      "District accounts • Base prices are (4, 3) and year-one prices (5, 4). Quantities change from (10, 20) to (12, 16) in year one and to (16, 15) in year two. What is the year-two chain volume index using preceding-year prices, base 100?",
+      "108.39",
+      "109",
+      "116",
+      "96",
+      "First link = 96/100. Next link = (80 + 60)/(60 + 64) = 140/124. Chain = 96 × 140/124 = 108.39.",
+      "This uses original prices throughout.",
+      "This misstates the second link.",
+      "This stops after year one.",
+      "Multiply successive volume relatives."
+    ],
+    [
+      "District accounts • Nominal output rises 24% and a fixed-basket CPI rises 30%. What GDP deflator increase would reconcile nominal growth with an independently measured real contraction of 4%?",
+      "29.17%",
+      "28%",
+      "30%",
+      "19.23%",
+      "Deflator factor = 1.24/0.96 = 1.2917, giving 29.17%.",
+      "This uses additive growth accounting.",
+      "The CPI uses different weights.",
+      "This treats contraction as expansion.",
+      "Use the multiplicative price-volume identity."
+    ],
+    [
+      "Loan contract • A lender requires a real return of 5% and expects inflation of 10%. What nominal interest rate achieves that return if inflation matches the forecast?",
+      "15.5%",
+      "15%",
+      "5.5%",
+      "16.67%",
+      "Gross nominal return = 1.05 × 1.10 = 1.155. Subtract one to get 15.5%.",
+      "This drops the interaction term.",
+      "This counts only inflated real interest.",
+      "This divides by a deflation factor.",
+      "Multiply gross factors."
+    ],
+    [
+      "Loan contract • A fixed nominal loan pays 15.5% over one year. Inflation turns out to be 20%. What is the lender’s realised real return?",
+      "−3.75%",
+      "−4.5%",
+      "3.75%",
+      "−5%",
+      "Real return = 1.155/1.20 − 1 = −0.0375.",
+      "This uses subtraction alone.",
+      "This reverses the sign.",
+      "This overstates the loss.",
+      "Deflate principal and interest together."
+    ],
+    [
+      "Loan contract • A borrower owes 1,155 next year. Expected inflation was 10% and actual inflation is 20%. How much purchasing power in today’s rupees does the borrower gain from the surprise compared with forecast?",
+      "87.5",
+      "105",
+      "115.5",
+      "192.5",
+      "Expected real payment = 1155/1.1 = 1050. Actual = 1155/1.2 = 962.5. Saving = 87.5.",
+      "This applies ten points to expected real payment.",
+      "This applies ten points to nominal payment.",
+      "This compares against zero inflation.",
+      "Deflate the same obligation twice."
+    ],
+    [
+      "Loan contract • A one-year deposit pays 16% nominal interest. Tax takes one quarter of nominal interest only. At 12% inflation what is the after-tax real return?",
+      "0%",
+      "3.57%",
+      "−1%",
+      "12%",
+      "Net nominal interest = 16% × 0.75 = 12%. Real return = 1.12/1.12 − 1 = 0.",
+      "This omits tax.",
+      "This overstates tax on interest.",
+      "This is net nominal return.",
+      "Apply tax before deflating."
+    ],
+    [
+      "Loan contract • Half of a 1,000 loan earns a fixed nominal 10%. The other half is indexed to realised inflation and earns 4% real. At 25% inflation what is the combined real repayment in initial rupees?",
+      "960",
+      "1,200",
+      "1,040",
+      "990",
+      "Fixed part pays 550/1.25 = 440 in real terms. Indexed part pays 500 × 1.04 = 520. Total = 960.",
+      "This is nominal repayment.",
+      "This indexes the whole loan at 4% real.",
+      "This overvalues the fixed portion.",
+      "Put both payments in the same price units."
     ]
   ],
   "sets": [
@@ -6666,6 +6918,58 @@ bank.push({
         15,
         16
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "What balances at steady unemployment in a closed labour force?",
+      "The numbers entering and leaving unemployment per period."
+    ],
+    [
+      "What is the expected spell length with a constant monthly exit probability f?",
+      "1/f months when the first possible exit is after one month."
+    ],
+    [
+      "Where does an overseas household gift enter national accounts?",
+      "Net secondary income from abroad raises national disposable income."
+    ],
+    [
+      "Which quantities weight a fixed-base GDP deflator?",
+      "Current domestic output quantities."
+    ],
+    [
+      "How does an unexpected price rise affect a fixed nominal repayment?",
+      "It reduces the purchasing power of the repayment."
     ]
   ]
 });

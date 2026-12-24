@@ -52,6 +52,18 @@ bank.push({
     [
       "Separating spending growth from inflation",
       "If money grows 18% and velocity falls 4%, nominal spending grows by 1.18 × 0.96 − 1 = 13.28%. If real output grows 6%, the price level rises by 1.1328/1.06 − 1, about 6.87%. The additive estimate 18 − 4 − 6 = 8% ignores interactions. For exact questions multiply growth factors before converting back to percentages."
+    ],
+    [
+      "Sterilising a foreign currency purchase",
+      "Suppose the central bank buys USD 2 million at NPR 130 per dollar. It credits banks with NPR 260 million in reserves. A sale of NPR 195 million of domestic bonds to banks drains three quarters of the injection. The monetary base rises by NPR 65 million if currency is unchanged. The central bank now holds more foreign assets and fewer domestic securities. A full offset would require another NPR 65 million sale. This exercise tracks settlement balances only. To predict deposits or credit, ask whether banks want to expand lending, whether borrowers qualify and how much cash the public wishes to hold."
+    ],
+    [
+      "A quota with auctioned licences",
+      "At a world price of NPR 40, a small economy consumes 100 units and produces 20. For each rupee rise in price, demand falls by two units and supply rises by one. Restricting imports to 50 closes a gap of 30 units. The price rises by 30/3 = NPR 10. Domestic output reaches 30 and consumption falls to 80. Each import licence is worth NPR 10 per unit, so competitive auctions can raise NPR 500. Domestic licence owners keep that rent if licences are given away. If foreign exporters receive the rights free, the rent leaves the importing country."
+    ],
+    [
+      "A dollar loan on a rupee balance sheet",
+      "A mill borrows USD 10,000 for one year at 5% when a dollar costs NPR 120. It receives NPR 1.2 million. At maturity it owes USD 10,500. If a dollar then costs NPR 132, repayment is NPR 1,386,000. The rupee cost of borrowing is 1,386,000/1,200,000 − 1 = 15.5%. Adding depreciation and interest misses the exchange loss on interest itself. A firm expecting dollar receipts on the due date can match those receipts against its debt. For example, USD 6,000 of certain receipts leaves USD 4,500 exposed. Match dates and currencies before sizing a forward contract."
     ]
   ],
   "qs": [
@@ -6054,6 +6066,246 @@ bank.push({
       "The calculation is right. Machinery is an imported good. Software services sold abroad earn export receipts.",
       "Both conclusions reverse the computed comparisons. Multiply relative export prices by export volume. A yields 168.45, below 188.21. Compare unhedged settlement cost with the binding forward cost. B yields 192, below 1632. Machinery is an imported good. Software services sold abroad earn export receipts.",
       "Income terms measure the purchasing power of total exports. Use the settlement spot for the counterfactual."
+    ],
+    [
+      "Reserve desk • A central bank buys USD 3m at NPR 130 and sells NPR 240m in bonds to banks. With no other changes, how much does the base change?",
+      "+NPR 150m",
+      "+NPR 390m",
+      "−NPR 150m",
+      "+NPR 630m",
+      "The purchase adds 3 × 130 = 390 million. Bond settlement drains 240, leaving 150.",
+      "This omits the drain.",
+      "The purchase exceeds the sale.",
+      "A bond sale drains reserves.",
+      "Sign each cash flow from the banks’ viewpoint."
+    ],
+    [
+      "Reserve desk • A bank begins with NPR 80m of reserves and 600m of deposits. A customer withdraws 30m in cash. At a 10% requirement, what is its new reserve position?",
+      "7m short",
+      "10m short",
+      "20m excess",
+      "3m excess",
+      "Reserves fall to 50 and required reserves to 0.10 × 570 = 57. The gap is 7.",
+      "Required reserves fall with deposits.",
+      "This is the opening surplus.",
+      "Three is the decline in requirements.",
+      "Update both sides of the balance sheet."
+    ],
+    [
+      "Reserve desk • Banks hold NPR 500m in deposits and 65m in reserves. They target 3% excess reserves above an 8% requirement. At unchanged deposits, how much could the central bank drain before the target binds?",
+      "10m",
+      "25m",
+      "15m",
+      "55m",
+      "The target is 500 × (0.08 + 0.03) = 55. The cushion is 65 − 55 = 10.",
+      "This ignores voluntary reserves.",
+      "This is the desired excess stock.",
+      "This is the total target.",
+      "Distinguish the regulatory floor from the operating target."
+    ],
+    [
+      "Reserve desk • A bank receives a new NPR 100m deposit by transfer. It holds 12% against this deposit and lends the balance. All loan proceeds move to another bank. What is the first bank’s net reserve gain?",
+      "12m",
+      "88m",
+      "100m",
+      "0",
+      "Incoming reserves are 100. Outgoing settlement is 100 × 0.88 = 88, leaving 12.",
+      "This is the outgoing payment.",
+      "This ignores clearing.",
+      "Only the loan proceeds leave.",
+      "Trace the individual bank."
+    ],
+    [
+      "Reserve desk • Foreign asset purchases create NPR 400m of reserves. A government tax transfer to its central bank account drains 60m. What bond operation leaves a net injection of 100m?",
+      "Sell 240m",
+      "Buy 240m",
+      "Sell 300m",
+      "Sell 340m",
+      "The remaining injection is 400 − 60 = 340. A sale of 340 − 100 = 240 meets the target.",
+      "Purchases add reserves.",
+      "This overlooks the tax drain.",
+      "This would fully offset the injection.",
+      "Include autonomous changes first."
+    ],
+    [
+      "Rice licences • A small importer has demand 180 − 2P and supply 3P − 20. World price is 24. What domestic price clears a quota of 40 units?",
+      "32",
+      "24",
+      "40",
+      "28",
+      "Imports equal 200 − 5P. Setting this to 40 gives P = 160/5 = 32.",
+      "At 24 import demand is 80.",
+      "At 40 imports vanish.",
+      "At 28 desired imports are 60.",
+      "Check that the quota binds."
+    ],
+    [
+      "Rice licences • A quota raises price from 24 to 32. Demand falls linearly from 132 to 116. How much consumer surplus is lost?",
+      "992",
+      "928",
+      "64",
+      "1,056",
+      "The trapezoid is (132 + 116) × 8/2 = 992.",
+      "This counts only continuing purchases.",
+      "This counts only forgone purchases’ triangle.",
+      "This values the whole initial quantity at the full increase.",
+      "Average the endpoint quantities."
+    ],
+    [
+      "Rice licences • A quota lifts price by 8. Linear domestic supply rises from 52 to 76 and demand falls from 132 to 116. All rents stay at home. Find national deadweight loss.",
+      "160",
+      "320",
+      "96",
+      "64",
+      "Production and consumption triangles sum to 8 × (24 + 16)/2 = 160.",
+      "This omits the triangle factor.",
+      "This counts production alone.",
+      "This counts consumption alone.",
+      "Domestic rents are transfers."
+    ],
+    [
+      "Rice licences • Foreign firms receive all rights to import 40 units free of licence fees. The domestic price is 32 and landed cost 24. Domestic distortion losses are 160. Find total importing-country welfare loss.",
+      "480",
+      "160",
+      "320",
+      "1,280",
+      "Foreign rent is (32 − 24) × 40 = 320. Add 160 for a loss of 480.",
+      "This assumes domestic rent retention.",
+      "This omits distortions.",
+      "This is gross sales revenue.",
+      "Identify the rent recipient."
+    ],
+    [
+      "Rice licences • Import demand shifts from 200 − 5P to 220 − 5P. A fixed quota permits 40 units. The world price remains 24. How much does unit licence rent increase?",
+      "4",
+      "20",
+      "12",
+      "0",
+      "Clearing prices rise from (200 − 40)/5 = 32 to (220 − 40)/5 = 36. Rent rises by 4.",
+      "This is the quantity shift.",
+      "This is the final rent.",
+      "A fixed quota permits the price to adjust.",
+      "Hold import volume constant."
+    ],
+    [
+      "Mill finance • A mill can borrow rupees at 14.4% or dollars at 4%. Spot is NPR 125 per dollar. Which maturity spot rate equalises one-year rupee repayments on identical proceeds?",
+      "137.50",
+      "138.00",
+      "143.00",
+      "130.00",
+      "Solve 1.04S = 125 × 1.144. Thus S = 143/1.04 = 137.50.",
+      "Subtracting rates misses compounding.",
+      "This ignores dollar interest.",
+      "This applies dollar interest to spot alone.",
+      "Compare repayment per dollar borrowed."
+    ],
+    [
+      "Mill finance • A dollar loan requires USD 21,000 at maturity. The mill receives USD 9,000 then and has bought USD 8,000 forward for that date. What exposure remains?",
+      "Short USD 4,000",
+      "Short USD 12,000",
+      "Long USD 4,000",
+      "Short USD 13,000",
+      "Net need is 21,000 − 9,000 − 8,000 = 4,000 dollars to buy.",
+      "This ignores forward delivery.",
+      "The obligation exceeds receipts.",
+      "This ignores operating receipts.",
+      "Net contracted flows by date."
+    ],
+    [
+      "Mill finance • A mill buys a dollar call with strike 132 and premium 3 rupees per dollar to cover USD 5,000. At expiry spot is 128. Ignoring financing, what is total rupee outlay including premium?",
+      "655,000",
+      "640,000",
+      "675,000",
+      "660,000",
+      "Let the call expire. Total cost is (128 + 3) × 5,000 = 655,000.",
+      "The premium is still paid.",
+      "This assumes exercise above market.",
+      "This uses strike alone.",
+      "A call gives a choice."
+    ],
+    [
+      "Mill finance • A dealer quotes NPR 130/132 per USD and INR 80/81 per USD, bid then ask. A mill buys INR via USD with rupees. What NPR cost per INR applies?",
+      "1.650",
+      "1.605",
+      "1.625",
+      "1.630",
+      "Buy USD at 132 and sell USD at 80 INR. Cost is 132/80 = 1.650.",
+      "This is the opposite side, 130/81.",
+      "The dealer sells dollars at 132.",
+      "The dealer buys dollars at 80 INR.",
+      "Follow the currency sold at each desk."
+    ],
+    [
+      "Mill finance • A mill’s unhedged dollar debt stays fixed in USD. NPR per dollar rises 12% while the domestic price index rises 8%. How much does the real rupee liability rise, approximately?",
+      "3.70%",
+      "4.00%",
+      "12.00%",
+      "−3.57%",
+      "Deflate the nominal liability factor. 1.12/1.08 − 1 ≈ 0.0370.",
+      "This is the linear approximation.",
+      "This ignores inflation.",
+      "This inverts the ratio.",
+      "Use a common purchasing-power unit."
+    ],
+    [
+      "External accounts • Goods exports are 90, imports 150, net services 12, net primary income −7 and net current transfers 48. Find the current balance.",
+      "−7",
+      "−55",
+      "0",
+      "+7",
+      "90 − 150 + 12 − 7 + 48 = −7.",
+      "This excludes transfers.",
+      "This omits primary income.",
+      "This reverses the balance.",
+      "Sum all four current components."
+    ],
+    [
+      "External accounts • Private saving is 70, investment 85 and the government runs a deficit of 12. With no public investment, what private saving would balance the current account holding the other flows fixed?",
+      "97",
+      "73",
+      "85",
+      "27",
+      "Set private saving − 12 − 85 = 0. Required private saving is 97.",
+      "A deficit reduces national saving.",
+      "This ignores public dissaving.",
+      "This is the required increase.",
+      "Separate levels from changes."
+    ],
+    [
+      "External accounts • Nominal GDP is 500, net primary income from abroad −15 and net current transfers 55. Consumption including government is 450. What is gross national saving?",
+      "90",
+      "50",
+      "35",
+      "105",
+      "Disposable income is 500 − 15 + 55 = 540. Saving is 540 − 450 = 90.",
+      "This uses GDP alone.",
+      "This excludes transfers.",
+      "This omits primary income.",
+      "Start with national disposable income."
+    ],
+    [
+      "External accounts • A country begins with net foreign assets of −80. Its current surplus is 12 and foreign asset valuation losses are 20. Assume zero capital transfers and other changes. What is the closing position?",
+      "−88",
+      "−68",
+      "−48",
+      "−112",
+      "Closing assets net of liabilities equal −80 + 12 − 20 = −88.",
+      "This ignores valuation.",
+      "This treats losses as gains.",
+      "This treats the surplus as borrowing.",
+      "Separate transactions and revaluation."
+    ],
+    [
+      "External accounts • Annual imports run at USD 12bn evenly. Gross reserves are USD 5bn, including 1bn unavailable for payments. Imports rise 25% with usable reserves unchanged. How many months are covered?",
+      "3.2",
+      "4.0",
+      "5.0",
+      "2.4",
+      "Usable reserves are 5 − 1 = 4. Monthly imports become 12 × 1.25/12 = 1.25. Cover is 4/1.25 = 3.2.",
+      "This uses gross reserves at new imports or usable reserves at old imports.",
+      "This uses both old imports and gross reserves.",
+      "This deducts the unavailable billion twice.",
+      "Match stocks to monthly flows."
     ]
   ],
   "sets": [
@@ -6666,6 +6918,58 @@ bank.push({
         497,
         50
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "What balance sheet items form the monetary base?",
+      "Currency held outside banks plus bank reserves, including vault cash."
+    ],
+    [
+      "How is an FX purchase fully sterilised?",
+      "Drain reserves equal to the domestic currency paid for the purchase."
+    ],
+    [
+      "What determines a binding import licence’s unit rent?",
+      "Domestic price less landed import cost before the licence."
+    ],
+    [
+      "When does export revenue naturally hedge a loan?",
+      "When receipts match the debt’s currency and payment date."
+    ],
+    [
+      "How do transfers enter national disposable income?",
+      "Add net current transfers from abroad to gross national income."
     ]
   ]
 });

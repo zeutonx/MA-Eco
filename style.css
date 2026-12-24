@@ -14,3 +14,9 @@ select{border:1px solid #9fbbb1;background:white;color:var(--ink);font:inherit;f
 .stem{white-space:pre-line;font:500 clamp(19px,2vw,24px)/1.45 system-ui!important;letter-spacing:-.018em}
 .stem,.note,.opt,.good,.bad,.hint{overflow-wrap:anywhere}
 .result{display:block;text-decoration:none;padding:18px 0;border-top:1px solid var(--line);color:inherit}.result:hover{color:var(--green);text-decoration:underline}#pager{margin-top:12px}
+
+.recall{margin-top:22px;padding:clamp(18px,4vw,42px)}
+.recall h2{margin:28px 0;line-height:1.35}
+.recall .note{border-top:1px solid var(--line);padding-top:20px}
+.levels .chapter:last-child .num{color:white;background:var(--green)}
+.sets.expert{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}.expert .btn{justify-content:space-between;padding:14px}

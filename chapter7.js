@@ -68,6 +68,18 @@ bank.push({
     [
       "Check the social gain from a corrective tax",
       "A unit tax of 10 reduces sales from 100 to 80 in a competitive linear market. Forgone private surplus is the triangle 0.5 × 10 × 20 = 100. If every avoided sale eliminates external damage of 7, the environmental gain is 140 and net social gain is 40. Tax receipts of 800 are a transfer within the economy under the usual equal-weight assumption; adding them again overstates the benefit."
+    ],
+    [
+      "When a benefit disappears as earnings rise",
+      "To find a household’s incentive to work, calculate the change in disposable resources, including benefits. Suppose wages are taxed at 15% and a grant of 60 falls by 40% of earnings above 100, stopping at zero. At earnings of 90 the household has 76.5 + 60 = 136.5. At 150 it has 127.5 + 40 = 167.5. Of the extra 60 earned, it keeps 31. The effective marginal rate is 15% before withdrawal, 55% during withdrawal and 15% again beyond 250. For a rise across a boundary, calculate the endpoints. Applying the highest rate to the entire change overstates the loss."
+    ],
+    [
+      "Put road maintenance and construction on the same clock",
+      "A municipality can repair a flood barrier now for 100, or risk damage of 300 one year from now. If failure probability falls from 50% to 10% with repair, expected damage avoided is 0.40 × 300 = 120. At a 10% discount rate that is worth 109.09 today. The net gain is 9.09. The break-even probability reduction is 100 × 1.10 / 300 = 36.67 percentage points. This test assumes risk neutrality and identical consequences conditional on failure. Insurance payouts can change the municipal budget without changing the physical loss. Identify whose costs the question asks you to count."
+    ],
+    [
+      "Build a debt bridge from the opening balance",
+      "Suppose a treasury owes 500 at the start of a year. Interest is 30, noninterest spending is 170 and receipts are 190. The primary surplus of 20 offsets part of interest, leaving a deficit of 10. If the treasury also buys a financial asset for 15 using debt, gross debt rises by 25 even though the deficit remains 10 under this accounting convention. If 80 of old bonds mature, gross issuance must be 105 to refinance those bonds and cover the net increase. Check the difference between the deficit, net borrowing and gross funding before choosing an option."
     ]
   ],
   "qs": [
@@ -6070,6 +6082,246 @@ bank.push({
       "The calculation is right. Sunk costs do not change with the decision.",
       "This is the entire initial value. Sunk costs do not change with the decision.",
       "Count the benefit of local amenities alongside taxes."
+    ],
+    [
+      "A wage tax is 20%. A grant of 80 falls by half of earnings above 120 until it reaches zero. What disposable income does an earner of 200 receive?",
+      "200",
+      "160",
+      "240",
+      "180",
+      "After-tax wages are 160. The grant loses 40 of 80, leaving another 40.",
+      "This excludes the remaining grant.",
+      "This keeps the full grant.",
+      "This withdraws 60 instead of half the 80 excess.",
+      "Withdrawal begins at the threshold, not at zero."
+    ],
+    [
+      "A grant starts at 80 and falls by 50% of earnings above 120. At what gross earnings does the payment first reach zero?",
+      "280",
+      "160",
+      "200",
+      "240",
+      "An extra 80/0.5 = 160 is needed beyond 120.",
+      "This is the width of the withdrawal band.",
+      "Earnings of 200 leave a grant of 40.",
+      "Earnings of 240 leave 20.",
+      "An earnings tax does not shift a gross-income threshold."
+    ],
+    [
+      "A 20% wage tax and a grant of 80 withdrawn at 50% above 120 apply. Earnings rise from 100 to 160. What share of the raise is kept?",
+      "46.67%",
+      "30%",
+      "80%",
+      "50%",
+      "Keep 48 in net wages and lose 20 of benefits. The ratio is 28/60.",
+      "This applies both rates to every rupee.",
+      "Only wage tax is counted.",
+      "This treats the withdrawal rate as the entire loss.",
+      "The first 20 of this raise faces no benefit withdrawal."
+    ],
+    [
+      "Earnings rise from 260 to 300. A 20% tax applies. A grant of 80 falls by half of gross earnings above 120, with a zero floor. What is the gain in disposable income?",
+      "22",
+      "12",
+      "32",
+      "2",
+      "The grant falls from 10 to zero. Net wages rise by 32, giving 22.",
+      "This continues withdrawal beyond exhaustion.",
+      "This ignores the final 10 of benefit loss.",
+      "This subtracts more than the remaining grant.",
+      "Check the floor before applying a marginal rate."
+    ],
+    [
+      "At earnings of 200, a grant of 80 falls by half of wages above 120. A reform halves the withdrawal rate and lowers the maximum grant to 60. With the same threshold and 20% tax, what changes?",
+      "Same income now, stronger incentive for extra work",
+      "Same income and same incentive",
+      "Income rises 20, incentive unchanged",
+      "Income falls 20, incentive weakens",
+      "Both grants equal 40. The marginal retention rate rises from 30% to 55%.",
+      "The withdrawal slope changes.",
+      "The lower maximum offsets slower withdrawal today.",
+      "The maximum falls but the current grant does not.",
+      "Distinguish the height and slope of a budget line."
+    ],
+    [
+      "A barrier costs 90 now. It lowers next year’s flood probability from 35% to 10%. Loss per flood is 440. At 10% discounting, what is expected NPV?",
+      "10",
+      "20",
+      "50",
+      "100",
+      "Expected avoided damage is 110. Its present value is 100, less the initial 90.",
+      "This ignores discounting.",
+      "This assumes every flood is prevented.",
+      "This is gross present benefit.",
+      "Only the probability reduction earns a benefit."
+    ],
+    [
+      "A barrier costs 90 now and prevents 25 percentage points of flood risk next year. At a 10% discount rate, what loss per flood justifies the investment at break-even?",
+      "396",
+      "360",
+      "99",
+      "440",
+      "Solve 0.25L = 90 × 1.10. The loss must be 396.",
+      "This ignores the timing of benefits.",
+      "This is the break-even expected benefit.",
+      "This would produce a positive NPV of 10.",
+      "Move both costs and benefits to the same date."
+    ],
+    [
+      "A barrier costs 90 today and avoids expected damage of 110 in one year. What is the largest annual discount rate consistent with nonnegative NPV?",
+      "22.22%",
+      "18.18%",
+      "10%",
+      "122.22%",
+      "Solve 110/(1+r)=90, so r=20/90.",
+      "This divides the gain by the future benefit.",
+      "This rate still leaves a positive gain.",
+      "This includes repayment of principal in the rate.",
+      "For one payment the break-even discount rate is the holding return."
+    ],
+    [
+      "A barrier cuts next year’s expected real damage by 110. A domestic insurer covers 60% of damage under a fixed premium. How much expected damage is avoided for society versus the insured town directly, before discounting?",
+      "110 and 44",
+      "44 and 44",
+      "176 and 44",
+      "110 and 66",
+      "Society saves all 110. The town bears 40% of loss, saving 44.",
+      "Insurance reallocates the remaining loss inside society.",
+      "This counts insurer savings twice.",
+      "66 is the insurer’s share.",
+      "A budget test can favour a different decision from a social appraisal."
+    ],
+    [
+      "A barrier costs 90 and avoids expected damage of 110 next year. A stronger design costs 115 and avoids 132. At 10% with equal lifetimes, which is preferred?",
+      "Basic by 5 present units",
+      "Stronger by 22",
+      "Basic by 25",
+      "Stronger by 2",
+      "The upgrade costs 25 and adds 22/1.1 = 20 of benefit. It destroys 5 of value.",
+      "This ignores extra cost and discounting.",
+      "This ignores added benefits.",
+      "The incremental NPV is negative.",
+      "Compare only the extra flows between mutually exclusive designs."
+    ],
+    [
+      "A treasury owes 600 at 5%. Revenue is 220 and primary spending is 205. A debt-financed purchase of financial assets for 25 is excluded from the deficit. What is the overall deficit and the rise in gross debt?",
+      "15 and 40",
+      "15 and 15",
+      "40 and 40",
+      "−15 and 10",
+      "Interest of 30 less the primary surplus of 15 leaves a 15 deficit. Borrow another 25 for the asset.",
+      "This ignores the asset financing.",
+      "The asset is excluded from the stated budget balance.",
+      "This treats the primary surplus as the overall balance.",
+      "Track transactions below the budget balance separately."
+    ],
+    [
+      "Debt starts at 600. The overall deficit is 15 and a financial asset purchase needs 25 more borrowing. If 140 principal matures, how much new debt must be issued with no cash drawdown?",
+      "180",
+      "40",
+      "155",
+      "780",
+      "Refinance 140 and add 15+25 of net borrowing.",
+      "This is the net increase only.",
+      "This omits the asset purchase.",
+      "The entire opening stock is not due.",
+      "Gross issuance can be large even with a small deficit."
+    ],
+    [
+      "A treasury’s gross debt rises from 600 to 640. It acquires liquid assets worth 25 and no asset values change otherwise. GDP rises from 1,000 to 1,100. Which statement follows?",
+      "Net debt rises 15 while gross debt/GDP falls",
+      "Net debt rises 40 and gross debt/GDP rises",
+      "Net debt falls 25 and the ratio is constant",
+      "Gross debt falls 15 while net debt rises",
+      "Net change is 40−25. Gross debt/GDP falls from 60% to 58.18%.",
+      "Assets offset part of the borrowing and GDP grows faster.",
+      "Borrowing exceeds the acquisition and the ratio falls.",
+      "Gross debt rises in currency terms.",
+      "Separate nominal amounts from ratios."
+    ],
+    [
+      "Opening debt is 600, GDP is 1,000 and next GDP is 1,100. Interest is 30. Additional borrowing of 25 purchases assets outside the budget. What primary balance preserves a 60% gross debt ratio?",
+      "Deficit of 5",
+      "Surplus of 5",
+      "Deficit of 30",
+      "Surplus of 25",
+      "Target debt is 660. Of the 60 allowed increase, 55 goes to interest and assets, leaving a 5 primary deficit.",
+      "A surplus would bring debt to 650.",
+      "This drops the asset purchase.",
+      "This would leave debt at 630.",
+      "Write closing debt as opening debt plus interest plus primary deficit plus other financing."
+    ],
+    [
+      "A treasury must issue 180. It can issue one-year bills at 4% then refinance the same principal at 8% for year two, or lock in 6.2% for both years. Interest is paid annually from revenue. Ignoring discounting, which has lower total interest?",
+      "Bills by 0.72",
+      "Fixed by 0.72",
+      "Bills by 3.96",
+      "Fixed by 3.24",
+      "Bills cost 180×0.12=21.6. Fixed costs 180×0.124=22.32.",
+      "This reverses the difference.",
+      "This measures only the first-year saving.",
+      "This measures only the second-year disadvantage.",
+      "The calculation assumes the refinancing rate is known and interest is not capitalized."
+    ],
+    [
+      "A city charges a toll t. Trips are Q=120−2t and collection costs 4 per trip. What toll maximizes net receipts before fixed costs?",
+      "32",
+      "30",
+      "60",
+      "28",
+      "Differentiate (t−4)(120−2t). The slope is 128−4t and the second derivative is negative.",
+      "30 maximizes gross revenue.",
+      "At 60 there are no trips.",
+      "This adjusts the toll in the wrong direction.",
+      "Marginal collection cost raises the net-revenue maximizing price."
+    ],
+    [
+      "Trips follow Q=120−2t. Collection costs 4 per trip and a fixed 1,500. At a toll of 32, what is net revenue after all costs?",
+      "68",
+      "1,568",
+      "292",
+      "−156",
+      "56 trips leave 28 each, or 1,568 before fixed costs. Subtract 1,500.",
+      "This ignores the fixed bill.",
+      "This ignores collection cost per trip.",
+      "This double counts the 224 variable bill.",
+      "Test operating viability separately from the choice of toll."
+    ],
+    [
+      "Inverse demand for trips is 60−Q/2. Collection uses 4 per trip and congestion damage is Q²/4 in total. With no other costs, what toll implements efficiency?",
+      "32",
+      "18",
+      "28",
+      "4",
+      "Set 60−Q/2=4+Q/2. Efficient Q is 56, so the toll is 4+28.",
+      "This adds average damage of 14 to the resource cost.",
+      "This omits collection cost.",
+      "This ignores marginal congestion.",
+      "Charge marginal damage, not average damage."
+    ],
+    [
+      "Inverse demand is 60−Q/2. Per-trip resource cost is 4. Total external harm falls from Q²/4 to Q²/8 after a road upgrade. How does efficient volume change?",
+      "Rises from 56 to about 74.67",
+      "Stays at 56",
+      "Doubles to 112",
+      "Falls to 44.8",
+      "Marginal harm falls from Q/2 to Q/4. Solve 56=0.75Q after the change.",
+      "Harm changes the social marginal cost curve.",
+      "That assumes harm vanishes entirely.",
+      "Lower marginal harm makes extra trips worthwhile.",
+      "The efficient toll can fall as efficient use rises."
+    ],
+    [
+      "Demand is Q=120−2t. At t=32 the city serves 56 trips. It cuts the toll to 28. With linear demand and 4 collection cost per trip, how do consumer surplus and net toll receipts change before fixed costs?",
+      "Surplus rises 240 and receipts fall 32",
+      "Surplus rises 224 and receipts stay fixed",
+      "Surplus rises 256 and receipts rise 32",
+      "Surplus rises 16 and receipts fall 224",
+      "Average traffic is 60, times the 4 cut. Net receipts change from 28×56 to 24×64.",
+      "This counts old users only and neglects the net margin.",
+      "This awards all new users the full saving.",
+      "The 16 gain for new trips excludes existing users.",
+      "The surplus change is a trapezoid under demand."
     ]
   ],
   "sets": [
@@ -6682,6 +6934,58 @@ bank.push({
         498,
         25
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "A benefit falls by 30 paise per extra rupee earned and the tax rate is 20%. What is the marginal take-home gain?",
+      "50 paise. One rupee minus 20 paise in tax and 30 paise in lost benefits leaves 50 paise while both rules apply."
+    ],
+    [
+      "How do you calculate the benefit withdrawal endpoint?",
+      "Add the maximum grant divided by the withdrawal rate to the starting earnings threshold. A grant of 60 at 40% lasts for 150 extra earnings."
+    ],
+    [
+      "What is the social benefit of avoiding a disaster with uncertain timing?",
+      "Use the probability-weighted reduction in real losses, discounted to the decision date. Do not count insurance transfers again."
+    ],
+    [
+      "Why can gross bond issuance exceed the deficit?",
+      "Maturing principal must be refinanced. Financial asset purchases and cash accumulation may also require borrowing."
+    ],
+    [
+      "A firm remits a unit tax. What determines how much consumers bear?",
+      "The buyer price change relative to the tax. Legal remittance alone does not tell you economic incidence."
     ]
   ]
 });

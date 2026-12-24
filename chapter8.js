@@ -68,6 +68,18 @@ bank.push({
     [
       "Separate carbon intensity from total emissions",
       "Total emissions equal population × real output per person × emissions per unit of real output. With population growth of 1.5%, per-capita output growth of 4% and a 5% decline in intensity, emissions change by 1.015 × 1.04 × 0.95 − 1 = 0.282%. Cleaner production can coincide with rising emissions when output expands sufficiently. Calculate the intensity cut needed for no emissions growth as 1 − 1/(1.015 × 1.04), about 5.27%."
+    ],
+    [
+      "A price index is a claim about a particular basket",
+      "Imagine two households in Nepal that each spend Rs 10,000 a month. One spends 70% on food and the other 30%. Food becomes 20% dearer and all other prices are unchanged. Keeping the original quantities costs Rs 11,400 for the first household and Rs 10,600 for the second. A uniform Rs 1,000 rebate therefore leaves one family short and the other ahead. A national average cannot tell you the loss to either family without weights. If spending adapts, distinguish the cost of buying an unchanged basket from the cost of reaching the same utility. They need not rise equally."
+    ],
+    [
+      "The migration decision from three perspectives",
+      "A worker gives up 25 monthly earnings in Nepal and expects 80 abroad. Living expenses abroad are 35 and the recruitment fee is 120. Ignoring risk, discounting and any domestic living costs, the incremental gain is 20 per month and payback takes six months. Sending 30 home does not add 30 to the worker’s consolidated household income. It relocates money within the household. For national accounts, specify residency and where production occurs. A worker settled abroad sending a personal gift creates a transfer to Nepal. The household may be better off even if the departure reduces domestic production."
+    ],
+    [
+      "Choose a portfolio under a fixed budget",
+      "Three indivisible projects cost 6, 5 and 5. Their net present values are 9, 7 and 7. A district with 10 can buy the single project worth 9 or combine the two smaller projects for 14. Ranking by value per rupee would start with the large project and miss the best feasible pair. Enumerate feasible combinations, subtract duplicated benefits and add any complementarities. Check whether spare funds have an alternative use. If a second road serves many of the same villages, adding both independent traffic forecasts may exaggerate benefits. A slightly larger budget can change which portfolio is optimal."
     ]
   ],
   "qs": [
@@ -6070,6 +6082,246 @@ bank.push({
       "The calculation is right. The Gini compares income shares across the distribution.",
       "This applies dilution twice. The Gini compares income shares across the distribution.",
       "Use changes to remove initial level differences and state the counterfactual trend."
+    ],
+    [
+      "A household in Nepal initially spends 60% on food and 40% on rent. Food prices rise 25% and rent falls 5%. What wage rise preserves the initial basket exactly?",
+      "13%",
+      "10%",
+      "15%",
+      "17%",
+      "Weight the changes to get 0.6×25−0.4×5=13%.",
+      "This uses equal weights.",
+      "This leaves rent unchanged.",
+      "This treats a rent reduction as an increase.",
+      "The calculation holds quantities fixed."
+    ],
+    [
+      "A food-heavy basket now costs 13% more. A worker gets a 9% nominal raise. How much purchasing power is lost, to two decimals?",
+      "3.54%",
+      "4.00%",
+      "3.67%",
+      "22.00%",
+      "One minus 1.09/1.13 is 0.0354.",
+      "Subtracting growth rates is approximate.",
+      "This divides the gap by nominal wage growth factor instead of price growth factor.",
+      "Adding the rates has no purchasing-power interpretation.",
+      "The ratio measures the share of the original basket still affordable."
+    ],
+    [
+      "Two equal-sized groups spend 8,000 and 12,000 each. Their fixed baskets rise 20% and 5%. How does pooled expenditure inflation compare with the equally weighted mean of household rates?",
+      "11% versus 12.5%",
+      "12.5% versus 11%",
+      "10% versus 10%",
+      "15% versus 12.5%",
+      "Extra costs are 1,600 and 600. Divide 2,200 by 20,000. The household mean is 25/2 percent.",
+      "This reverses the weighting methods.",
+      "Neither weighting method yields 10%.",
+      "15 points is the difference between rates.",
+      "High-spending households carry more weight in a pooled expenditure index."
+    ],
+    [
+      "A household’s food price rises 30% while other prices fall 10%. Its unchanged basket becomes 14% costlier. What was its original food share?",
+      "60%",
+      "46.67%",
+      "40%",
+      "35%",
+      "Solve 30w−10(1−w)=14, giving w=24/40.",
+      "This divides by 30 as if other prices were fixed.",
+      "That is the nonfood share.",
+      "This forgets the negative intercept.",
+      "A weighted average lies between its component rates."
+    ],
+    [
+      "A price shock raises one family’s previous basket cost from 10,000 to 11,300. At new prices the family can attain its old utility for 10,950 by switching foods. What is the minimum compensation and the fixed-basket overstatement?",
+      "950 and 350",
+      "1,300 and zero",
+      "350 and 950",
+      "950 and 1,300",
+      "Compensation is 10,950 less 10,000. The excess fixed-basket estimate is 11,300 less 10,950.",
+      "This rules out the stated substitution.",
+      "This reverses the utility cost and substitution saving.",
+      "The second amount is the full basket cost increase.",
+      "An unchanged basket is a feasible way to attain old utility, but may not be cheapest."
+    ],
+    [
+      "A worker gives up a monthly net income of 30 in Nepal. Work abroad earns 90 with extra monthly costs of 25. An upfront fee of 175 is due. Ignoring discounting, when is the move paid back?",
+      "5 months",
+      "2.69 months",
+      "2.92 months",
+      "7 months",
+      "The extra net income is 90−25−30=35. Divide 175 by 35.",
+      "This ignores the domestic alternative.",
+      "This ignores additional living costs.",
+      "This divides by expenses rather than incremental earnings.",
+      "Always define the alternative to migrating."
+    ],
+    [
+      "A migrant job generates a monthly gain of 40 if employed and a monthly loss of 20 if idle, both relative to staying home. A nonrefundable fee of 120 covers 12 months. With risk neutrality, what employment probability breaks even?",
+      "50%",
+      "33.33%",
+      "25%",
+      "75%",
+      "Monthly expected gain is 60p−20. Set it equal to 120/12=10.",
+      "This ignores the fee.",
+      "This compares the fee only to gains in employed months.",
+      "At this probability expected gain exceeds the fee.",
+      "Expected monthly returns can be added without assuming independent months."
+    ],
+    [
+      "A settled worker abroad sends USD 500. A provider deducts 2% in dollars, converts the balance at NPR 130 per dollar, then deducts NPR 200. What effective NPR rate applies per original dollar?",
+      "127",
+      "127.40",
+      "129.60",
+      "130",
+      "The recipient gets 490×130−200=63,500. Divide by 500.",
+      "This misses the final fee.",
+      "This misses the percentage fee.",
+      "This is the posted exchange rate.",
+      "Compare providers by total delivered funds for the same starting amount."
+    ],
+    [
+      "A household receives an extra remittance of 100. It spends 60% on consumption, of which 25% is imported. Each later recipient has the same spending pattern. With spare capacity and no taxes, what is the total additional domestic production?",
+      "81.82",
+      "181.82",
+      "150",
+      "45",
+      "The first local spending is 45. Subsequent rounds retain 45% each, giving 45/0.55.",
+      "This includes the transfer itself as domestic production.",
+      "This applies a closed-economy multiplier to all consumption.",
+      "This counts only the first domestic round.",
+      "A transfer initiates demand through expenditure."
+    ],
+    [
+      "An emigrant’s departure reduces Nepal’s farm output by 25. A later personal transfer of 60 finances 40 of imports and 20 of additional locally produced services. With no further rounds or other changes, what happens to GDP and gross national disposable income?",
+      "GDP falls 5 and disposable income rises 55",
+      "GDP rises 55 and disposable income rises 55",
+      "GDP falls 45 and disposable income rises 15",
+      "GDP falls 5 and disposable income falls 5",
+      "Net domestic output changes by 20−25. The current transfer adds 60 to national disposable income.",
+      "GDP does not count the personal transfer as production.",
+      "This subtracts imports again after counting local output only.",
+      "This excludes the transfer from disposable income.",
+      "Assume unchanged net primary income and a nonresident sender."
+    ],
+    [
+      "Attendance in a school pilot rises from 58% to 74%. A comparison area rises from 65% to 71%. Under parallel trends, how many extra pupils attend because of the pilot among 1,200 eligible children?",
+      "120",
+      "192",
+      "36",
+      "72",
+      "The net effect is 16−6=10 percentage points. Multiply 0.10 by 1,200.",
+      "This attributes all observed gains to the pilot.",
+      "This uses only the final cross-sectional gap.",
+      "This uses the control trend alone.",
+      "Express point changes as fractions before multiplying by counts."
+    ],
+    [
+      "Attendance rises 16 points in pilot schools and 6 in comparison schools. The pilot also causes a 2-point rise in comparison schools through shared transport. What is the corrected direct effect under otherwise parallel trends?",
+      "12 points",
+      "8 points",
+      "10 points",
+      "14 points",
+      "The unaffected comparison gain is 6−2=4. The direct effect is 16−4.",
+      "Subtracting contamination again deepens the downward bias.",
+      "This ignores the spillover.",
+      "This subtracts the spillover instead of the untreated trend.",
+      "A positive spillover to controls can hide a programme benefit."
+    ],
+    [
+      "A randomized tutoring offer raises mean attendance by 6 points. Participation is 70% among those offered and 10% among controls. Under exclusion, monotonicity and valid randomization, what is the attendance effect for compliers?",
+      "10 points",
+      "6 points",
+      "8.57 points",
+      "3.6 points",
+      "Divide the offer effect by the uptake difference of 0.60.",
+      "This is the intention-to-treat effect.",
+      "This ignores participation in controls.",
+      "The first stage divides the reduced form rather than multiplying it.",
+      "The estimate applies to those induced to participate by the offer."
+    ],
+    [
+      "A pilot enrolled 100 pupils. At follow-up 72 of 80 observed pupils attended. A fully observed control group had 78% attendance. Without assumptions about the 20 missing outcomes, what is the range of pilot-minus-control attendance differences?",
+      "−6 to +14 points",
+      "+12 points only",
+      "−20 to +20 points",
+      "−6 to +12 points",
+      "Pilot attendance lies between 72% and 92%. Subtract 78% from both endpoints.",
+      "This assumes observed pupils represent missing pupils.",
+      "The interval width is 20, but the data determine its location.",
+      "All missing pupils attending would imply 92%, not 90%.",
+      "Attrition can leave the sign unidentified."
+    ],
+    [
+      "A district spends NPR 900,000 on transport. Attendance rises by 12 points among 1,500 children, but a credible comparison implies 4 points would have occurred anyway. If the opportunity cost ceiling is NPR 8,000 per extra attendee, what is the decision?",
+      "Accept at 7,500 per attendee",
+      "Accept at 5,000 per attendee",
+      "Reject at 15,000 per attendee",
+      "Reject at 9,000 per attendee",
+      "The attributable gain is 0.08×1,500=120. Divide 900,000 by 120.",
+      "This uses every observed improvement.",
+      "This uses the background trend as the effect.",
+      "This assumes 100 additional attendees.",
+      "Cost-effectiveness needs an incremental outcome."
+    ],
+    [
+      "A district can spend 12 on indivisible projects. A costs 7 with net value 11, B costs 6 with net value 9 and C costs 6 with net value 8. Benefits are additive. What is the best feasible portfolio?",
+      "B and C, value 17",
+      "A alone, value 11",
+      "A and B, value 20",
+      "A and C, value 19",
+      "B and C use all 12 and beat any single project.",
+      "The highest standalone value can lose to a combination.",
+      "The cost is 13.",
+      "This also exceeds the budget by 1.",
+      "Check feasibility before ranking net benefits."
+    ],
+    [
+      "A budget of 12 funds either road A alone worth 11 net or roads B and C worth 9 and 8 separately. B and C together duplicate benefits worth 7. Which option has higher net value?",
+      "A by 1",
+      "B and C by 6",
+      "A by 7",
+      "B and C by 1",
+      "Adjusted joint value is 9+8−7=10. A yields 11.",
+      "This adds benefits without removing overlap.",
+      "The overlap is not the difference in values.",
+      "This reverses the comparison.",
+      "Account for shared beneficiaries once."
+    ],
+    [
+      "Three indivisible projects cost 7, 6 and 6 and have additive net benefits 11, 9 and 8. How much does optimal net value rise if the budget goes from 12 to 13?",
+      "3",
+      "1",
+      "11",
+      "0",
+      "The best pair changes from 9+8 to 11+9. The difference is 3.",
+      "This is the budget increment.",
+      "This ignores the project displaced.",
+      "The extra unit unlocks a better pair.",
+      "The discrete value of capacity can jump at a feasibility boundary."
+    ],
+    [
+      "A district can spend 10. A clinic costs 6 and yields net value 6. A training scheme costs 4 and yields net value 2. A hospital costs 10 and yields net value 11. What joint bonus makes the clinic and training strictly preferable?",
+      "More than 3",
+      "Exactly 3",
+      "More than 1 but at most 3",
+      "No bonus is needed",
+      "The package yields 8 plus the bonus. It must exceed 11.",
+      "Three creates a tie.",
+      "Even the upper boundary only ties.",
+      "The hospital already exceeds 8.",
+      "A strict comparison excludes equality."
+    ],
+    [
+      "Two mutually exclusive projects have net values of 18 and −6 for A in good and bad states, and 9 and 3 for B. A forecast perfectly reveals the state before selection. Each state has probability one half. What is the maximum fee for this forecast under risk neutrality?",
+      "4.5",
+      "10.5",
+      "6",
+      "12",
+      "Both fixed choices average 6. With information choose 18 or 3, averaging 10.5. The gain is 4.5.",
+      "This is the full value after information.",
+      "This is the best value without information.",
+      "This is half of A’s outcome range.",
+      "Information is valuable only to the extent it improves a decision."
     ]
   ],
   "sets": [
@@ -6682,6 +6934,58 @@ bank.push({
         496,
         52
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "How do you compute the cost increase of a fixed household basket?",
+      "Multiply each price change by the initial expenditure share and sum. The shares must cover the whole basket."
+    ],
+    [
+      "A relative’s transfer pays for imported equipment. Does the full transfer raise Nepal’s GDP?",
+      "No. The transfer is not new production. Imported equipment enters investment and imports, while local installation can add domestic value."
+    ],
+    [
+      "Which amount belongs in a migration payback calculation?",
+      "Use additional net income relative to staying home. Deduct forgone earnings and new recurring costs before dividing the upfront cost by the monthly gain."
+    ],
+    [
+      "What must hold for a simple before-and-after comparison with a control district to identify an effect?",
+      "Absent the programme, changes would have followed parallel paths. Differential shocks or spillovers can break that assumption."
+    ],
+    [
+      "When can the project with the highest benefit-cost ratio be a poor first choice?",
+      "When projects are indivisible, compete for a fixed budget or share benefits. Compare feasible packages by incremental social NPV."
     ]
   ]
 });

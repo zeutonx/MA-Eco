@@ -48,6 +48,18 @@ bank.push({
     [
       "Fixed-cost abatement and welfare",
       "Start with P = 60 − Q and private MC = Q. Unabated production imposes Rs 8 of harm per unit. With the optimal tax, the equilibrium is Q = 26 where willingness to pay equals social MC = 8 + Q. A filter costing Rs 50 removes the harm for all output without changing private marginal costs. Its benefits are Rs 208 of avoided harm on the 26 baseline units plus ½ × 4 × 8 = Rs 16 of gains from expanding output to 30. Net welfare improves by Rs 174. In comparing the two policies, count resource costs and gains from trade. The tax receipts are a transfer within this model."
+    ],
+    [
+      "Hiring when the wage rises with employment",
+      "A mill must pay every worker the same wage. Labour supply is w = 20 + L, so its total wage bill is 20L + L² and marginal expenditure is 20 + 2L. If marginal revenue product is 80 − L, the mill hires 20 workers and pays 40 each. The competitive benchmark is 30 workers at 50. A wage floor of 45 makes 25 workers available at that wage. The mill hires all 25 because the marginal worker adds 55, while hiring beyond 25 would raise marginal expenditure above 70. A moderate floor can increase both employment and pay."
+    ],
+    [
+      "Choosing machine hours under a rental limit",
+      "A workshop produces Q = √(LK). Labour costs 4 per hour and machine time costs 16. At an interior minimum the ratio K/L equals 4/16, so making 20 units calls for 40 labour hours and 10 machine hours. Cost is 320. If only five machine hours can be rented, labour must rise to 400/5 = 80 hours. Cost becomes 400. The total penalty of 80 differs from the value of relaxing the limit at the margin. At five hours, differentiating 1600/K + 16K gives −48. A small increase in the allowance initially saves 48 per machine hour."
+    ],
+    [
+      "Timing commitments in a quantity game",
+      "Two suppliers face P = 100 − Q and unit cost 10. A follower observing leader output L chooses F = (90 − L)/2 while this is positive. Substitution gives the leader profit L(90 − L)/2. The leader commits to 45 units, the follower supplies 22.5 and price is 32.5. With simultaneous moves each would produce 30 and earn 900. Commitment raises the leader’s profit to 45 × 22.5 = 1012.5. If securing the first move costs more than 112.5 and the alternative is simultaneous play, the leader should decline. The fee matters before commitment even though it leaves marginal cost unchanged."
     ]
   ],
   "qs": [
@@ -6050,6 +6062,246 @@ bank.push({
       "This measures percentage change from the base.",
       "This uses a base of one.",
       "A lump-sum support divided by sales is an accounting ratio, not a marginal incentive."
+    ],
+    [
+      "Mill hiring • A mill pays w = 20 + L to every worker and has marginal revenue product 80 − L. With continuous labour, what wage markdown relative to marginal revenue product applies at its optimum?",
+      "⅓",
+      "½",
+      "¼",
+      "⅔",
+      "20 + 2L = 80 − L gives L = 20. The markdown is (60 − 40)/60 = ⅓.",
+      "This uses the wage as denominator.",
+      "This divides the wedge by the demand intercept.",
+      "This is wage divided by marginal product value.",
+      "Specify the benchmark for a percentage gap."
+    ],
+    [
+      "Mill hiring • A sole employer faces w = 20 + L and marginal revenue product 80 − L. What surplus is lost against competitive hiring if supply measures opportunity cost?",
+      "100",
+      "300",
+      "400",
+      "150",
+      "Hiring falls from 30 to 20. At 20 the wedge is 60 − 40 = 20. Lost surplus = 10 × 20/2 = 100.",
+      "This counts a wage transfer on 30 jobs.",
+      "This applies the wedge to existing jobs.",
+      "This overstates the initial wedge as 30.",
+      "Use the triangle over foregone jobs."
+    ],
+    [
+      "Mill hiring • Supply is w = 20 + L and marginal revenue product is 80 − L. A uniform-wage monopsonist faces a minimum wage of 55. How many willing workers remain unhired?",
+      "10",
+      "35",
+      "25",
+      "5",
+      "Supply = 55 − 20 = 35. Demand = 80 − 55 = 25. Excess supply = 10.",
+      "This is total supply.",
+      "This is hiring.",
+      "This compares hiring with competitive employment.",
+      "Check which side limits trade."
+    ],
+    [
+      "Mill hiring • With w = 20 + L and marginal revenue product 80 − L, what per-worker subsidy induces a uniform-wage monopsonist to hire 30?",
+      "30",
+      "10",
+      "20",
+      "50",
+      "At L = 30 marginal expenditure is 80 and marginal revenue product is 50. The subsidy closes 80 − 50 = 30.",
+      "Ten is the competitive wage gain over unregulated pay.",
+      "Twenty is the original wedge.",
+      "Fifty is the target wage.",
+      "Evaluate the distortion at target hiring."
+    ],
+    [
+      "Mill hiring • A mill pays w = 20 + L uniformly. If labour is indivisible, how much extra payroll results from moving from 20 to 21 workers?",
+      "61",
+      "60",
+      "41",
+      "62",
+      "Payroll changes by 21 × 41 − 20 × 40 = 861 − 800 = 61.",
+      "This is the derivative at 20.",
+      "This omits raises for existing workers.",
+      "This is the derivative at 21.",
+      "For a whole worker use a finite difference."
+    ],
+    [
+      "Workshop • Production is √(LK), wage 4 and machine rental 16. What is the long-run marginal cost of output?",
+      "16",
+      "8",
+      "20",
+      "4",
+      "K/L = ¼ gives L = 2Q and K = Q/2. Cost = 8Q + 8Q = 16Q.",
+      "This covers one input only.",
+      "This assumes equal input quantities.",
+      "This quotes the wage.",
+      "Differentiate minimised total cost."
+    ],
+    [
+      "Workshop • Q = √(LK), wage 4, rental 16. At output 20, how much does a binding cap of five machine hours add to total cost?",
+      "80",
+      "48",
+      "160",
+      "400",
+      "Free choice costs 4 × 40 + 16 × 10 = 320. Capped cost = 4 × 80 + 16 × 5 = 400. Difference = 80.",
+      "This is the marginal relaxation value.",
+      "This ignores rental savings.",
+      "This is total constrained cost.",
+      "Compare both optimised bills."
+    ],
+    [
+      "Workshop • Q = √(LK), wage 4 and rental 16. With K capped at five, at what output does the unconstrained plan first use the entire allowance?",
+      "10",
+      "5",
+      "20",
+      "40",
+      "K/L = ¼ gives K = Q/2. Setting Q/2 = 5 yields 10.",
+      "This equates output and machine hours.",
+      "This is labour at the threshold.",
+      "This overstates required output fourfold.",
+      "Solve conditional demand for the threshold."
+    ],
+    [
+      "Workshop • Q = √(LK), output 20 and wage 4. K is capped at five. What rental makes five hours optimal even without the cap?",
+      "64",
+      "16",
+      "32",
+      "80",
+      "L = 400/5 = 80. Optimal K/L = 4/r gives r = 4 × 80/5 = 64.",
+      "At 16 the workshop wants ten hours.",
+      "At this rental the workshop still wants more than five hours.",
+      "This is labour use.",
+      "Recover the price ratio from observed inputs."
+    ],
+    [
+      "Workshop • With Q = √(LK), wage 4 and rental 16, machine hours are fixed at five. What extra cost raises output from 20 to 21?",
+      "32.8",
+      "32",
+      "16",
+      "41",
+      "Extra labour = (441 − 400)/5 = 8.2. Cost = 4 × 8.2 = 32.8.",
+      "This is marginal cost at 20.",
+      "This assumes both inputs adjust.",
+      "This is the change in squared output.",
+      "Use the short-run cost difference."
+    ],
+    [
+      "Cement rivalry • Demand is P = 100 − L − F. A follower has unit cost 10 and a capacity of 18. Below what leader quantity is capacity strictly constraining?",
+      "54",
+      "72",
+      "36",
+      "45",
+      "Unconstrained F = (90 − L)/2 exceeds 18 for L below 90 − 36 = 54.",
+      "This omits the factor two.",
+      "This is twice capacity.",
+      "This is standard unconstrained leader output.",
+      "Set desired follower output equal to capacity."
+    ],
+    [
+      "Cement rivalry • P = 100 − L − F. Both firms have unit cost 10. If the follower is capped at 18, which continuous leader quantity maximises profit?",
+      "36",
+      "45",
+      "54",
+      "27",
+      "Up to L = 54, profit = L(72 − L), maximised at 36. Beyond 54, L(90 − L)/2 is decreasing.",
+      "This assumes an unconstrained follower.",
+      "This is the kink.",
+      "This halves the kink quantity.",
+      "Test each branch within its domain."
+    ],
+    [
+      "Cement rivalry • P = 100 − L − F. Leader unit cost is 20 and follower unit cost is 10. What is the first mover’s equilibrium output?",
+      "35",
+      "40",
+      "45",
+      "27.5",
+      "F = (90 − L)/2. Leader margin = 35 − L/2, so marginal profit = 35 − L = 0.",
+      "This assumes both costs are 20.",
+      "This assumes both costs are 10.",
+      "This is follower output.",
+      "Use each firm’s own cost."
+    ],
+    [
+      "Cement rivalry • With P = 100 − Q and both unit costs 10, what is the gain in consumer surplus when simultaneous Cournot quantities of 30 each become sequential quantities of 45 and 22.5?",
+      "478.125",
+      "506.25",
+      "450",
+      "112.5",
+      "Surplus rises by (67.5² − 60²)/2 = 478.125.",
+      "This uses final volume for the whole price drop.",
+      "This omits new buyers’ gain.",
+      "This is the leader’s profit gain.",
+      "For unit slope, surplus is Q²/2."
+    ],
+    [
+      "Cement rivalry • P = 100 − L − F, both unit costs 10. A leader commits before a follower decides whether to pay 400 to enter. At indifference the follower stays out. What smallest L deters entry?",
+      "50",
+      "70",
+      "45",
+      "20",
+      "Best operating profit = (90 − L)²/4 for L ≤ 90. Equating it to 400 yields 90 − L = 40, hence L = 50.",
+      "This treats 20 as residual demand intercept.",
+      "At 45 entry earns 506.25 before fees.",
+      "This is potential follower output at the threshold.",
+      "Compare optimised profit with the entry cost."
+    ],
+    [
+      "Cold store • One unit of capacity can serve each of two seasons. Inverse demands are 90 − Q and 50 − Q. Operating cost is 10 per use. At capacity 30, what is the annual social marginal value of more capacity before construction cost?",
+      "60",
+      "50",
+      "70",
+      "30",
+      "Seasonal rents are 90 − 30 − 10 = 50 and 50 − 30 − 10 = 10. Sum = 60.",
+      "This counts peak use alone.",
+      "This deducts operating cost just once.",
+      "This averages the rents.",
+      "A reusable unit can earn twice."
+    ],
+    [
+      "Cold store • Seasonal inverse demands are 90 − Q and 50 − Q. Each use costs 10. Shared annual capacity costs 20 per unit. What capacity maximises total surplus?",
+      "60",
+      "50",
+      "80",
+      "40",
+      "Off-season use stops at 40. Peak rent 80 − K = 20 gives K = 60, consistent with slack off-season capacity.",
+      "This includes a negative off-season rent.",
+      "This ignores construction cost.",
+      "This is off-season saturation.",
+      "Floor each seasonal scarcity rent at zero."
+    ],
+    [
+      "Cold store • Seasonal inverse demands are 90 − Q and 50 − Q. Operating cost is 10 per use and shared capacity costs 60 per unit annually. What efficient peak and off-peak prices recover costs?",
+      "60 and 20",
+      "70 and 10",
+      "40 and 40",
+      "50 and 10",
+      "80 − K + 40 − K = 60 gives K = 30. Prices are 90 − 30 = 60 and 50 − 30 = 20.",
+      "These imply inconsistent binding quantities.",
+      "Equal prices ignore different peak demand.",
+      "These recover only 40 in combined rents.",
+      "Both seasons bind here."
+    ],
+    [
+      "Cold store • Capacity is 60. Seasonal demands are P = 90 − Q and P = 50 − Q. Operating cost is 10. How much surplus is lost if a common price of 30 replaces efficient seasonal prices with no rationing?",
+      "200",
+      "400",
+      "600",
+      "0",
+      "Peak use stays 60. Off-peak use falls from 40 to 20. Loss = ½ × 20 × 20 = 200.",
+      "This doubles the lost triangle.",
+      "This values missing trades at gross price.",
+      "Unused capacity can still support valuable trades.",
+      "Ignore construction cost when capacity is unchanged."
+    ],
+    [
+      "Cold store • A monopolist chooses reusable capacity and seasonal quantities. Inverse demands are 90 − Q and 50 − Q, operating cost 10 per use and annual capacity cost 20 per unit. What capacity maximises profit?",
+      "30",
+      "60",
+      "25",
+      "40",
+      "Off-peak monopoly use is 20. Peak marginal profit 80 − 2K = 20 gives K = 30, above 20.",
+      "This maximises total surplus.",
+      "This incorrectly includes negative off-peak marginal profit.",
+      "This ignores capacity cost.",
+      "Use marginal revenue for private investment."
     ]
   ],
   "sets": [
@@ -6662,6 +6914,58 @@ bank.push({
         493,
         50
       ]
+    ],
+    [
+      [
+        500,
+        501,
+        502,
+        503,
+        504
+      ],
+      [
+        505,
+        506,
+        507,
+        508,
+        509
+      ],
+      [
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      [
+        515,
+        516,
+        517,
+        518,
+        519
+      ]
+    ]
+  ],
+  "cards": [
+    [
+      "Why can marginal hiring cost exceed the wage?",
+      "Recruiting another worker can require raising the wage for existing workers."
+    ],
+    [
+      "What marks the kink under a uniform wage floor?",
+      "The number willing to work at the floor wage."
+    ],
+    [
+      "Which ratio equals the wage divided by machine rental at an interior cost minimum?",
+      "Marginal product of labour divided by marginal product of capital."
+    ],
+    [
+      "What must a quantity leader anticipate?",
+      "The follower’s best response to each credible commitment."
+    ],
+    [
+      "How is peak capacity valued across periods?",
+      "Add the scarcity rents from periods when capacity binds."
     ]
   ]
 });
