@@ -132,7 +132,7 @@ function createFields() {
     container.append(heading);
     [[i + 1, 'Answer text'], [i + 5, 'Feedback for this answer']].forEach(([index, text]) => {
       const label = document.createElement('label');
-      label.textContent = title + ' · ' + text;
+      label.textContent = title + ' – ' + text;
       const input = document.createElement(index < 5 ? 'input' : 'textarea');
       input.id = 'field' + index;
       input.required = true;
@@ -190,7 +190,7 @@ function openQuestion(id, focus = false) {
   row.forEach((value, index) => { get('field' + index).value = value; });
   const location = isNew ? null : locate(id);
   placement.textContent = isNew ? 'The new question will receive the next available number.' :
-    (location ? levels[location.level] + ' · Set ' + (location.set + 1) : 'This question has no assigned set.');
+    (location ? levels[location.level] + ' – Set ' + (location.set + 1) : 'This question has no assigned set.');
   const openInList = id === null ? '' : String(id);
   matches.value = openInList;
   get('reset').disabled = true;
@@ -260,7 +260,7 @@ function download(data, name) {
 function loadScript(source) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = source;
+    script.src = source + '?v=7';
     script.onload = resolve;
     script.onerror = () => { script.remove(); reject(new Error('Could not load ' + source)); };
     document.head.append(script);

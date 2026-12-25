@@ -35,13 +35,13 @@ function page(tab,html,wide=false){
 }
 function chapters(practice){return '<div class="grid">'+bank.map((c,t)=>{
  let seen=c.qs.filter((_,i)=>state.seen[t+'-'+i]).length
- return `<a class="chapter" href="#${practice?'drill':'notes'}/${t}"><span class="num">${pad(t+1)}</span><div><strong>${c.title}</strong><small>${practice?seen+' of '+c.qs.length+' attempted':(state.read.includes(t)?'✓ Read · ':'')+c.notes.length+' lessons · '+c.qs.length+' questions'}</small></div><i>→</i></a>`
+ return `<a class="chapter" href="#${practice?'drill':'notes'}/${t}"><span class="num">${pad(t+1)}</span><div><strong>${c.title}</strong><small>${practice?seen+' of '+c.qs.length+' attempted':(state.read.includes(t)?'✓ Read, ':'')+c.notes.length+' lessons, '+c.qs.length+' questions'}</small></div><i>→</i></a>`
 }).join('')+'</div>'}
 function study(){
  let next=bank.findIndex((_,i)=>!state.read.includes(i))
- page(0,`<section class="hero"><div><div class="eyebrow">Tribhuvan University · MA entrance</div><h1>Economics prep</h1><p>8 chapters &nbsp; / &nbsp; ${fmt(all.length)} questions &nbsp; / &nbsp; 80 mock exams</p><div class="actions">${link('notes/'+Math.max(next,0),next<0?'Revisit notes':state.read.length?'Continue reading →':'Start reading →')}${link('practice','Practice by level',true)}</div></div>${chart}</section><div class="row panel"><div><div class="eyebrow">Level 6 · Expert cases</div><strong>From worked examples to exam questions</strong></div><div class="actions">${link('sets/5-all','Explore cases')}${link('cards/all','Flashcards',true)}</div></div><div class="row section"><h2>Study notes</h2><a href="advanced.html">Advanced economics →</a><small>${state.read.length} of 8 chapters read</small></div>${chapters(false)}`,true)
+ page(0,`<section class="hero"><div><div class="eyebrow">Tribhuvan University – MA entrance</div><h1>Economics prep</h1><p>8 chapters &nbsp; / &nbsp; ${fmt(all.length)} questions &nbsp; / &nbsp; 80 mock exams</p><div class="actions">${link('notes/'+Math.max(next,0),next<0?'Revisit notes':state.read.length?'Continue reading →':'Start reading →')}${link('practice','Practice by level',true)}</div></div>${chart}</section><div class="row panel"><div><div class="eyebrow">Level 6 – Expert cases</div><strong>From worked examples to exam questions</strong></div><div class="actions">${link('sets/5-all','Explore cases')}${link('cards/all','Flashcards',true)}</div></div><div class="row section"><h2>Study notes</h2><a href="advanced.html">Advanced economics →</a><small>${state.read.length} of 8 chapters read</small></div>${chapters(false)}`,true)
 }
-function toggleRead(t){state.read=state.read.includes(t)?state.read.filter(k=>k!==t):[...state.read,t];save();document.querySelector('#done').textContent=state.read.includes(t)?'✓ Read · Undo':'Mark as read'}
+function toggleRead(t){state.read=state.read.includes(t)?state.read.filter(k=>k!==t):[...state.read,t];save();document.querySelector('#done').textContent=state.read.includes(t)?'Undo read status':'Mark as read'}
 const guides=[
  ['Start with a choice you make every day. What do you give up when you spend your money or time?','P = price per unit. Q = number of units.','Marginal means the change from one extra unit.','Utility means satisfaction. A budget is the amount available to spend.','Elasticity compares a percentage response with the percentage change that caused it.'],
  ['Imagine you run a bakery. Follow the costs of making more bread before deciding what price to charge.','Inputs are things you use, such as labour and flour. Output is what you make.','Revenue is sales income. Profit (π) equals revenue minus cost.','Average cost is cost per unit. Marginal cost (MC) is the cost of one more unit.','Marginal revenue (MR) is the extra revenue from selling one more unit.'],
@@ -57,7 +57,7 @@ function lesson([title,body],t,i,full){
  const [question,answer]=check.split('||')
  const stage=i< (t<2?7:8)?'Basics':i<bank[t].notes.length-3?'Apply it':'Exam example'
  return `<article class="panel note lesson" id="lesson${i}" tabindex="-1">
- <div class="row"><span class="eyebrow">${stage} · ${pad(i+1)} / ${bank[t].notes.length}</span>${full?'<button class="jump" onclick="jumpToLesson(-1)">Topics ↑</button>':''}</div>
+ <div class="row"><span class="eyebrow">${stage} – ${pad(i+1)} / ${bank[t].notes.length}</span>${full?'<button class="jump" onclick="jumpToLesson(-1)">Topics ↑</button>':''}</div>
  <h2>${esc(title)}</h2><p>${esc(idea)}</p>
  <div class="example"><strong class="eyebrow">Worked example</strong><p>${esc(example)}</p></div>
  <details class="check"><summary><span class="eyebrow">Quick check</span> ${esc(question.trim())}</summary><p>${esc(answer.trim())}</p></details></article>`
@@ -72,7 +72,7 @@ function guide(t){
  const groups=[0,t<2?7:8,lessons.length-3,lessons.length]
  return `<p class="lead">${esc(intro)} Start with the first ${groups[1]} lessons. Try each quick check, then open it to see the answer.</p>
  <label for="topics" class="eyebrow">Jump to a lesson</label>
- <select id="topics" onchange="if(this.value!=='')jumpToLesson(+this.value);this.selectedIndex=0"><option value="">Choose a topic…</option>${['Basics','Apply it','Exam examples'].map((g,j)=>`<optgroup label="${g}">${lessons.slice(groups[j],groups[j+1]).map(([h],n)=>`<option value="${groups[j]+n}">${pad(groups[j]+n+1)} · ${esc(h)}</option>`).join('')}</optgroup>`).join('')}</select>
+ <select id="topics" onchange="if(this.value!=='')jumpToLesson(+this.value);this.selectedIndex=0"><option value="">Choose a topic…</option>${['Basics','Apply it','Exam examples'].map((g,j)=>`<optgroup label="${g}">${lessons.slice(groups[j],groups[j+1]).map(([h],n)=>`<option value="${groups[j]+n}">${pad(groups[j]+n+1)} – ${esc(h)}</option>`).join('')}</optgroup>`).join('')}</select>
  <details class="terms"><summary>Words and symbols in this chapter</summary><ul>${terms.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details>`
 }
 
@@ -80,7 +80,7 @@ function notes(t){
  const c=bank[t]
  page(0,`<a class="back" href="#study">← All chapters</a><div class="eyebrow">Chapter ${pad(t+1)}</div><h1>${c.title}</h1><div class="actions">${link('practice/'+t,'Choose difficulty')}${link('worked/'+t,'Worked examples',true)}${link('cards/'+t,'Flashcards',true)}</div>
  ${guide(t)}${c.notes.map((item,i)=>lesson(item,t,i,true)).join('')}
- <div class="actions"><button class="sec" id="done" onclick="toggleRead(${t})">${state.read.includes(t)?'✓ Read · Undo':'Mark as read'}</button>${link('practice/'+t,'Choose difficulty →')}${link('notes/'+((t+1)%8),'Next chapter',true)}</div>`)
+ <div class="actions"><button class="sec" id="done" onclick="toggleRead(${t})">${state.read.includes(t)?'Undo read status':'Mark as read'}</button>${link('practice/'+t,'Choose difficulty →')}${link('notes/'+((t+1)%8),'Next chapter',true)}</div>`)
 }
 function browse(){
  page(1,`<a href="#practice">← Practice</a><h1>Find a question</h1>
@@ -96,7 +96,7 @@ function searchBank(offset=0){
  const text=val('query').toLowerCase().trim(),ch=val('chapterFilter'),lv=val('levelFilter')
  const matches=all.filter(x=>(ch===''||x.t===+ch)&&(lv===''||x.level===+lv)&&(/^\d+\.\d+$/.test(text)?text===(x.t+1)+'.'+(x.i+1):x.q[0].toLowerCase().includes(text)))
  document.getElementById('count').textContent=matches.length? (offset+1)+'–'+Math.min(offset+20,matches.length)+' of '+fmt(matches.length):'No matches. Try a shorter phrase or clear a filter.'
- document.getElementById('matches').innerHTML=matches.slice(offset,offset+20).map(x=>`<a class="result" href="#drill/Q${x.id}"><small>${x.t+1}.${x.i+1} · ${esc(bank[x.t].title)} · ${levels[x.level]}</small><div>${esc(x.q[0])}</div></a>`).join('')
+ document.getElementById('matches').innerHTML=matches.slice(offset,offset+20).map(x=>`<a class="result" href="#drill/Q${x.id}"><small>${x.t+1}.${x.i+1} – ${esc(bank[x.t].title)} – ${levels[x.level]}</small><div>${esc(x.q[0])}</div></a>`).join('')
  document.getElementById('pager').innerHTML=(offset?btn('searchBank('+(offset-20)+');window.scrollTo(0,0)','Previous'):'')+(offset+20<matches.length?btn('searchBank('+(offset+20)+');window.scrollTo(0,0)','Next'):'')
 }
 function practice(topic='all'){
@@ -109,8 +109,8 @@ function practice(topic='all'){
   const done=qs.filter(x=>state.seen[x.id]).length
   return `<a class="chapter" href="#sets/${i}-${scope}"><span class="num">${i+1}</span><div><strong>${title}</strong><small>${descriptions[i]}</small><small>${done} of ${qs.length} attempted</small></div><i>→</i></a>`
  }).join('')
- page(1,`<div class="eyebrow">${fmt(selected.length)} questions · 6 levels</div><h1>Practice by level</h1><p>Choose a level to browse short sets, or narrow the list to one chapter. Each answer reveals all four explanations.</p><div class="actions">${link("browse","Find a question",true)}</div>
- ${state.drill?link('drill/'+state.drill.key,'Resume practice · '+Object.keys(state.drill.answers).length+'/'+state.drill.items.length):''}
+ page(1,`<div class="eyebrow">${fmt(selected.length)} questions, 6 levels</div><h1>Practice by level</h1><p>Choose a level to browse short sets, or narrow the list to one chapter. Each answer reveals all four explanations.</p><div class="actions">${link("browse","Find a question",true)}</div>
+ ${state.drill?link('drill/'+state.drill.key,'Resume practice – '+Object.keys(state.drill.answers).length+'/'+state.drill.items.length):''}
  <div class="row section"><label for="scope"><strong>Chapter</strong></label>${select}</div><div class="levels">${cards}</div>
  <h2 class="section">Mixed practice</h2><div class="actions">${link('drill/'+(scope==='all'?'mix':scope),'10 mixed questions')}${link('review','Review mistakes',true)}</div><p class="muted">The advanced sets extend beyond standard entrance practice. </p><a href="editor.html">Browse and edit the bank →</a>`)
 }
@@ -128,7 +128,7 @@ function sets(key){
  const [l,t]=key.split('-')
  const rows=bank.map((c,j)=>{
   if(t!=='all'&&+t!==j)return ''
-  return `<section class="panel"><div class="row"><h2>${esc(c.title)}</h2><a href="#notes/${j}">Read notes</a></div>${l==='5'?`<p><a href="#worked/${j}">Study three worked examples</a> · <a href="#cards/${j}">Try five flashcards</a></p>`:''}<div class="sets ${l==='5'?'expert':''}">${c.sets[l].map((ids,s)=>{
+  return `<section class="panel"><div class="row"><h2>${esc(c.title)}</h2><a href="#notes/${j}">Read notes</a></div>${l==='5'?`<p><a href="#worked/${j}">Study three worked examples</a> &nbsp; <a href="#cards/${j}">Try five flashcards</a></p>`:''}<div class="sets ${l==='5'?'expert':''}">${c.sets[l].map((ids,s)=>{
    const done=ids.filter(i=>state.seen[j+'-'+i]).length
    return `<a href="#drill/S${l}-${j}-${s}" class="btn ${done===ids.length?'':'sec'}">${l==='5'&&expertTitles[j][s]||'Set '+pad(s+1)} <span>${done}/${ids.length}</span></a>`
   }).join('')}</div></section>`
@@ -143,7 +143,7 @@ additional.forEach((x,i)=>papers[4+i%76].push(x))
 function mocks(group){
  const g=/^[0-7]$/.test(group)?Number(group):state.mock?Math.floor(state.mock.paper/10):0
  const chooser='<select aria-label="Paper range" onchange="location.hash=&quot;mocks/&quot;+this.value">'+Array.from({length:8},(_,i)=>`<option value="${i}" ${i===g?'selected':''}>Papers ${pad(10*i+1)}–${10*(i+1)}</option>`).join('')+'</select>'
- page(2,`<div class="eyebrow">Timed practice</div><h1>Mock exams</h1><p>50 questions · 60 minutes · 2 marks per correct answer · 40/100 to pass</p><p>Start with papers 1–4 for entrance practice. Papers 5–80 include harder questions. No penalty for wrong answers in these mocks. Your clock keeps running if you leave.</p><div class="row section">${chooser}${state.mock?link('exam','Resume paper '+(state.mock.paper+1)):''}</div><div class="grid">${papers.slice(10*g,10*g+10).map((_,j)=>{
+ page(2,`<div class="eyebrow">Timed practice</div><h1>Mock exams</h1><p>50 questions, 60 minutes, 2 marks per correct answer, 40/100 to pass</p><p>Start with papers 1–4 for entrance practice. Papers 5–80 include harder questions. No penalty for wrong answers in these mocks. Your clock keeps running if you leave.</p><div class="row section">${chooser}${state.mock?link('exam','Resume paper '+(state.mock.paper+1)):''}</div><div class="grid">${papers.slice(10*g,10*g+10).map((_,j)=>{
  let i=10*g+j,r=state.results.find(x=>x.paper===i),active=state.mock?.paper===i
  return `<section class="panel"><h2>Paper ${pad(i+1)}</h2><p>${active?'In progress':r?'Last score '+r.score+'/100':'Ready to start'}</p>${active?link('exam','Resume →'):state.mock?'Finish your active paper first.':btn('start('+i+')',r?'Retake paper':'Start paper →','')}</section>`
 }).join('')}</div>`,true)}
@@ -189,11 +189,11 @@ function finish(s){
 function show(s){
  if(!s)return mocks()
  const result=s.score!==undefined,exam=s.end&&!result,n=s.pos,len=s.items.length,{id,order}=s.items[n],{q,t,level}=byID.get(id),a=s.answers[id],explain=result||(!exam&&a)
- let top=result?`<h2>Paper ${pad(s.paper+1)} · ${s.score}/100 · ${s.score>=40?'Pass':'Below 40'}</h2><p>${s.score/2} correct · ${Object.keys(s.answers).length-s.score/2} incorrect · ${len-Object.keys(s.answers).length} skipped</p>`:''
+ let top=result?`<h2>Paper ${pad(s.paper+1)} – ${s.score}/100, ${s.score>=40?'Pass':'Below 40'}</h2><p>${s.score/2} correct, ${Object.keys(s.answers).length-s.score/2} incorrect, ${len-Object.keys(s.answers).length} skipped</p>`:''
  const map=s.items.map((x,i)=>btn('jump('+i+')',i+1,(result?(s.answers[x.id]===1?'good':'bad'):s.answers[x.id]?'':'sec')+(i===n?' current':''))).join('')
- page(result?3:exam?2:1,top+`<div class="row"><span class="eyebrow">${exam?'Paper '+pad(s.paper+1):(t+1)+'.'+(byID.get(id).i+1)+' · '+bank[t].title+' · '+(levels[level]||'Core')} · ${n+1} / ${len}</span><span id="timer"></span></div>
+ page(result?3:exam?2:1,top+`<div class="row"><span class="eyebrow">${exam?'Paper '+pad(s.paper+1):(t+1)+'.'+(byID.get(id).i+1)+' – '+bank[t].title+' – '+(levels[level]||'Core')} – ${n+1} / ${len}</span><span id="timer"></span></div>
  <h2 class="stem">${esc(q[0])}</h2>
- ${order.map((v,j)=>{let title='<b>'+'ABCD'[j]+'</b> '+esc(q[v]);return explain?`<div class="${v===1?'good':'bad'}">${title} <strong>· ${v===1?'Correct':'Incorrect'}${v===a?' · Your answer':''}</strong><small>${esc(q[v+4])}</small></div>`:btn('choose('+v+')',title,'opt'+(v===a?' chosen':''))}).join('')}
+ ${order.map((v,j)=>{let title='<b>'+'ABCD'[j]+'</b> '+esc(q[v]);return explain?`<div class="${v===1?'good':'bad'}">${title} <strong>${v===1?'Correct':'Incorrect'}${v===a?' (Your answer)':''}</strong><small>${esc(q[v+4])}</small></div>`:btn('choose('+v+')',title,'opt'+(v===a?' chosen':''))}).join('')}
  ${explain?'<div class="hint"><strong>'+(a?(a===1?'Correct. ':'Review. '):'Skipped. ')+'</strong>'+esc(q[9])+'</div>':''}
  <div class="row section"><div class="actions">${n?btn('jump('+(n-1)+')','← Previous'):''}${n<len-1?btn('jump('+(n+1)+')','Next →',''):result?link('review','All results'):exam?'':btn('finish(current())','Finish practice','')}</div>${exam?btn('finish(current())','Submit paper'):link('notes/'+t,'Read notes',true)}</div>
  <small>${Object.keys(s.answers).length} of ${len} answered</small><div class="map">${map}</div>${!exam&&!result?btn('delete state.drill; save(); route()','Restart set'):''}`)
@@ -204,7 +204,7 @@ state.cards??={}
 function flashHome(){
  const known=deck.filter(x=>state.cards[x.id]==='known').length
  const retry=deck.filter(x=>state.cards[x.id]==='retry').length
- return `<section class="panel"><div class="eyebrow">Active recall</div><h2>Flashcards</h2><p>${known} of ${deck.length} marked known · ${retry} to revisit</p><div class="actions">${link('cards/all','Review all')}${retry?link('cards/retry','Retry flagged cards',true):''}${link('cards/new','Unseen cards',true)}</div></section>`
+ return `<section class="panel"><div class="eyebrow">Active recall</div><h2>Flashcards</h2><p>${known} of ${deck.length} marked known, ${retry} to revisit</p><div class="actions">${link('cards/all','Review all')}${retry?link('cards/retry','Retry flagged cards',true):''}${link('cards/new','Unseen cards',true)}</div></section>`
 }
 let round
 function beginCards(key){
@@ -223,7 +223,7 @@ function rateCard(value){
 function drawCard(revealed=false){
  const {rows,pos,again,key}=round,x=rows[pos]
  if(!x){
-  page(3,`<h1>${rows.length?'Round complete':'No cards left in this set'}</h1><p>${pos-again} marked known · ${again} marked for review</p><div class="actions">${rows.length?btn('beginCards(round.key)','Repeat this set'):''}${again&&key!=='retry'?link('cards/retry','Review flagged cards'):''}${link('review','Back to review',true)}</div>`)
+  page(3,`<h1>${rows.length?'Round complete':'No cards left in this set'}</h1><p>${pos-again} marked known, ${again} marked for review</p><div class="actions">${rows.length?btn('beginCards(round.key)','Repeat this set'):''}${again&&key!=='retry'?link('cards/retry','Review flagged cards'):''}${link('review','Back to review',true)}</div>`)
   return
  }
  page(3,`<a href="#review">← Review</a><div class="panel recall"><div class="row"><span class="eyebrow">${esc(bank[x.t].title)}</span><small>${pos+1} / ${rows.length}</small></div><h2>${esc(x.prompt)}</h2>
@@ -231,14 +231,14 @@ function drawCard(revealed=false){
 }
 function worked(t){
  const c=bank[t]
- page(0,`<a href="#notes/${t}">← Full chapter</a><div class="eyebrow section">Worked examples · Chapter ${t+1}</div><h1>${esc(c.title)}</h1>
+ page(0,`<a href="#notes/${t}">← Full chapter</a><div class="eyebrow section">Worked examples – Chapter ${t+1}</div><h1>${esc(c.title)}</h1>
  ${c.notes.slice(-3).map((item,i)=>lesson(item,t,c.notes.length-3+i,false)).join('')}
  <div class="actions">${link('sets/5-'+t,'Try expert cases')}${link('cards/'+t,'Test your recall',true)}</div>`)
 }
 
 function review(){
  const n=Object.keys(state.miss).length
- page(3,`<h1>Review</h1>${flashHome()}<section class="panel"><h2>${n} to revisit</h2><p>Answer a missed question correctly to clear it from this list.</p>${n?link('drill/miss','Retry up to 20 →'):link('practice','Start practice')}</section><h2>Recent papers</h2>${state.results.map((s,i)=>`<p><a href="#result/${i}">Paper ${pad(s.paper+1)} · ${s.score}/100 · Review answers →</a></p>`).join('')||'<p>No submissions yet. <a href="#mocks">Choose a mock exam</a></p>'}<small>Progress stays in this browser. The last 80 submissions are stored.</small>`)
+ page(3,`<h1>Review</h1>${flashHome()}<section class="panel"><h2>${n} to revisit</h2><p>Answer a missed question correctly to clear it from this list.</p>${n?link('drill/miss','Retry up to 20 →'):link('practice','Start practice')}</section><h2>Recent papers</h2>${state.results.map((s,i)=>`<p><a href="#result/${i}">Paper ${pad(s.paper+1)} – ${s.score}/100, Review answers →</a></p>`).join('')||'<p>No submissions yet. <a href="#mocks">Choose a mock exam</a></p>'}<small>Progress stays in this browser. The last 80 submissions are stored.</small>`)
 }
 function sources(){page(0,`<a href="#study">← Study</a><h1>Sources & exam format</h1>
 <h2>What TU specifies</h2><p>The <a href="https://portal.tu.edu.np/notice/16246/1795166667.pdf">2083/84 admissions notice</a> specifies 50 multiple-choice questions based on bachelor’s Economics, 100 marks and a 40% pass threshold. See the <a href="https://portal.tu.edu.np/downloads/4yrsBA-syllabus_2024_03_14_10_37_09.pdf">BA subject list</a>. Check your admit card for current timing and marking rules.</p>
